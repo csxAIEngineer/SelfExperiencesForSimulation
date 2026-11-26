@@ -1,0 +1,73 @@
+{
+  "card_version": "basic-info-v2",
+  "source": "Twin-2K-500 wave1_3, QID11–QID24",
+  "rule": "Fourteen demographic items only. No life history is written. Pricing answers and experimental assignment stay out of the card.",
+  "fields": [
+    {
+      "qid": "QID11",
+      "label": "Region"
+    },
+    {
+      "qid": "QID12",
+      "label": "Sex"
+    },
+    {
+      "qid": "QID13",
+      "label": "Age"
+    },
+    {
+      "qid": "QID14",
+      "label": "Educ"
+    },
+    {
+      "qid": "QID15",
+      "label": "Race"
+    },
+    {
+      "qid": "QID16",
+      "label": "Citizen"
+    },
+    {
+      "qid": "QID17",
+      "label": "Marital"
+    },
+    {
+      "qid": "QID18",
+      "label": "Religion"
+    },
+    {
+      "qid": "QID19",
+      "label": "Attend"
+    },
+    {
+      "qid": "QID20",
+      "label": "Party"
+    },
+    {
+      "qid": "QID21",
+      "label": "Income"
+    },
+    {
+      "qid": "QID22",
+      "label": "Ideology"
+    },
+    {
+      "qid": "QID23",
+      "label": "HHSize"
+    },
+    {
+      "qid": "QID24",
+      "label": "Employ"
+    }
+  ],
+  "sample_size_rule": {
+    "method": "Cochran then finite-population correction",
+    "z": 1.96,
+    "p": 0.5,
+    "e": 0.1,
+    "n0": 97,
+    "n_twin2k": 93,
+    "seed": 42,
+    "note": "This is not a price-effect power calculation."
+  }
+}

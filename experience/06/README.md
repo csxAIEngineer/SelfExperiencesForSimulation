@@ -1,0 +1,53 @@
+# 06 A 臂三选一拒绝分解
+
+
+## 如何复现
+
+```bash
+cd experience/06
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements-dev.txt
+python3 scripts/verify_locks.py
+python3 -m pytest tests -q
+cd simulation
+python3 simulate.py
+python3 arm_a_report.py prepare
+python3 arm_a_report.py score
+```
+报告会使用 `../persona/sample.json`。需要本机回答文件。
+
+> **主线 01–14。** 锁定 Twin-2K-500，n=93，seed 42，人物卡为 `basic-info-v2` 仅人口学。完整目录见根目录 [EXPERIMENTS.md](../EXPERIMENTS.md)。
+
+## 目的
+
+把默认两选项改成三选一：购买 / 不需要 / 太贵，用来分解「不买」是需求不足还是价格过高。没有对应的真人三选项数据，因此正式表去掉了真人对照指标。
+
+## 样本
+
+与 01 相同。选项顺序做过排列平衡检查。
+
+## 人物卡
+
+同 01。本臂只改题干末尾选项，不向卡片注入新的个人信息。
+
+## 模型
+
+7 个模型（无 gpt-5.6-sol）：gemini-3.8-flash、claude-opus-5-5、gemini-3.5-flash、gemini-3.5-flash-lite、deepseek-v4-flash、MiniMax-M3.1-Flash、deepseek-flash。
+
+## 状态
+
+已完成。任务书：`/Users/shaneson/WorkBuddy/2026-11-06-15-39-01/18_A臂三选一_Agent任务书.md`。
+
+## 复现
+
+- **配置**：`experience/06/simulation/config.json`（`arm=three-option`），7 个模型（无 gpt-5.6-sol）。
+- **已放入的汇总**：`experience/06/output/arm_A_metrics.csv` 等。
+
+## 原路径（本机权威落盘，不是 git 副本）
+
+
+- 正式表：`/Users/shaneson/download/AiAgent/reports/arm-a/arm_A_metrics.csv`（以 csv 为准；json 可能仍含后来去掉的列）
+- 免费档三分类份额：`arm_A_free_tier_shares.csv`
+- 回答：`/Users/shaneson/download/AiAgent/raw/tree/outputs/simulate/<model>__three-option/`
+- 打包：`.../archives/armA__three-option.tar.gz`
+- 代码：worktree 中 `scripts/arm_a_report.py`、`config/simulate_three_option.json`

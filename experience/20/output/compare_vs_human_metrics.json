@@ -1,0 +1,142 @@
+{
+  "formulas": {
+    "indiv_acc": {
+      "name": "个体准确率",
+      "formula": "1 - MAD/range = mean_i (1 - |twin_i - human_i| / span)",
+      "source": "popbench.evaluate.metrics.individual_accuracy / ordinal_accuracy",
+      "note": "paired twin vs same human; must report when paired gold exists"
+    },
+    "fisher_z_corr": {
+      "name": "跨人相关",
+      "formula": "per-item Pearson r across subjects; average via Fisher z; report tanh(mean z)",
+      "source": "popbench.evaluate.metrics.fisher_z_mean_correlation + pearson",
+      "note": "primary personalization metric (rank who is high/low)"
+    },
+    "glass_delta": {
+      "name": "Glass Δ (均值差)",
+      "formula": "(mean_twin - mean_human) / sd_human per item, then unweighted mean",
+      "source": "popbench.evaluate.metrics.glass_delta (population_std)",
+      "note": "population mean drift vs humans; 0 is ideal"
+    },
+    "sd_ratio": {
+      "name": "SD 比 (孪生/真人)",
+      "formula": "sd_twin / sd_human per item, then unweighted mean",
+      "source": "popbench.evaluate.metrics.sd_ratio (population_std)",
+      "note": "under-dispersion monitor; 1 is ideal, <1 compressed"
+    },
+    "mean_tvd": {
+      "name": "mean TVD",
+      "formula": "TVD(p,q)=0.5*Σ|p_i-q_i| on per-item answer shares; unweighted mean over items",
+      "source": "popbench.evaluate.metrics.total_variation_distance",
+      "note": "lower is closer to human answer distribution"
+    },
+    "mean_top1_acc": {
+      "name": "Top-1 Accuracy (mode agreement)",
+      "formula": "per item, 1 if a label is a mode of both human and model shares, else 0; unweighted mean over items with a categorical label vocabulary",
+      "source": "popbench.evaluate.metrics.distribution_top1_accuracy",
+      "note": "higher is better (which side is higher, for binary items). Ties: match only when some index is maximal on both sides. delta_skill_minus_base is skill minus base, so a positive delta is an improvement."
+    }
+  },
+  "compare": [
+    {
+      "dataset": "twin2k_500",
+      "atus_expanded": {
+        "indiv_acc": 0.731290841016487,
+        "fisher_z_corr": 0.19105076693653625,
+        "glass_delta": 0.08267340257989689,
+        "sd_ratio": 0.5825164387426157,
+        "mean_tvd": 0.3212385543728957,
+        "mean_top1_acc": 0.6239316239316239
+      },
+      "atus_expanded_skill": {
+        "indiv_acc": 0.6502011839191323,
+        "fisher_z_corr": 0.05107140829671981,
+        "glass_delta": -0.031121743539072506,
+        "sd_ratio": 1.0554336854737352,
+        "mean_tvd": 0.22089629339078218,
+        "mean_top1_acc": 0.5811965811965812
+      },
+      "delta_skill_minus_base": {
+        "indiv_acc": -0.08109,
+        "fisher_z_corr": -0.139979,
+        "glass_delta": -0.113795,
+        "sd_ratio": 0.472917,
+        "mean_tvd": -0.100342,
+        "mean_top1_acc": -0.042735
+      },
+      "encoding_base": "likert/MC: 1-based option index from Twin-2K subjects.jsonl / catalog; slider/TE numeric: float; QID290 comma lists expanded to :1..n; span = n_options-1 or catalog Range or observed max-min",
+      "n_items_coded_base": 141,
+      "n_items_coded_skill": 119
+    },
+    {
+      "dataset": "bdm_lettuce",
+      "atus_expanded": {
+        "indiv_acc": 0.8008342857142858,
+        "fisher_z_corr": -0.05681242691237809,
+        "glass_delta": 0.3186186258395587,
+        "sd_ratio": 0.6980386484368467,
+        "mean_tvd": 0.5257142857142858,
+        "mean_top1_acc": 0.7142857142857143
+      },
+      "atus_expanded_skill": {
+        "indiv_acc": 0.8367321428571428,
+        "fisher_z_corr": 0.1351950754213317,
+        "glass_delta": -0.08941299585266349,
+        "sd_ratio": 0.6391059268190673,
+        "mean_tvd": 0.49404761904761907,
+        "mean_top1_acc": 0.42857142857142855
+      },
+      "delta_skill_minus_base": {
+        "indiv_acc": 0.035898,
+        "fisher_z_corr": 0.192008,
+        "glass_delta": -0.408032,
+        "sd_ratio": -0.058933,
+        "mean_tvd": -0.031667,
+        "mean_top1_acc": -0.285714
+      },
+      "encoding_base": "WTP: float CAD with span=10; purchase TRUE/FALSE -> 1/0 with span=1",
+      "n_items_coded_base": 7,
+      "n_items_coded_skill": 7
+    },
+    {
+      "dataset": "twin2k_mega_study",
+      "atus_expanded": {
+        "indiv_acc": 0.7549506339440318,
+        "fisher_z_corr": 0.33532078808503085,
+        "glass_delta": -0.06547476085552362,
+        "sd_ratio": 0.5259892196870583,
+        "mean_tvd": 0.567929411988818,
+        "mean_top1_acc": 0.3795379537953795
+      },
+      "atus_expanded_skill": {
+        "indiv_acc": 0.7560384836755362,
+        "fisher_z_corr": 0.4142463107316169,
+        "glass_delta": -0.057279295921861574,
+        "sd_ratio": 0.5350762641096718,
+        "mean_tvd": 0.5874722172701968,
+        "mean_top1_acc": 0.3569023569023569
+      },
+      "delta_skill_minus_base": {
+        "indiv_acc": 0.001088,
+        "fisher_z_corr": 0.078926,
+        "glass_delta": 0.008195,
+        "sd_ratio": 0.009087,
+        "mean_tvd": 0.019543,
+        "mean_top1_acc": -0.022636
+      },
+      "encoding_base": "Mega: SelectedByPosition as 1-based codes; Values as float; SelectedText via Options order; matrix/list answers expanded to :i; alignment index zip or LCS on question types (same as TVD script)",
+      "n_items_coded_base": 519,
+      "n_items_coded_skill": 509
+    }
+  ],
+  "methods": [
+    "atus_expanded",
+    "atus_expanded_skill"
+  ],
+  "no_api_calls": true,
+  "excluded_from_table": [
+    "accuracy",
+    "n_scored",
+    "parse_errors"
+  ]
+}

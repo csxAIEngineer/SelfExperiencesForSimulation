@@ -1,0 +1,86 @@
+# macOS
+.DS_Store
+._*
+
+# secrets and local env — never commit
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*
+*secret*
+id_rsa
+id_ed25519
+
+# python / tools
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.cache/
+
+# Controlled microdata under data/ (local copies only; not distributed)
+# Ignore first, then re-include Markdown and the lock directory only.
+data/**/*.json
+data/**/*.jsonl
+data/**/*.csv
+data/**/*.tsv
+data/**/*.parquet
+data/**/*.pkl
+data/**/*.pickle
+data/**/*.arrow
+data/**/*.feather
+data/**/*.xlsx
+data/**/*.xls
+data/**/*.zip
+data/**/*.tar
+data/**/*.tar.gz
+data/**/*.tgz
+!data/**/*.md
+!data/locks/
+!data/locks/*.json
+!data/locks/*.md
+
+# Bulky or sensitive artefacts anywhere
+outputs/
+runs/
+**/responses.jsonl
+**/requests.jsonl
+**/batches/
+**/cache/
+**/*.lock
+**/*.pid
+**/cards.jsonl
+**/outcomes.jsonl
+**/wave1_3_response*.csv
+**/wave4_response*.csv
+**/PSI_dataset.json
+**/atus_qid9_subjects.jsonl
+**/twin2k_500_pricing_subjects.jsonl
+**/user_50_personas*.jsonl
+**/persona.txt
+**/*_persona.txt
+
+# If raw dumps are dropped into an experience folder, still ignore them
+experience/**/batches/
+experience/**/cache/
+experience/**/responses.jsonl
+experience/**/cards.jsonl
+experience/**/outcomes.jsonl
+
+# Persona card microdata under each experiment (including symlinks to data/)
+experience/**/persona/**
+!experience/**/persona/README.md
+!experience/**/persona/**/README.md
+
+# experiment-local env examples should remain trackable
+!**/.env.example
+
+# experiment-local run artefacts (in addition to global outputs/ and runs/)
+experience/**/logs/
+experience/**/reports/
+experience/**/.venv/

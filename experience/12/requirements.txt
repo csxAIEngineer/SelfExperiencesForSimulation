@@ -1,0 +1,3 @@
+huggingface_hub>=0.26
+httpx>=0.27
+pyarrow>=15

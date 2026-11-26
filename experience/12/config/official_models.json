@@ -1,0 +1,52 @@
+{
+  "official_eight": [
+    {
+      "id": "gemini-3.8-flash",
+      "temperature": 0.0
+    },
+    {
+      "id": "claude-opus-5-5",
+      "temperature": 0.0
+    },
+    {
+      "id": "gemini-3.5-flash",
+      "temperature": 0.0
+    },
+    {
+      "id": "gemini-3.5-flash-lite",
+      "temperature": 0.0
+    },
+    {
+      "id": "gpt-5.6-sol",
+      "temperature": 1.0,
+      "note": "Historical official-table member; later do-not-call. Leave out of new runs."
+    },
+    {
+      "id": "deepseek-v4-flash",
+      "temperature": 0.0
+    },
+    {
+      "id": "MiniMax-M3.1-Flash",
+      "temperature": 0.0
+    },
+    {
+      "id": "deepseek-flash",
+      "temperature": 0.0
+    }
+  ],
+  "seven_without_gpt56": [
+    "gemini-3.8-flash",
+    "claude-opus-5-5",
+    "gemini-3.5-flash",
+    "gemini-3.5-flash-lite",
+    "deepseek-v4-flash",
+    "MiniMax-M3.1-Flash",
+    "deepseek-flash"
+  ],
+  "default_request": {
+    "temperature": 0.0,
+    "reasoning_effort": null,
+    "note": "Omitting reasoning_effort is the API default, not a proven 'reasoning off'."
+  },
+  "glm_paused": true
+}

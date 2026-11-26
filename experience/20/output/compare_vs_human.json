@@ -1,0 +1,26 @@
+[
+  {
+    "dataset": "twin2k_500",
+    "atus_expanded_accuracy": 0.5279631760644419,
+    "atus_expanded_skill_accuracy": 0.44728809579713547,
+    "delta_skill_minus_base": -0.0807,
+    "n_scored_base": 4345,
+    "n_scored_skill": 4259
+  },
+  {
+    "dataset": "bdm_lettuce",
+    "atus_expanded_accuracy": 0.1742857142857143,
+    "atus_expanded_skill_accuracy": 0.18154761904761904,
+    "delta_skill_minus_base": 0.0073,
+    "n_scored_base": 350,
+    "n_scored_skill": 336
+  },
+  {
+    "dataset": "twin2k_mega_study",
+    "atus_expanded_accuracy": null,
+    "atus_expanded_skill_accuracy": null,
+    "delta_skill_minus_base": null,
+    "n_scored_base": 0,
+    "n_scored_skill": 0
+  }
+]

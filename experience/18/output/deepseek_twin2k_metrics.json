@@ -1,0 +1,35 @@
+{
+  "dataset": "twin2k_500",
+  "model": "deepseek-v4-pro",
+  "method": "atus_expanded",
+  "partial_experiment": true,
+  "table": {
+    "dataset": "twin2k_500",
+    "model": "deepseek-v4-pro",
+    "mean_tvd": 0.086,
+    "mean_top1_acc": 0.675,
+    "indiv_acc": 0.7020000000000001,
+    "fisher_z_corr": 0.4121391466150943,
+    "glass_delta": 0.13401032539562321,
+    "sd_ratio": 1.0097402211919655
+  },
+  "detail": {
+    "indiv_acc": 0.7020000000000001,
+    "fisher_z_corr": 0.4121391466150943,
+    "glass_delta": 0.13401032539562321,
+    "sd_ratio": 1.0097402211919655,
+    "n_items_coded": 40,
+    "n_items_corr": 40,
+    "n_items_glass": 40,
+    "n_items_sd": 40,
+    "n_pairs_coded": 2000,
+    "skipped_zero_span": 0,
+    "skipped_zero_var_corr": 0,
+    "mean_tvd": 0.086,
+    "n_items_tvd": 40,
+    "mean_top1_acc": 0.675,
+    "n_items_top1": 40,
+    "encode_failures_among_labeled": 0,
+    "encoding": "likert/MC: 1-based option index from Twin-2K subjects.jsonl / catalog; slider/TE numeric: float; QID290 comma lists expanded to :1..n; span = n_options-1 or catalog Range or observed max-min"
+  }
+}

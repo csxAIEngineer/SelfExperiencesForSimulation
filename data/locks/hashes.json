@@ -1,0 +1,17 @@
+{
+  "twin2k_hf_repo": "LLM-Digital-Twin/Twin-2K-500",
+  "twin2k_revision": "f883165a3026fde855dfd448e0cd16443ab257b6",
+  "twin2k_license": "CC BY 4.0 (dataset declaration; this repo does not relicense the data)",
+  "local_only_files": {
+    "data/prepro/twin2k_500/sample.json": "abc05542a2672196a1f1a3e1d563404d08a92c96e87a7ca568a8bbb12689dbfd",
+    "data/prepro/twin2k_500/cards.jsonl": "238a6c65fcb7af47d935fd8756072d466c2cdf18fe54ff010f6f36401f83fc71",
+    "data/prepro/outcomes/twin2k_500/outcomes.jsonl": "c25aadbcde7c5b462d4316ad463f1e3dd3aef75219faf9b58a18f5358be03109"
+  },
+  "pid_sha256": "1cc285675f150296f4a494f9d52df94b478eee0597ce72d174299e5c470c6fe4",
+  "other_local_checksums": {
+    "data/twin2k/question_catalog_and_human_response_csv/question_catalog.json": "e72e305f0c7c83bb990e97de4c0cf2c718ead18cc197239b7feeb354c9ac1bef",
+    "data/twin2k/question_catalog_and_human_response_csv/wave1_3_response_label.csv": "4d735be9e5f00d072d17be25029cef524de9ec383911a4acc44f0b64a9c5818c",
+    "data/twin2k/question_catalog_and_human_response_csv/wave4_response_label.csv": "02eb7eeff000406ff70c954565dada7a4a8d997c2f8152aec8d32a1e719e3681",
+    "data/psi/PSI_dataset.json": "320240b6f55c926fc0c5c597e39e1a73a132468068e5af65915c46aab6f96df5"
+  }
+}

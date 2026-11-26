@@ -1,0 +1,156 @@
+model gemini-3.8-flash
+arm N1
+PASS 1 coverage: rows=3720 subjects=93 complete40=93 duplicate=False
+PASS 2 triplet sha256: 5ab41b0772a5b26e5802a2236e0e9ae955b6cf2e4b4a72e963a36c53ca853433
+PASS 3 sentence match: 3720/3720
+PASS 4 price clause once: 3720/3720
+PASS 5 sentence length: 50
+PASS 6 parse rate: 1.000000
+PASS 7 phase1 unchanged: unchanged
+PASS 8 no fully unmapped subject: none
+arm N2
+PASS 1 coverage: rows=3720 subjects=93 complete40=93 duplicate=False
+PASS 2 triplet sha256: 5ab41b0772a5b26e5802a2236e0e9ae955b6cf2e4b4a72e963a36c53ca853433
+PASS 3 sentence match: 3720/3720
+PASS 4 price clause once: 3720/3720
+PASS 5 sentence length: 49
+PASS 6 parse rate: 1.000000
+PASS 7 phase1 unchanged: unchanged
+PASS 8 no fully unmapped subject: none
+arm N3
+PASS 1 coverage: rows=3720 subjects=93 complete40=93 duplicate=False
+PASS 2 triplet sha256: 5ab41b0772a5b26e5802a2236e0e9ae955b6cf2e4b4a72e963a36c53ca853433
+PASS 3 sentence match: 3720/3720
+PASS 4 price clause once: 3720/3720
+PASS 5 sentence length: 48
+PASS 6 parse rate: 1.000000
+PASS 7 phase1 unchanged: unchanged
+PASS 8 no fully unmapped subject: none
+arm N4
+PASS 1 coverage: rows=3720 subjects=93 complete40=93 duplicate=False
+PASS 2 triplet sha256: 5ab41b0772a5b26e5802a2236e0e9ae955b6cf2e4b4a72e963a36c53ca853433
+PASS 3 sentence match: 3720/3720
+PASS 4 price clause once: 3720/3720
+PASS 5 sentence length: 51
+PASS 6 parse rate: 1.000000
+PASS 7 phase1 unchanged: unchanged
+PASS 8 no fully unmapped subject: none
+arm BUD
+PASS 1 coverage: rows=3720 subjects=93 complete40=93 duplicate=False
+PASS 2 triplet sha256: 5ab41b0772a5b26e5802a2236e0e9ae955b6cf2e4b4a72e963a36c53ca853433
+PASS 3 sentence match: 3720/3720
+PASS 4 price clause once: 3720/3720
+PASS 5 sentence length: 52
+PASS 6 parse rate: 1.000000
+PASS 7 phase1 unchanged: unchanged
+PASS 8 no fully unmapped subject: none
+M1 PASS monotonic=True trend=True gamma1=1.4224482623842853 se=0.10923603679724923 floors=none
+M2 shape=threshold gamma2=-0.6409085914907083 p=8.085760796473166e-33 delta_p=4.0859855902592693e-41 slope_changes=True
+M3 PASS p0_range=0.018073208673075714
+M4 PASS gamma1=0.8392216424624298 se=0.08913455353521263 lambda=-0.7358489731173133 aic_dose=19057.18424089643 aic_len=20295.69664186742
+RESULT PASS
+
+model deepseek-flash
+arm N1
+PASS 1 coverage: rows=3720 subjects=93 complete40=93 duplicate=False
+PASS 2 triplet sha256: 5ab41b0772a5b26e5802a2236e0e9ae955b6cf2e4b4a72e963a36c53ca853433
+PASS 3 sentence match: 3720/3720
+PASS 4 price clause once: 3720/3720
+PASS 5 sentence length: 50
+PASS 6 parse rate: 1.000000
+PASS 7 phase1 unchanged: unchanged
+PASS 8 no fully unmapped subject: none
+arm N2
+PASS 1 coverage: rows=3720 subjects=93 complete40=93 duplicate=False
+PASS 2 triplet sha256: 5ab41b0772a5b26e5802a2236e0e9ae955b6cf2e4b4a72e963a36c53ca853433
+PASS 3 sentence match: 3720/3720
+PASS 4 price clause once: 3720/3720
+PASS 5 sentence length: 49
+PASS 6 parse rate: 1.000000
+PASS 7 phase1 unchanged: unchanged
+PASS 8 no fully unmapped subject: none
+arm N3
+PASS 1 coverage: rows=3720 subjects=93 complete40=93 duplicate=False
+PASS 2 triplet sha256: 5ab41b0772a5b26e5802a2236e0e9ae955b6cf2e4b4a72e963a36c53ca853433
+PASS 3 sentence match: 3720/3720
+PASS 4 price clause once: 3720/3720
+PASS 5 sentence length: 48
+PASS 6 parse rate: 1.000000
+PASS 7 phase1 unchanged: unchanged
+PASS 8 no fully unmapped subject: none
+arm N4
+PASS 1 coverage: rows=3720 subjects=93 complete40=93 duplicate=False
+PASS 2 triplet sha256: 5ab41b0772a5b26e5802a2236e0e9ae955b6cf2e4b4a72e963a36c53ca853433
+PASS 3 sentence match: 3720/3720
+PASS 4 price clause once: 3720/3720
+PASS 5 sentence length: 51
+PASS 6 parse rate: 1.000000
+PASS 7 phase1 unchanged: unchanged
+PASS 8 no fully unmapped subject: none
+arm BUD
+PASS 1 coverage: rows=3720 subjects=93 complete40=93 duplicate=False
+PASS 2 triplet sha256: 5ab41b0772a5b26e5802a2236e0e9ae955b6cf2e4b4a72e963a36c53ca853433
+PASS 3 sentence match: 3720/3720
+PASS 4 price clause once: 3720/3720
+PASS 5 sentence length: 52
+PASS 6 parse rate: 1.000000
+PASS 7 phase1 unchanged: unchanged
+PASS 8 no fully unmapped subject: none
+M1 FAIL monotonic=False trend=True gamma1=1.7128151593227956 se=0.10409688612670057 floors=none
+M2 shape=other gamma2=-0.9566726578849778 p=1.1299779323194309e-119 delta_p=3.0655984435366456e-18 slope_changes=True
+M3 FAIL p0_range=0.4388903234818031
+M4 PASS gamma1=1.439210795092183 se=0.084802385666967 lambda=-0.6510825682936924 aic_dose=17181.052336126522 aic_len=20489.604051752474
+RESULT PASS
+
+model deepseek-v4-flash
+arm N1
+PASS 1 coverage: rows=3720 subjects=93 complete40=93 duplicate=False
+PASS 2 triplet sha256: 5ab41b0772a5b26e5802a2236e0e9ae955b6cf2e4b4a72e963a36c53ca853433
+PASS 3 sentence match: 3720/3720
+PASS 4 price clause once: 3720/3720
+PASS 5 sentence length: 50
+PASS 6 parse rate: 1.000000
+PASS 7 phase1 unchanged: unchanged
+PASS 8 no fully unmapped subject: none
+arm N2
+PASS 1 coverage: rows=3720 subjects=93 complete40=93 duplicate=False
+PASS 2 triplet sha256: 5ab41b0772a5b26e5802a2236e0e9ae955b6cf2e4b4a72e963a36c53ca853433
+PASS 3 sentence match: 3720/3720
+PASS 4 price clause once: 3720/3720
+PASS 5 sentence length: 49
+PASS 6 parse rate: 1.000000
+PASS 7 phase1 unchanged: unchanged
+PASS 8 no fully unmapped subject: none
+arm N3
+PASS 1 coverage: rows=3720 subjects=93 complete40=93 duplicate=False
+PASS 2 triplet sha256: 5ab41b0772a5b26e5802a2236e0e9ae955b6cf2e4b4a72e963a36c53ca853433
+PASS 3 sentence match: 3720/3720
+PASS 4 price clause once: 3720/3720
+PASS 5 sentence length: 48
+PASS 6 parse rate: 1.000000
+PASS 7 phase1 unchanged: unchanged
+PASS 8 no fully unmapped subject: none
+arm N4
+PASS 1 coverage: rows=3720 subjects=93 complete40=93 duplicate=False
+PASS 2 triplet sha256: 5ab41b0772a5b26e5802a2236e0e9ae955b6cf2e4b4a72e963a36c53ca853433
+PASS 3 sentence match: 3720/3720
+PASS 4 price clause once: 3720/3720
+PASS 5 sentence length: 51
+PASS 6 parse rate: 1.000000
+PASS 7 phase1 unchanged: unchanged
+PASS 8 no fully unmapped subject: none
+arm BUD
+PASS 1 coverage: rows=3720 subjects=93 complete40=93 duplicate=False
+PASS 2 triplet sha256: 5ab41b0772a5b26e5802a2236e0e9ae955b6cf2e4b4a72e963a36c53ca853433
+PASS 3 sentence match: 3720/3720
+PASS 4 price clause once: 3720/3720
+PASS 5 sentence length: 52
+PASS 6 parse rate: 1.000000
+PASS 7 phase1 unchanged: unchanged
+PASS 8 no fully unmapped subject: none
+M1 PASS monotonic=True trend=True gamma1=1.7430944938128639 se=0.09302246377642076 floors=none
+M2 shape=other gamma2=-0.9204679976539465 p=6.432325095116346e-136 delta_p=6.278467590983186e-09 slope_changes=True
+M3 FAIL p0_range=0.8064172457710741
+M4 PASS gamma1=1.6537145885888562 se=0.07789239703434636 lambda=-0.505414387307687 aic_dose=17756.68959442409 aic_len=20393.63306988069
+RESULT PASS
+

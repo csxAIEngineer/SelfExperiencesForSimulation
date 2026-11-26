@@ -1,0 +1,12 @@
+{
+  "updated_at": "2026-11-06T11:44:44+0800",
+  "method": "user_persona_card",
+  "model": "deepseek-v4-pro",
+  "seed": 42,
+  "batch_size": 40,
+  "note": "income-fixed user persona text (19/31); one CR call per subject (40 QID9)",
+  "status": "complete",
+  "mean_tvd": 0.398461,
+  "n_results": 2000,
+  "seconds": 6784.3
+}

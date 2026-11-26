@@ -1,0 +1,43 @@
+{
+  "as_of": "2026-11-26",
+  "timezone": "Asia/Shanghai",
+  "status": "paused",
+  "stop_reason": "403 / Windowed budget exceeded at 2026-11-25 20:03 Asia/Shanghai",
+  "planned_batches_per_model": 1488,
+  "models": {
+    "gemini-3.5-flash-lite": {
+      "batches": "1488/1488",
+      "parse_error_batches": 167
+    },
+    "gemini-3.5-flash": {
+      "batches": "1488/1488",
+      "parse_error_batches": 95,
+      "finished_at": "2026-11-25 14:26 Asia/Shanghai"
+    },
+    "gemini-3.8-flash": {
+      "batches": "1262/1488",
+      "parse_error_batches": 9
+    },
+    "deepseek-flash": {
+      "batches": 172,
+      "note": "skipped by user request"
+    },
+    "claude-opus-5-5": {
+      "batches": 0,
+      "note": "exited after budget window error"
+    },
+    "deepseek-v4-flash": {
+      "batches": 0,
+      "note": "exited after budget window error"
+    },
+    "MiniMax-M3.1-Flash": {
+      "batches": 0,
+      "note": "exited after budget window error"
+    },
+    "gpt-5.6-sol": {
+      "batches": 0,
+      "note": "exited after budget window error; later do-not-call"
+    }
+  },
+  "source": "experience/14/README.md inventory of 2026-11-26; original outputs remain outside this repo"
+}

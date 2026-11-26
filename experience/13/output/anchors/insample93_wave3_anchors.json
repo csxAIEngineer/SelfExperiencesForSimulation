@@ -1,0 +1,38 @@
+{
+  "g1": {
+    "dmu_ceiling": 0.0024193548387096975,
+    "dmu_floor": 0.39543010752688174,
+    "r_ceiling": 0.8235742528597009,
+    "r_floor": 0.0,
+    "sdr_ceiling": 1.0759613849917133,
+    "sample": "insample93",
+    "truth_wave": "wave3",
+    "source": "computed_from_eval_human_retest_before_model_scores"
+  },
+  "pricing_item_agree": 0.8330645161290322,
+  "n": 93,
+  "sample": "insample93",
+  "pid_sha256": "1cc285675f150296f4a494f9d52df94b478eee0597ce72d174299e5c470c6fe4",
+  "checked_against_registered_oos100": null,
+  "secondary_wave_anchors": {
+    "g1": {
+      "dmu_ceiling": 0.0024193548387096975,
+      "dmu_floor": 0.39301075268817204,
+      "r_ceiling": 0.8235742528597009,
+      "r_floor": 0.0,
+      "sdr_ceiling": 0.9294013836822793,
+      "sample": "insample93",
+      "truth_wave": "wave4",
+      "source": "computed_from_eval_human_retest_before_model_scores"
+    },
+    "pricing_item_agree": 0.8330645161290322,
+    "n": 93,
+    "sample": "insample93",
+    "pid_sha256": "1cc285675f150296f4a494f9d52df94b478eee0597ce72d174299e5c470c6fe4",
+    "checked_against_registered_oos100": null
+  },
+  "eval_n": 93,
+  "train_n": 100,
+  "pid_overlap": 0,
+  "sample_role": "in_sample_estimation"
+}

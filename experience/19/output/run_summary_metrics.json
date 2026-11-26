@@ -1,0 +1,36 @@
+{
+  "dataset": "twin2k_500",
+  "model": "deepseek-v4-pro",
+  "method": "atus_expanded",
+  "card_fix": "twin2k_qid_mapped_atus_expanded",
+  "n_rows": 2000,
+  "table": {
+    "dataset": "twin2k_500",
+    "model": "deepseek-v4-pro",
+    "mean_tvd": 0.10300000000000001,
+    "mean_top1_acc": 0.6,
+    "indiv_acc": 0.6940000000000001,
+    "fisher_z_corr": 0.40407631198124105,
+    "glass_delta": 0.2015394496074096,
+    "sd_ratio": 1.0059746908985463
+  },
+  "detail": {
+    "indiv_acc": 0.6940000000000001,
+    "fisher_z_corr": 0.40407631198124105,
+    "glass_delta": 0.2015394496074096,
+    "sd_ratio": 1.0059746908985463,
+    "n_items_coded": 40,
+    "n_items_corr": 40,
+    "n_items_glass": 40,
+    "n_items_sd": 40,
+    "n_pairs_coded": 2000,
+    "skipped_zero_span": 0,
+    "skipped_zero_var_corr": 0,
+    "mean_tvd": 0.10300000000000001,
+    "n_items_tvd": 40,
+    "mean_top1_acc": 0.6,
+    "n_items_top1": 40,
+    "encode_failures_among_labeled": 0,
+    "encoding": "likert/MC: 1-based option index from Twin-2K subjects.jsonl / catalog; slider/TE numeric: float; QID290 comma lists expanded to :1..n; span = n_options-1 or catalog Range or observed max-min"
+  }
+}

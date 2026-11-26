@@ -1,0 +1,61 @@
+{
+  "dataset": "twin2k_500",
+  "sample_size": 93,
+  "seed": 42,
+  "max_items_per_batch": 45,
+  "timeout": 600,
+  "attempts": 3,
+  "parse_retries": 1,
+  "sleep_seconds": 1.5,
+  "output_dir": "outputs/demographics-only-93",
+  "report_dir": "outputs/reports/demographics-only-93",
+  "paths": {
+    "question_catalog": "../../data/twin2k/question_catalog_and_human_response_csv/question_catalog.json",
+    "wave1_3_response_label": "../../data/twin2k/question_catalog_and_human_response_csv/wave1_3_response_label.csv",
+    "wave4_response_label": "../../data/twin2k/question_catalog_and_human_response_csv/wave4_response_label.csv",
+    "sample": "persona/sample.json",
+    "cards": "persona/cards.jsonl",
+    "outcomes": "../../data/prepro/outcomes/twin2k_500/outcomes.jsonl"
+  },
+  "models": [
+    {
+      "id": "gemini-3.8-flash",
+      "temperature": 0.0
+    },
+    {
+      "id": "claude-opus-5-5",
+      "temperature": 0.0
+    },
+    {
+      "id": "gemini-3.5-flash",
+      "temperature": 0.0
+    },
+    {
+      "id": "gemini-3.5-flash-lite",
+      "temperature": 0.0
+    },
+    {
+      "id": "gpt-5.6-sol",
+      "temperature": 1.0,
+      "note": "Historical official-table member; later do-not-call. Leave out of new runs."
+    },
+    {
+      "id": "deepseek-v4-flash",
+      "temperature": 0.0
+    },
+    {
+      "id": "MiniMax-M3.1-Flash",
+      "temperature": 0.0
+    },
+    {
+      "id": "deepseek-flash",
+      "temperature": 0.0
+    }
+  ],
+  "notes": [
+    "Put CR_API_KEY in a gitignored .env or the environment. This file has no env_path.",
+    "Do not write output_dir into an in-progress BenchmarkForSimulation2 run.",
+    "deepseek-flash was skipped at 172 batches by user request in the original run.",
+    "gpt-5.6-sol is listed because it was in the original plan; later pricing runs do not call it."
+  ]
+}

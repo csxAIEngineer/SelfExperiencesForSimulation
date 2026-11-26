@@ -1,0 +1,51 @@
+# 10 双路思考 M0（自由合并 skill）
+
+
+## 如何复现
+
+```bash
+cd experience/10
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements-dev.txt
+python3 scripts/verify_locks.py
+python3 -m pytest tests -q
+cd simulation
+python3 simulate.py
+```
+skill 正文在本实验 `config/skills/` 与 `src/popbench/simulate/dual_path.py`。本机仍未找到官方 M0 汇总表。
+
+> **主线 01–14。** 锁定 Twin-2K-500，n=93，seed 42，人物卡为 `basic-info-v2` 仅人口学。完整目录见根目录 [EXPERIMENTS.md](../EXPERIMENTS.md)。
+
+## 目的
+
+给模型一套「需求–价格双路思考」skill（版本 M0：自由合并，不是查表），在同一锁定样本的 40 道两选项定价题上看曲线与个体结构是否改变。这是后来 T0/P0 的前置臂，也是 G1 六套件里的「skill 优化」套件。
+
+## 样本
+
+与 01 相同。
+
+## 人物卡
+
+同 01。M0 改变的是解题 skill，不是人物卡内容。
+
+## 模型
+
+7 个模型在 `.../outputs/simulate/<model>__dual-path/` 下都有 `responses.jsonl`。缓存文件数多为 93，MiniMax 缓存为 92（以 jsonl 为准，不以缓存文件数为准，这是后续 T0 报告也强调的口径）。
+
+## 状态
+
+已完成。Skill 原文：`/Users/shaneson/Github/BenchMarkForSimulation-dual-path/skills/需求价格双路思考.md` 与 `need-price-dual-path-skill-source.md`。分析笔记在 WorkBuddy `_analysis/dual_path_m0_*`、`m0_mean_curve_*`。
+
+## 复现
+
+- **配置**：`experience/10/simulation/config.json`（`arm=dual-path`）。Skill 文稿：`config/skills/需求价格双路思考.md`。
+- **缺口**：未在预期报告目录找到可公开的 M0 官方汇总表，故 output/ 暂无指标 CSV。原始回答仍在原 worktree 的 `__dual-path/` 下，不入库。MiniMax 缓存 92 个，以 jsonl 为准。
+
+## 原路径（本机权威落盘，不是 git 副本）
+
+
+- 回答：`/Users/shaneson/Github/BenchMarkForSimulation-dual-path/outputs/simulate/<model>__dual-path/`
+- 日志：`.../outputs/simulate/dual-path-logs/`
+- 配置：`config/` 下 dual-path 相关 json（工作树内）
+- 运行脚本：`scripts/run_dual_path_all.sh`
+- 设计文稿：`/Users/shaneson/WorkBuddy/2026-11-06-15-39-01/26_需求价格双路思考_skill.md`

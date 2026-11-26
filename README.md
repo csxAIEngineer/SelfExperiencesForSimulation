@@ -1,0 +1,82 @@
+# SimulationExperience：全部实验总览
+
+本仓库把已经做过的数字孪生 / 定价仿真实验整理在一起：**数据公用，实验分开**。共享数据在 [`data/`](data/)，各实验在 [`experience/`](experience/)。每个 `experience/NN/` 都是一份完整、可单独复现的实验（代码、配置、依赖和运行说明都在该文件夹内），不必依赖其它实验目录。
+
+## 从 Twin-2K 数据集说起
+
+主线实验都挂在同一份已发布数据上：Hugging Face [`LLM-Digital-Twin/Twin-2K-500`](https://huggingface.co/datasets/LLM-Digital-Twin/Twin-2K-500)，revision `f883165a3026fde855dfd448e0cd16443ab257b6`，已发布 **2,058** 人。数据集声明为 CC BY 4.0；这不等于可以把问卷、作答或人物卡提交进 git。本机原始拷贝在 [`data/twin2k/question_catalog_and_human_response_csv/`](data/DATA.md)（问卷目录 + Wave 1–3 / Wave 4 真人作答，微数据不入库）。
+
+由此再派生出主线用的锁定层：
+
+1. 从 2,058 人中锁定 **n=93、seed 42** 的样本（Cochran 后再做有限总体校正）。可入库的 pid 名单与哈希在 [`data/locks/`](data/locks/)。
+2. 人物卡版本是 `basic-info-v2`：只抄 QID11–QID24 共 14 项人口学，不写生活史。`data/prepro/twin2k_500/cards.jsonl` 里是**全部 2,058 张卡**；各主线实验再用 sample 抽出这 93 人。
+3. 定价金标是 **Wave 4** 的 QID9_1–QID9_40（Wave 1–3 里也有 QID9，那是更早一次施测，不是主线留出题）。`outcomes.jsonl` 同样覆盖 2,058 人；01–13 的官方评测用其中 93 × 40 = 3,720 条。
+
+本机可用 `python3 experience/01/scripts/verify_locks.py` 校验锁文件与本地哈希（文件缺失时只报告，不视为失败）。获取方式、许可限制和已核计数见 [`data/DATA.md`](data/DATA.md)。
+
+补充实验 15–20 **不用**这张仅人口学卡（见下）。
+
+
+- **主线 01–14**：锁定 Twin-2K-500，**n=93，seed 42**，人物卡为 `basic-info-v2` 仅人口学。01–13 主要做 QID9 的 40 道定价题（3,720 条）；[14](experience/14/README.md) 用同一套卡施测全部非人口学题目。
+- **补充 15–20**：时间更早，编号接在主线之后、**不重排 01–14**。15–17 是 ATUS 叙事卡及其收入 / 职业路径改写；18–20 是 `atus_expanded` 模板卡（及 skill 对照）。这些都不是主线那张仅人口学卡。
+
+人物卡在各实验的 `persona/`（符号链接到共享 `data/`，不入库）。受控微数据的获取与许可见 [data/DATA.md](data/DATA.md)。更细的字段表和原机落盘路径见 [EXPERIMENTS.md](experience/EXPERIMENTS.md)。代码来源见 [NOTICE.md](experience/NOTICE.md)。
+
+下面是全部 20 个实验的摘要。点表格里的实验名称即可进入该实验的详细说明；详细设计、复现步骤和完整口径都写在各目录的 `README.md` 里，不在本页展开。
+
+状态与数字以 2026-11-26 本机已核记录为准（Asia/Shanghai）。**只收录已核过的结论，不在此处重新计算。** 正文未摘录的指标，请进入对应实验目录或原报告查看。
+
+## 主线 01–14
+
+| 实验 | 测了什么 | 状态 | 已核要点 |
+| --- | --- | --- | --- |
+| [01 官方定价基线](experience/01/README.md) | 仅人口学卡、默认两选项、40 道定价题；官方 8 模型（表中曾含 gpt-5.6-sol，当时温度 1；GLM 未纳入） | 已完成 | 正式指标表见该实验 `output/` 与原评测路径；本页不另摘各模型数值 |
+| [02 四项个体指标重评](experience/02/README.md) | 对 01 的已有回答做选项对齐后的离线重评：个体准确率、跨人相关、Glass Δ、SD 比 | 已完成（无新的模型调用） | 数值见原表与该实验 `output/` |
+| [03 免费档复现](experience/03/README.md) | 默认需求曲线上的免费档（$0→10%；341 条，价格均为 $0.00） | 已完成（无新的模型调用） | 样本内确认上升的只有 gemini-3.5-flash-lite（+0.184）；真人对应跃升为负，未确认上升 |
+| [04 reasoning 开/关](experience/04/README.md) | 显式打开 / 关闭 `reasoning_effort`，对照省略该字段的默认目录 | 4 个可开关模型已完成；claude-opus-5-5、deepseek-v4-flash、MiniMax-M3.1-Flash 显式 `none` 返回 400，未做开关对照 | 开/关数值差见原评测表，本页不另摘 |
+| [05 单题 vs 批量](experience/05/README.md) | 一题一请求 vs 批量 40 题 | 仅 gemini-3.8-flash（显式 `none`）已完成；其余按要求未跑 | 该模型上批量更好：个体准确率 70.91% 对 68.58% |
+| [06 A 臂三选一](experience/06/README.md) | 拒绝分解为「购买 / 不需要 / 太贵」；只改选项，不改人物卡；7 模型 | 已完成 | 正式表以该实验 `output/` 的 `arm_A_metrics.csv` 为准 |
+| [07 B 臂一期](experience/07/README.md) | 题干注入需求状态（high / low / filler）；7 模型 | 已完成 | 一期效应数值见原评测表与该实验 `output/` |
+| [08 B 臂二期](experience/08/README.md) | 需求剂量 N1–N4 与预算臂 BUD；3 模型 | 汇总报告已完成；**本机未见原始 `responses.jsonl`** | 不要把缺失的 raw 回答写成已落盘；数值见该实验说明中的原汇总路径 |
+| [09 R 臂参考价](experience/09/README.md) | 题干给出参考价；7 模型 | 已完成 | Δβ / P50 等见该实验 `output/` 与原报告 |
+| [10 双路思考 M0](experience/10/README.md) | 需求–价格双路思考 skill（自由合并）；7 模型 | 仿真已完成 | **本机未找到官方 M0 汇总表**，本页不摘曲线或个体指标 |
+| [11 查表 T0](experience/11/README.md) | 查表臂：T0 已跑；T1 已取消；T2 未跑 | T0 已完成（93 人、3,720 行）。T1 于 2026-11-20 按要求停止。T2 未跑 | T0 的正式统计见该实验目录中的 summary；本页不另摘 p(0)/β |
+| [12 概率臂 P0](experience/12/README.md) | 样本内、oos100、oos1865，以及 Gemini 的 oos1965（2058−93=1965） | 主结果已完成；deepseek-v4-flash 的 P0 不完整 | 不要把 oos1865 与 oos1965 写成同一次施测；校准与曲线见该实验 `output/` |
+| [13 G1 六套件评分](experience/13/README.md) | 对六套已有仿真做 G1 门控、样本内 93 人评分（主真值 wave3；不是样本外验证） | 评分已完成。A 臂 G1 不适用；B 臂二期因缺 raw 回答记为「未提供」 | 没有总分或排名。分数见该实验 `output/g1_scorecard_insample93.csv` |
+| [14 全题模拟](experience/14/README.md) | 同一套仅人口学卡，对 93 人施测全部非人口学题目（每人约 651 或 655 单元、16 批；每模型计划 1488 批） | **已暂停**（2026-11-25 20:03，`403 / Windowed budget exceeded`）；当前没有模型在跑 | lite 与 3.5-flash 为 1488/1488 批（分别有 167、95 批解析错误）；3.8-flash 为 1262/1488（9 批解析错误）；deepseek-flash 按要求跳过、停在 172 批；其余 4 个模型无批次 |
+
+## 补充 15–20
+
+这些实验用的是合成或改写人物卡，金标口径也与主线不同（15–17 对照 Twin-2K 人类份额，不是同一人答案）。不要和 01–14 的个体指标直接混比。
+
+| 实验 | 测了什么 | 状态 | 已核要点 |
+| --- | --- | --- | --- |
+| [15 ATUS 叙事原卡](experience/15/README.md) | 50 张 ATUS 叙事原卡，模拟 QID9 买/不买；方法 `user_persona_card`；deepseek-v4-pro | 已完成（50 人、2000 题） | mean TVD **0.4263** |
+| [16 收入改写](experience/16/README.md) | 同一批卡只改收入分布（19 张 ≤50k、31 张 over $50,000） | deepseek-v4-pro **已完成**（50 人、2000 题）。MiniMax-M3.1-Flash 在 25/50、1000 题处被叫停，**不能当作完整 n=50** | deepseek mean TVD **0.398461**。MiniMax 仅已完成部分约为 0.3969，不可与完整 50 人直接比 |
+| [17 Work path 改写](experience/17/README.md) | 在 16 的卡上，再改 >$50k 的 31 张 Work path；deepseek-v4-pro | 在 22/50、880 题处被叫停，**不能和完整 n=50 直接比较** | 仅已完成部分 mean TVD **0.409306** |
+| [18 映射修复前的 atus_expanded](experience/18/README.md) | 模板合成 Basics / Life history；Twin-2K 50×40 与 BDM 50×7；多模型 | 总任务未完成：deepseek 两套完成；gpt-5.5 两套因 CR 400 失败；glm Twin-2K 未全完，BDM 完成 | deepseek 的 Twin-2K mean TVD **0.086** 等对应**映射修复前的坏卡**，不要当成修复后的结果。详见 [18](experience/18/README.md) |
+| [19 映射修复后](experience/19/README.md) | 修好 QID 人口学映射后再跑同一方法；deepseek-v4-pro，Twin-2K 50 人、2000 题 | 已完成 | mean TVD **0.103**，Top-1 0.600，个体准确率 0.694，Fisher z 相关约 0.404，Glass Δ 约 0.202，SD 比约 1.006 |
+| [20 skill 对照](experience/20/README.md) | `atus_expanded` vs `atus_expanded_skill`；deepseek-v4-flash。主实验 twin2k_500 为 **4350** 题（不是纯 QID9 的 2000 题），另有 BDM 与 mega | 主目录已结束（mega 评分为空）。部分变体未完成，不能当主结果的完整替代 | 两套口径不要混用。manifest 的 accuracy：twin2k_500 为 0.52796 vs 0.44729（skill 减基线为 −0.0807）。后写六指标中，twin2k_500 的 mean TVD 为 0.32124 vs 0.22090。本机可能还没有 `data/twin2k_500/subjects.jsonl` 等缓存 |
+
+## 未编号（不要当成已完成实验）
+
+- **PSI**：只有共享数据归档，尚未做成实验，见 [data/DATA.md](data/DATA.md)。
+- **主线里的 GLM**：01–14 中一直暂停，不要与 18 里曾跑过的 `glm-5.3` 混为一谈。
+- **计划中的 income100 等目录**：没有可用的完整仿真输出，故未编号。说明见 [EXPERIMENTS.md](experience/EXPERIMENTS.md)。
+
+## 在一个实验里怎么跑
+
+详细步骤写在各实验 README 的「如何复现」一节。以 [01](experience/01/README.md) 为例：
+
+```bash
+cd experience/01
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements-dev.txt
+python3 scripts/verify_locks.py          # 无 API；校验锁定 93 人与本机数据哈希
+python3 -m pytest tests -q
+cd simulation
+python3 simulate.py --limit-subjects 1   # 在线仿真需要该实验目录下的 .env 中的 CR_API_KEY
+python3 evaluate.py                      # 离线评测，需要本机已有 responses.jsonl
+```
+
+共享问卷与 outcomes 从仓库根的 `data/` 读取。在线仿真尚未在本仓库环境中从头重跑，需要自备密钥，且不要提交 `.env`。

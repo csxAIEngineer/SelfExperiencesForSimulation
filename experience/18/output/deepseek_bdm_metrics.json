@@ -1,0 +1,35 @@
+{
+  "dataset": "bdm_lettuce",
+  "model": "deepseek-v4-pro",
+  "method": "atus_expanded",
+  "partial_experiment": true,
+  "table": {
+    "dataset": "bdm_lettuce",
+    "model": "deepseek-v4-pro",
+    "mean_tvd": 0.8514285714285714,
+    "mean_top1_acc": 0.14285714285714285,
+    "indiv_acc": 0.8515657142857143,
+    "fisher_z_corr": 0.08405521182729402,
+    "glass_delta": -0.002236803062523835,
+    "sd_ratio": 0.5522285744749847
+  },
+  "detail": {
+    "indiv_acc": 0.8515657142857143,
+    "fisher_z_corr": 0.08405521182729402,
+    "glass_delta": -0.002236803062523835,
+    "sd_ratio": 0.5522285744749847,
+    "n_items_coded": 7,
+    "n_items_corr": 7,
+    "n_items_glass": 7,
+    "n_items_sd": 7,
+    "n_pairs_coded": 350,
+    "skipped_zero_span": 0,
+    "skipped_zero_var_corr": 0,
+    "mean_tvd": 0.8514285714285714,
+    "n_items_tvd": 7,
+    "mean_top1_acc": 0.14285714285714285,
+    "n_items_top1": 7,
+    "encode_failures_among_labeled": 0,
+    "encoding": "WTP: float CAD with span=10; purchase TRUE/FALSE -> 1/0 with span=1"
+  }
+}

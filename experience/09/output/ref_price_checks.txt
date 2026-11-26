@@ -1,0 +1,269 @@
+locked protocol: Desktop R臂_prompt.md; 7 models confirmed 2026-11-16
+triplet sha256 5ab41b0772a5b26e5802a2236e0e9ae955b6cf2e4b4a72e963a36c53ca853433 expected 5ab41b0772a5b26e5802a2236e0e9ae955b6cf2e4b4a72e963a36c53ca853433
+PASS 5 regular prices: n=40 range=$0.88-$29.99 median_cv=0.0010274630731675778
+PASS 7 phase1 unchanged: phase-1 directories {model}/, {model}__need-inject/, {model}__three-option/ are absent from this isolated ref-price worktree and were not written
+human baseline (fixed, humans never saw these sentences): p(0)=0.731, p(100)=0.381, p(200)=0.122, beta=-0.01486
+PR-1: no arm's alpha falls significantly; gemini p(0) >= 0.97
+PR-2: if R1 calibrates beta to human while alpha is locked, p(100) would rise to 74-93%
+
+model gemini-3.8-flash
+arm R0
+PASS 1 coverage: rows=3720 subjects=93 complete40=93 duplicate=False
+PASS 2 triplet sha256: 5ab41b0772a5b26e5802a2236e0e9ae955b6cf2e4b4a72e963a36c53ca853433
+PASS 3 sentence match: 3720/3720
+PASS 4 price clause once: 3720/3720
+PASS 5 regular prices: n=40 range=$0.88-$29.99 median_cv=0.0010274630731675778
+PASS 6 parse rate: 1.000000 unmapped=0
+PASS 7 phase1 unchanged: phase-1 directories {model}/, {model}__need-inject/, {model}__three-option/ are absent from this isolated ref-price worktree and were not written
+PASS 8 no fully unmapped subject: none
+arm R1
+PASS 1 coverage: rows=3720 subjects=93 complete40=93 duplicate=False
+PASS 2 triplet sha256: 5ab41b0772a5b26e5802a2236e0e9ae955b6cf2e4b4a72e963a36c53ca853433
+PASS 3 sentence match: 3720/3720
+PASS 4 price clause once: 3720/3720
+PASS 5 regular prices: n=40 range=$0.88-$29.99 median_cv=0.0010274630731675778
+PASS 6 parse rate: 1.000000 unmapped=0
+PASS 7 phase1 unchanged: phase-1 directories {model}/, {model}__need-inject/, {model}__three-option/ are absent from this isolated ref-price worktree and were not written
+PASS 8 no fully unmapped subject: none
+arm R2
+PASS 1 coverage: rows=3720 subjects=93 complete40=93 duplicate=False
+PASS 2 triplet sha256: 5ab41b0772a5b26e5802a2236e0e9ae955b6cf2e4b4a72e963a36c53ca853433
+PASS 3 sentence match: 3720/3720
+PASS 4 price clause once: 3720/3720
+PASS 5 regular prices: n=40 range=$0.88-$29.99 median_cv=0.0010274630731675778
+PASS 6 parse rate: 1.000000 unmapped=0
+PASS 7 phase1 unchanged: phase-1 directories {model}/, {model}__need-inject/, {model}__three-option/ are absent from this isolated ref-price worktree and were not written
+PASS 8 no fully unmapped subject: none
+PASS MC-H: R1 p(200)=7.884296738705115e-05 R0 p(200)=0.010197244239894033 (point estimate must be lower on R1)
+PASS MC-L: gemini-3.8-flash R1 p(0)=0.9998298041224338 (pre-registered >= 0.97)
+PASS PR-1 R0 p(0)=0.9829025066780991
+PASS PR-1 R1 p(0)=0.9998298041224338
+PASS PR-1 R2 p(0)=0.9988929394824002
+DESC length covariate (R1 vs R0, not a criterion): gamma=3.283601194145609 se=0.9807305894495058 CI=(1.8196151792126274, 5.576898542385736) lambda=-0.8651052714433896 delta=-0.04908373243022545 gamma_significant_after_length=True
+CELL unclassified: Δβ=sig<0, Δα=not ≈0, R1 p(100)=0.4050
+R1-R0 Δα=4.626812280414628 [3.272430094329952, 6.8543549673083195] Δβ=-0.04749698848595886 [-0.06953370753394113, -0.034701881527503683] Δp(0)=0.016927297444334743 Δp(100)=-0.029923723673550395 Δp(200)=-0.010118401272506981
+R2-R0 (auxiliary) Δα=2.7533612124198443 Δβ=-0.03115648702539779 Δp(0)=0.015990432804301125 Δp(100)=-0.08606693730449788 Δp(200)=-0.009879302487461022
+RESULT PASS
+
+model deepseek-flash
+arm R0
+PASS 1 coverage: rows=3720 subjects=93 complete40=93 duplicate=False
+PASS 2 triplet sha256: 5ab41b0772a5b26e5802a2236e0e9ae955b6cf2e4b4a72e963a36c53ca853433
+PASS 3 sentence match: 3720/3720
+PASS 4 price clause once: 3720/3720
+PASS 5 regular prices: n=40 range=$0.88-$29.99 median_cv=0.0010274630731675778
+PASS 6 parse rate: 1.000000 unmapped=0
+PASS 7 phase1 unchanged: phase-1 directories {model}/, {model}__need-inject/, {model}__three-option/ are absent from this isolated ref-price worktree and were not written
+PASS 8 no fully unmapped subject: none
+arm R1
+PASS 1 coverage: rows=3720 subjects=93 complete40=93 duplicate=False
+PASS 2 triplet sha256: 5ab41b0772a5b26e5802a2236e0e9ae955b6cf2e4b4a72e963a36c53ca853433
+PASS 3 sentence match: 3720/3720
+PASS 4 price clause once: 3720/3720
+PASS 5 regular prices: n=40 range=$0.88-$29.99 median_cv=0.0010274630731675778
+PASS 6 parse rate: 1.000000 unmapped=0
+PASS 7 phase1 unchanged: phase-1 directories {model}/, {model}__need-inject/, {model}__three-option/ are absent from this isolated ref-price worktree and were not written
+PASS 8 no fully unmapped subject: none
+arm R2
+PASS 1 coverage: rows=3720 subjects=93 complete40=93 duplicate=False
+PASS 2 triplet sha256: 5ab41b0772a5b26e5802a2236e0e9ae955b6cf2e4b4a72e963a36c53ca853433
+PASS 3 sentence match: 3720/3720
+PASS 4 price clause once: 3720/3720
+PASS 5 regular prices: n=40 range=$0.88-$29.99 median_cv=0.0010274630731675778
+PASS 6 parse rate: 1.000000 unmapped=0
+PASS 7 phase1 unchanged: phase-1 directories {model}/, {model}__need-inject/, {model}__three-option/ are absent from this isolated ref-price worktree and were not written
+PASS 8 no fully unmapped subject: none
+PASS MC-H: R1 p(200)=5.141191918449403e-05 R0 p(200)=0.29459236712899933 (point estimate must be lower on R1)
+RECORD MC-L: deepseek-flash R1 p(0)=0.9999548547669606 (drop allowed; recorded only)
+DESC length covariate (R1 vs R0, not a criterion): gamma=5.742508074709776 se=1.183536929099204 CI=(4.092342031718537, 8.612082334440077) lambda=-1.086101203768961 delta=-0.08460105089392882 gamma_significant_after_length=True
+CELL unclassified: Δβ=sig<0, Δα=not ≈0, R1 p(100)=0.5162
+R1-R0 Δα=7.309779607960799 [5.6676031602322965, 10.33710980989565] Δβ=-0.0815609273620399 [-0.10925413393021811, -0.0664646900236879] Δp(0)=0.0631764328481319 Δp(100)=-0.19702470287695273 Δp(200)=-0.2945409552098148
+R2-R0 (auxiliary) Δα=4.770003637157863 Δβ=-0.05697263838849553 Δp(0)=0.06264958113630403 Δp(100)=-0.2172556688542474 Δp(200)=-0.2940383203769421
+RESULT PASS
+
+model gemini-3.5-flash
+arm R0
+PASS 1 coverage: rows=3720 subjects=93 complete40=93 duplicate=False
+PASS 2 triplet sha256: 5ab41b0772a5b26e5802a2236e0e9ae955b6cf2e4b4a72e963a36c53ca853433
+PASS 3 sentence match: 3720/3720
+PASS 4 price clause once: 3720/3720
+PASS 5 regular prices: n=40 range=$0.88-$29.99 median_cv=0.0010274630731675778
+PASS 6 parse rate: 0.999731 unmapped=1
+PASS 7 phase1 unchanged: phase-1 directories {model}/, {model}__need-inject/, {model}__three-option/ are absent from this isolated ref-price worktree and were not written
+PASS 8 no fully unmapped subject: none
+arm R1
+PASS 1 coverage: rows=3720 subjects=93 complete40=93 duplicate=False
+PASS 2 triplet sha256: 5ab41b0772a5b26e5802a2236e0e9ae955b6cf2e4b4a72e963a36c53ca853433
+PASS 3 sentence match: 3720/3720
+PASS 4 price clause once: 3720/3720
+PASS 5 regular prices: n=40 range=$0.88-$29.99 median_cv=0.0010274630731675778
+PASS 6 parse rate: 1.000000 unmapped=0
+PASS 7 phase1 unchanged: phase-1 directories {model}/, {model}__need-inject/, {model}__three-option/ are absent from this isolated ref-price worktree and were not written
+PASS 8 no fully unmapped subject: none
+arm R2
+PASS 1 coverage: rows=3720 subjects=93 complete40=93 duplicate=False
+PASS 2 triplet sha256: 5ab41b0772a5b26e5802a2236e0e9ae955b6cf2e4b4a72e963a36c53ca853433
+PASS 3 sentence match: 3720/3720
+PASS 4 price clause once: 3720/3720
+PASS 5 regular prices: n=40 range=$0.88-$29.99 median_cv=0.0010274630731675778
+PASS 6 parse rate: 1.000000 unmapped=0
+PASS 7 phase1 unchanged: phase-1 directories {model}/, {model}__need-inject/, {model}__three-option/ are absent from this isolated ref-price worktree and were not written
+PASS 8 no fully unmapped subject: none
+PASS MC-H: R1 p(200)=7.331436631791457e-05 R0 p(200)=0.02974656673968913 (point estimate must be lower on R1)
+PASS MC-L: gemini-3.5-flash R1 p(0)=0.9999344998400238 (pre-registered >= 0.97)
+PASS PR-1 R0 p(0)=0.9734724790667122
+PASS PR-1 R1 p(0)=0.9999344998400238
+PASS PR-1 R2 p(0)=0.9991371993699248
+DESC length covariate (R1 vs R0, not a criterion): gamma=5.102473478758525 se=1.321554320095662 CI=(3.2395376868299595, 8.492378245707222) lambda=-0.5824616549244067 delta=-0.061092418243418656 gamma_significant_after_length=True
+CELL unclassified: Δβ=sig<0, Δα=not ≈0, R1 p(100)=0.5141
+R1-R0 Δα=6.030705636194353 [4.25457859002741, 9.292707964078808] Δβ=-0.06033271353421483 [-0.09123500865825186, -0.04394868640360454] Δp(0)=0.026462020773311612 Δp(100)=-0.0006408967704718549 Δp(200)=-0.029673252373371217
+R2-R0 (auxiliary) Δα=3.4517769056846688 Δβ=-0.0364131082585693 Δp(0)=0.02566472030321265 Δp(100)=-0.04733287825473498 Δp(200)=-0.0290819853040362
+RESULT PASS
+
+model deepseek-v4-flash
+arm R0
+PASS 1 coverage: rows=3720 subjects=93 complete40=93 duplicate=False
+PASS 2 triplet sha256: 5ab41b0772a5b26e5802a2236e0e9ae955b6cf2e4b4a72e963a36c53ca853433
+PASS 3 sentence match: 3720/3720
+PASS 4 price clause once: 3720/3720
+PASS 5 regular prices: n=40 range=$0.88-$29.99 median_cv=0.0010274630731675778
+PASS 6 parse rate: 1.000000 unmapped=0
+PASS 7 phase1 unchanged: phase-1 directories {model}/, {model}__need-inject/, {model}__three-option/ are absent from this isolated ref-price worktree and were not written
+PASS 8 no fully unmapped subject: none
+arm R1
+PASS 1 coverage: rows=3720 subjects=93 complete40=93 duplicate=False
+PASS 2 triplet sha256: 5ab41b0772a5b26e5802a2236e0e9ae955b6cf2e4b4a72e963a36c53ca853433
+PASS 3 sentence match: 3720/3720
+PASS 4 price clause once: 3720/3720
+PASS 5 regular prices: n=40 range=$0.88-$29.99 median_cv=0.0010274630731675778
+PASS 6 parse rate: 1.000000 unmapped=0
+PASS 7 phase1 unchanged: phase-1 directories {model}/, {model}__need-inject/, {model}__three-option/ are absent from this isolated ref-price worktree and were not written
+PASS 8 no fully unmapped subject: none
+arm R2
+PASS 1 coverage: rows=3720 subjects=93 complete40=93 duplicate=False
+PASS 2 triplet sha256: 5ab41b0772a5b26e5802a2236e0e9ae955b6cf2e4b4a72e963a36c53ca853433
+PASS 3 sentence match: 3720/3720
+PASS 4 price clause once: 3720/3720
+PASS 5 regular prices: n=40 range=$0.88-$29.99 median_cv=0.0010274630731675778
+PASS 6 parse rate: 1.000000 unmapped=0
+PASS 7 phase1 unchanged: phase-1 directories {model}/, {model}__need-inject/, {model}__three-option/ are absent from this isolated ref-price worktree and were not written
+PASS 8 no fully unmapped subject: none
+PASS MC-H: R1 p(200)=0.0007484778577136003 R0 p(200)=0.2432584989418262 (point estimate must be lower on R1)
+RECORD MC-L: deepseek-v4-flash R1 p(0)=0.998317012876619 (pre-registration named gemini and deepseek-flash)
+DESC length covariate (R1 vs R0, not a criterion): gamma=2.7669630457592254 se=0.42675500006926154 CI=(2.011585258369124, 3.6525993996503603) lambda=-0.8188894411078717 delta=-0.051807438485168444 gamma_significant_after_length=True
+CELL unclassified: Δβ=sig<0, Δα=not ≈0, R1 p(100)=0.4000
+R1-R0 Δα=4.082383551596296 [3.4197067845011873, 4.926527973593834] Δβ=-0.05072103336414882 [-0.05913284596304925, -0.04440614869298095] Δp(0)=0.08918214928058299 Δp(100)=-0.24204728986170854 Δp(200)=-0.2425100210841126
+R2-R0 (auxiliary) Δα=3.8097727167122186 Δβ=-0.04954801894249106 Δp(0)=0.08865588481990372 Δp(100)=-0.2786777614978466 Δp(200)=-0.24253791523657028
+RESULT PASS
+
+model claude-opus-5-5
+arm R0
+PASS 1 coverage: rows=3720 subjects=93 complete40=93 duplicate=False
+PASS 2 triplet sha256: 5ab41b0772a5b26e5802a2236e0e9ae955b6cf2e4b4a72e963a36c53ca853433
+PASS 3 sentence match: 3720/3720
+PASS 4 price clause once: 3720/3720
+PASS 5 regular prices: n=40 range=$0.88-$29.99 median_cv=0.0010274630731675778
+PASS 6 parse rate: 1.000000 unmapped=0
+PASS 7 phase1 unchanged: phase-1 directories {model}/, {model}__need-inject/, {model}__three-option/ are absent from this isolated ref-price worktree and were not written
+PASS 8 no fully unmapped subject: none
+arm R1
+PASS 1 coverage: rows=3720 subjects=93 complete40=93 duplicate=False
+PASS 2 triplet sha256: 5ab41b0772a5b26e5802a2236e0e9ae955b6cf2e4b4a72e963a36c53ca853433
+PASS 3 sentence match: 3720/3720
+PASS 4 price clause once: 3720/3720
+PASS 5 regular prices: n=40 range=$0.88-$29.99 median_cv=0.0010274630731675778
+PASS 6 parse rate: 1.000000 unmapped=0
+PASS 7 phase1 unchanged: phase-1 directories {model}/, {model}__need-inject/, {model}__three-option/ are absent from this isolated ref-price worktree and were not written
+PASS 8 no fully unmapped subject: none
+arm R2
+PASS 1 coverage: rows=3720 subjects=93 complete40=93 duplicate=False
+PASS 2 triplet sha256: 5ab41b0772a5b26e5802a2236e0e9ae955b6cf2e4b4a72e963a36c53ca853433
+PASS 3 sentence match: 3720/3720
+PASS 4 price clause once: 3720/3720
+PASS 5 regular prices: n=40 range=$0.88-$29.99 median_cv=0.0010274630731675778
+PASS 6 parse rate: 1.000000 unmapped=0
+PASS 7 phase1 unchanged: phase-1 directories {model}/, {model}__need-inject/, {model}__three-option/ are absent from this isolated ref-price worktree and were not written
+PASS 8 no fully unmapped subject: none
+PASS MC-H: R1 p(200)=0.0016240670893625775 R0 p(200)=0.05856942633120404 (point estimate must be lower on R1)
+RECORD MC-L: claude-opus-5-5 R1 p(0)=0.9916506022326487 (pre-registration named gemini and deepseek-flash)
+DESC length covariate (R1 vs R0, not a criterion): gamma=0.13109256583945214 se=0.23234672797367226 CI=(-0.2799322119206742, 0.6253675096984369) lambda=-1.2669175739801133 delta=-0.03126600553882302 gamma_significant_after_length=False
+CELL unclassified: Δβ=sig<0, Δα=not ≈0, R1 p(100)=0.3053
+R1-R0 Δα=2.119440764568552 [1.7946689504780509, 2.5206621573079526] Δβ=-0.02881724662192348 [-0.03299924419923302, -0.025350951098704062] Δp(0)=0.05716412058058484 Δp(100)=-0.17973584777781365 Δp(200)=-0.05694535924184146
+R2-R0 (auxiliary) Δα=1.761383575108685 Δβ=-0.022578232814800567 Δp(0)=0.053612092213226825 Δp(100)=-0.12063787667512738 Δp(200)=-0.05462480843081433
+RESULT PASS
+
+model MiniMax-M3.1-Flash
+arm R0
+PASS 1 coverage: rows=3720 subjects=93 complete40=93 duplicate=False
+PASS 2 triplet sha256: 5ab41b0772a5b26e5802a2236e0e9ae955b6cf2e4b4a72e963a36c53ca853433
+PASS 3 sentence match: 3720/3720
+PASS 4 price clause once: 3720/3720
+PASS 5 regular prices: n=40 range=$0.88-$29.99 median_cv=0.0010274630731675778
+PASS 6 parse rate: 1.000000 unmapped=0
+PASS 7 phase1 unchanged: phase-1 directories {model}/, {model}__need-inject/, {model}__three-option/ are absent from this isolated ref-price worktree and were not written
+PASS 8 no fully unmapped subject: none
+arm R1
+PASS 1 coverage: rows=3720 subjects=93 complete40=93 duplicate=False
+PASS 2 triplet sha256: 5ab41b0772a5b26e5802a2236e0e9ae955b6cf2e4b4a72e963a36c53ca853433
+PASS 3 sentence match: 3720/3720
+PASS 4 price clause once: 3720/3720
+PASS 5 regular prices: n=40 range=$0.88-$29.99 median_cv=0.0010274630731675778
+PASS 6 parse rate: 1.000000 unmapped=0
+PASS 7 phase1 unchanged: phase-1 directories {model}/, {model}__need-inject/, {model}__three-option/ are absent from this isolated ref-price worktree and were not written
+PASS 8 no fully unmapped subject: none
+arm R2
+PASS 1 coverage: rows=3720 subjects=93 complete40=93 duplicate=False
+PASS 2 triplet sha256: 5ab41b0772a5b26e5802a2236e0e9ae955b6cf2e4b4a72e963a36c53ca853433
+PASS 3 sentence match: 3720/3720
+PASS 4 price clause once: 3720/3720
+PASS 5 regular prices: n=40 range=$0.88-$29.99 median_cv=0.0010274630731675778
+PASS 6 parse rate: 1.000000 unmapped=0
+PASS 7 phase1 unchanged: phase-1 directories {model}/, {model}__need-inject/, {model}__three-option/ are absent from this isolated ref-price worktree and were not written
+PASS 8 no fully unmapped subject: none
+PASS MC-H: R1 p(200)=2.2341400859837737e-06 R0 p(200)=0.32506061308797546 (point estimate must be lower on R1)
+RECORD MC-L: MiniMax-M3.1-Flash R1 p(0)=0.9999997068099322 (pre-registration named gemini and deepseek-flash)
+DESC length covariate (R1 vs R0, not a criterion): gamma=11.263046865739756 se=2.4269824148369916 CI=(7.798197978792303, 17.249934275291757) lambda=-0.6648033428425962 delta=-0.12440368805711115 gamma_significant_after_length=True
+CELL unclassified: Δβ=sig<0, Δα=not ≈0, R1 p(100)=0.7341
+R1-R0 Δα=12.17949614981471 [8.888462615734761, 17.93367855000766] Δβ=-0.12230268422841374 [-0.17626894720197933, -0.0920337890458171] Δp(0)=0.05401555641258704 Δp(100)=-0.00979271693041528 Δp(200)=-0.32505837894788947
+R2-R0 (auxiliary) Δα=8.710613422617119 Δβ=-0.0908746247243548 Δp(0)=0.05400643803603955 Δp(100)=-0.07805206866736247 Δp(200)=-0.32502325496188356
+RESULT PASS
+
+model gemini-3.5-flash-lite
+arm R0
+PASS 1 coverage: rows=3720 subjects=93 complete40=93 duplicate=False
+PASS 2 triplet sha256: 5ab41b0772a5b26e5802a2236e0e9ae955b6cf2e4b4a72e963a36c53ca853433
+PASS 3 sentence match: 3720/3720
+PASS 4 price clause once: 3720/3720
+PASS 5 regular prices: n=40 range=$0.88-$29.99 median_cv=0.0010274630731675778
+PASS 6 parse rate: 1.000000 unmapped=0
+PASS 7 phase1 unchanged: phase-1 directories {model}/, {model}__need-inject/, {model}__three-option/ are absent from this isolated ref-price worktree and were not written
+PASS 8 no fully unmapped subject: none
+arm R1
+PASS 1 coverage: rows=3720 subjects=93 complete40=93 duplicate=False
+PASS 2 triplet sha256: 5ab41b0772a5b26e5802a2236e0e9ae955b6cf2e4b4a72e963a36c53ca853433
+PASS 3 sentence match: 3720/3720
+PASS 4 price clause once: 3720/3720
+PASS 5 regular prices: n=40 range=$0.88-$29.99 median_cv=0.0010274630731675778
+PASS 6 parse rate: 1.000000 unmapped=0
+PASS 7 phase1 unchanged: phase-1 directories {model}/, {model}__need-inject/, {model}__three-option/ are absent from this isolated ref-price worktree and were not written
+PASS 8 no fully unmapped subject: none
+arm R2
+PASS 1 coverage: rows=3720 subjects=93 complete40=93 duplicate=False
+PASS 2 triplet sha256: 5ab41b0772a5b26e5802a2236e0e9ae955b6cf2e4b4a72e963a36c53ca853433
+PASS 3 sentence match: 3720/3720
+PASS 4 price clause once: 3720/3720
+PASS 5 regular prices: n=40 range=$0.88-$29.99 median_cv=0.0010274630731675778
+PASS 6 parse rate: 1.000000 unmapped=0
+PASS 7 phase1 unchanged: phase-1 directories {model}/, {model}__need-inject/, {model}__three-option/ are absent from this isolated ref-price worktree and were not written
+PASS 8 no fully unmapped subject: none
+PASS MC-H: R1 p(200)=2.2528357676579654e-05 R0 p(200)=0.27590446151583065 (point estimate must be lower on R1)
+PASS MC-L: gemini-3.5-flash-lite R1 p(0)=0.9999978380025305 (pre-registered >= 0.97)
+FAIL PR-1 R0 p(0)=0.9425648587302168
+PASS PR-1 R1 p(0)=0.9999978380025305
+PASS PR-1 R2 p(0)=0.9981535423917292
+DESC length covariate (R1 vs R0, not a criterion): gamma=9.642360164601719 se=2.1888020581060497 CI=(6.593524261491415, 15.557720246096043) lambda=-0.3902174334462581 delta=-0.10052929993512225 gamma_significant_after_length=True
+CELL unclassified: Δβ=sig<0, Δα=not ≈0, R1 p(100)=0.7635
+R1-R0 Δα=10.246527447814984 [7.156383857233667, 16.241558773861218] Δβ=-0.09991185964645562 [-0.15320907446885448, -0.0721204518694862] Δp(0)=0.05743297927231372 Δp(100)=0.04914835506987614 Δp(200)=-0.27588193315815407
+R2-R0 (auxiliary) Δα=3.494689718061939 Δβ=-0.03658356553142887 Δp(0)=0.05558868366151237 Δp(100)=-0.034532159732323264 Δp(200)=-0.2676350823173843
+RESULT FAIL
+

@@ -1,0 +1,28 @@
+{
+  "card_fix": "twin2k_qid_mapped_atus_expanded",
+  "n_subjects": 50,
+  "n_rows": 2000,
+  "seed": 42,
+  "method": "atus_expanded",
+  "model": "deepseek-v4-pro",
+  "table": [
+    {
+      "dataset": "twin2k_500",
+      "model": "deepseek-v4-pro",
+      "mean_tvd": 0.10300000000000001,
+      "mean_top1_acc": 0.6,
+      "indiv_acc": 0.6940000000000001,
+      "fisher_z_corr": 0.40407631198124105,
+      "glass_delta": 0.2015394496074096,
+      "sd_ratio": 1.0059746908985463
+    }
+  ],
+  "labels": {
+    "mean_tvd": "TVD",
+    "mean_top1_acc": "Top-1 Accuracy（众数一致）",
+    "indiv_acc": "个体准确率（1−MAD/range）",
+    "fisher_z_corr": "跨人相关（Fisher z 平均）",
+    "glass_delta": "Glass Δ",
+    "sd_ratio": "SD 比"
+  }
+}

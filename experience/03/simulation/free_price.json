@@ -1,0 +1,11 @@
+{
+  "datasets": [
+    "twin2k_500"
+  ],
+  "outcomes": "../../data/prepro/outcomes/twin2k_500/outcomes.jsonl",
+  "sample": "persona/sample.json",
+  "responses_dir": "outputs/simulate",
+  "output_dir": "outputs/evaluate/free_price",
+  "bootstrap_replicates": 1000,
+  "bootstrap_seed": 42
+}

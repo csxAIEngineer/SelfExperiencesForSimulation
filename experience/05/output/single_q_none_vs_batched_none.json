@@ -1,0 +1,77 @@
+{
+  "dataset": "twin2k_500",
+  "sample_size": 93,
+  "seed": 42,
+  "model": "gemini-3.8-flash",
+  "temperature": 0,
+  "reasoning_effort": "none",
+  "note": "Same locked sample. Batched arm packs 40 questions in one request; single-question arm sends persona plus one question per request. Official option-matched metrics. Numbers copied from the completed evaluate run.",
+  "arms": {
+    "batched_none": {
+      "protocol": "batched_none",
+      "model": "gemini-3.8-flash",
+      "reasoning_effort": "none",
+      "temperature": 0,
+      "individual_accuracy_micro": 0.7091397849462365,
+      "matched_mean_tvd": 0.1043010752688172,
+      "matched_mean_top1_acc": 0.525,
+      "cross_person_pearson": 0.35306348555256295,
+      "glass_delta": 0.6721265296109021,
+      "sd_ratio": 0.48357728841672737,
+      "free_to_first_positive": -0.0253180846930847,
+      "free_endpoint_call": "inconclusive",
+      "n_complete_subjects": 93,
+      "n_unmapped_model": 0,
+      "n_parse_errors": 0,
+      "n_subjects": 93,
+      "n_questions": 3720
+    },
+    "single_question_none": {
+      "protocol": "single_question_none",
+      "model": "gemini-3.8-flash",
+      "reasoning_effort": "none",
+      "temperature": 0,
+      "individual_accuracy_micro": 0.685752688172043,
+      "matched_mean_tvd": 0.13521505376344084,
+      "matched_mean_top1_acc": 0.35,
+      "cross_person_pearson": 0.36877813024553757,
+      "glass_delta": 0.8965184286961859,
+      "sd_ratio": 0.6491196076406335,
+      "free_to_first_positive": -0.02813193750693751,
+      "free_jump_ci_low": -0.06175138663419913,
+      "free_jump_ci_high": 0.0023465909090909036,
+      "free_endpoint_call": "inconclusive",
+      "n_complete_subjects": 89,
+      "n_unmapped_model": 4,
+      "n_parse_errors": 0,
+      "n_subjects": 93,
+      "n_questions": 3720
+    }
+  },
+  "unmapped_single_question": [
+    {
+      "subject_id": "1075",
+      "question_id": "QID9_18",
+      "price_usd": "3.62",
+      "raw_answer": "May or may not purchase"
+    },
+    {
+      "subject_id": "913",
+      "question_id": "QID9_7",
+      "price_usd": "31.94",
+      "raw_answer": "I would definitely not purchase this product"
+    },
+    {
+      "subject_id": "905",
+      "question_id": "QID9_17",
+      "price_usd": "13.22",
+      "raw_answer": "I would definitely not purchase this product"
+    },
+    {
+      "subject_id": "286",
+      "question_id": "QID9_7",
+      "price_usd": "19.94",
+      "raw_answer": "I would definitely not purchase this product"
+    }
+  ]
+}

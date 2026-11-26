@@ -1,0 +1,8 @@
+{
+  "responses_dir": "outputs/simulate",
+  "outcomes_dir": "../../data/prepro/outcomes",
+  "output": "outputs/evaluate/experience01/report.json",
+  "datasets": [
+    "twin2k_500"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "updated_at": "2026-11-06T13:23:58+0800",
+  "method": "user_persona_card",
+  "model": "MiniMax-M3.1-Flash",
+  "seed": 42,
+  "batch_size": 40,
+  "note": "income-fixed user persona text (19/31); MiniMax-M3.1-Flash; one CR call per subject (40 QID9)",
+  "status": "stopped_partial",
+  "batches_done": 25,
+  "batches_total": 50,
+  "batches_failed": 0,
+  "cases_done": 1000,
+  "eta_seconds_if_remaining_uncached": 1678.3,
+  "note_stop": "User stopped ~25/50; scored completed only",
+  "scored": true,
+  "mean_tvd": 0.396942675,
+  "polar_count": 18
+}

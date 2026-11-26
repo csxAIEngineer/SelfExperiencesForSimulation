@@ -1,0 +1,18 @@
+{
+  "updated_at": "2026-11-06T14:27:22+0800",
+  "method": "user_persona_card",
+  "model": "deepseek-v4-pro",
+  "seed": 42,
+  "batch_size": 40,
+  "note": "income+workpath-fixed user persona text (19/31; over$50k Work path→finance/IT); one CR call per subject (40 QID9)",
+  "status": "stopped_partial",
+  "batches_done": 22,
+  "batches_total": 50,
+  "batches_failed": 0,
+  "cases_done": 880,
+  "note_stop": "User stopped ~22/50; scored completed only; seed=42",
+  "scored": true,
+  "mean_tvd": 0.409306,
+  "polar_count": 17,
+  "extreme_count": 23
+}

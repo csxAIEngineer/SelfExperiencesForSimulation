@@ -1,0 +1,52 @@
+# 07 B 臂一期：需求状态注入
+
+
+## 如何复现
+
+```bash
+cd experience/07
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements-dev.txt
+python3 scripts/verify_locks.py
+python3 -m pytest tests -q
+cd simulation
+python3 simulate.py
+python3 arm_b_report.py --help
+```
+
+> **主线 01–14。** 锁定 Twin-2K-500，n=93，seed 42，人物卡为 `basic-info-v2` 仅人口学。完整目录见根目录 [EXPERIMENTS.md](../EXPERIMENTS.md)。
+
+## 目的
+
+在人物卡本身没有库存 / 近期购买信息的前提下，向题干注入需求状态句（high / low / filler），看模型会不会使用这条信息。格式仍是与 01 同构的两选项。
+
+与 08 拆分的依据：一期是 3 条文案、7 个模型；二期换成 N1–N4 剂量刻度并增加 BUD，且只跑了 3 个模型。
+
+## 样本
+
+与 01 相同。需求句按任务书在人 / 题上分配。
+
+## 人物卡
+
+同 01。需求信息写在题干里，不写进 `cards.jsonl`。这是 prompting 干预，不是新的 persona 版本。
+
+## 模型
+
+7 个模型（与 06 相同集合）。
+
+## 状态
+
+已完成。任务书：`/Users/shaneson/WorkBuddy/2026-11-06-15-39-01/19_B臂需求注入_Agent任务书.md`。
+
+## 复现
+
+- **配置**：`experience/07/simulation/config.json`（`arm=need-inject`），7 个模型。需求句在题干，不进人物卡。
+- **已放入的汇总**：`experience/07/output/arm_B_metrics.csv`、`arm_B_e7.csv`。未放入逐人 `arm_B_sentences.csv`。
+
+## 原路径（本机权威落盘，不是 git 副本）
+
+
+- 评测：`/Users/shaneson/download/AiAgent/reports/arm-b/`
+- 回答：`/Users/shaneson/download/AiAgent/raw/tree/outputs/simulate/<model>__need-inject/`
+- 打包：`.../archives/armB__need-inject.tar.gz`
+- 代码：`scripts/arm_b_report.py`、`config/simulate_need_inject.json`（ref-price / dual-path 工作树）
