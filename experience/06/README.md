@@ -9,12 +9,15 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
 python3 scripts/verify_locks.py
 python3 -m pytest tests -q
+python3 ../../fetch_outputs.py --exp 01 06   # prepare 需 01 基线；score 需本臂 raw（Release data-v2）
 cd simulation
 python3 simulate.py
 python3 arm_a_report.py prepare
 python3 arm_a_report.py score
 ```
 报告会使用 `../persona/sample.json`。需要本机回答文件。
+
+**raw 通道与依赖链**：git 不含 `responses.jsonl`；本机镜像在 `output/responses/`（2026-11-27，7 模型 `__three-option`，sha256 与源一致），对外为 Release zip（见 [DATA_RELEASES.md](../../DATA_RELEASES.md)）。`prepare` 由 **01 基线**生成 `triplets.parquet`（3,720 行 + sha256），该文件又被 07/08 的评测复用；`score` 读本臂 `__three-option` 回答。离线跑时把配置 `responses_dir` 从 `outputs/simulate` 改指 `output/responses`。
 
 > **主线 01–14。** 锁定 Twin-2K-500，n=93，seed 42，人物卡为 `basic-info-v2` 仅人口学。完整目录见根目录 [EXPERIMENTS.md](../EXPERIMENTS.md)。
 
@@ -42,6 +45,7 @@ python3 arm_a_report.py score
 
 - **配置**：`experience/06/simulation/config.json`（`arm=three-option`），7 个模型（无 gpt-5.6-sol）。
 - **已放入的汇总**：`experience/06/output/arm_A_metrics.csv` 等。
+- **raw 通道**：`python3 ../../fetch_outputs.py --exp 01 06`；逐文件 sha256 见 `release_manifest.json`。
 
 ## 原路径（本机权威落盘，不是 git 副本）
 

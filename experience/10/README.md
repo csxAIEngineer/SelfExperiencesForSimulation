@@ -9,10 +9,13 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
 python3 scripts/verify_locks.py
 python3 -m pytest tests -q
+python3 ../../fetch_outputs.py --exp 10   # 一键取回 raw（Release data-v2，7 模型 __dual-path）
 cd simulation
 python3 simulate.py
 ```
 skill 正文在本实验 `config/skills/` 与 `src/popbench/simulate/dual_path.py`。本机仍未找到官方 M0 汇总表。
+
+**raw 通道**：git 不含 `responses.jsonl`；本机镜像在 `output/responses/`（2026-11-27，7 模型 `__dual-path`，sha256 与源一致），对外为 Release zip（见 [DATA_RELEASES.md](../../DATA_RELEASES.md)）。注意 zip 里只有 raw 回答，**官方 M0 汇总表缺口依旧**。离线跑时把配置 `responses_dir` 从 `outputs/simulate` 改指 `output/responses`。
 
 > **主线 01–14。** 锁定 Twin-2K-500，n=93，seed 42，人物卡为 `basic-info-v2` 仅人口学。完整目录见根目录 [EXPERIMENTS.md](../EXPERIMENTS.md)。
 
@@ -39,7 +42,8 @@ skill 正文在本实验 `config/skills/` 与 `src/popbench/simulate/dual_path.p
 ## 复现
 
 - **配置**：`experience/10/simulation/config.json`（`arm=dual-path`）。Skill 文稿：`config/skills/需求价格双路思考.md`。
-- **缺口**：未在预期报告目录找到可公开的 M0 官方汇总表，故 output/ 暂无指标 CSV。原始回答仍在原 worktree 的 `__dual-path/` 下，不入库。MiniMax 缓存 92 个，以 jsonl 为准。
+- **缺口**：未在预期报告目录找到可公开的 M0 官方汇总表，故 output/ 暂无指标 CSV。MiniMax 缓存 92 个，以 jsonl 为准。
+- **raw 通道**：`python3 ../../fetch_outputs.py --exp 10`（原 worktree `__dual-path/` 的本机镜像 + Release zip）；逐文件 sha256 见 `release_manifest.json`。
 
 ## 原路径（本机权威落盘，不是 git 副本）
 

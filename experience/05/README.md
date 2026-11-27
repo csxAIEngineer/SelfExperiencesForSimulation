@@ -9,10 +9,15 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
 python3 scripts/verify_locks.py
 python3 -m pytest tests -q
+python3 ../../fetch_outputs.py --exp 05   # 一键取回 raw（Release data-v2，sha256 校验）到 output/responses/
 cd simulation
 python3 simulate.py                 # 默认单题配置 config.single-q.json
 ```
 批量对照使用与 01 相同的批量设置（见 01 的 `simulation/config.json`）。需要 `CR_API_KEY`。
+
+**raw 通道**：git 不含 `responses.jsonl`；本机镜像在 `output/responses/`（2026-11-27，单题 + 批量两臂，sha256 与源一致），对外为 Release zip（见 [DATA_RELEASES.md](../../DATA_RELEASES.md)）。
+
+**配置字段漂移（重跑前必读）**：归档 `config.single-q.json` 写的是 `single_question=true`，但共享 `run.py` 只认 `questions_per_request`（1 或 "all"）——按归档配置直接重跑实际会走**批量**臂。单题逻辑在 `_run_single_questions`（按题缓存、目录 `__reasoning-none__single-q`）；重跑单题臂需把配置改为 `questions_per_request: 1`。
 
 > **主线 01–14。** 锁定 Twin-2K-500，n=93，seed 42，人物卡为 `basic-info-v2` 仅人口学。完整目录见根目录 [EXPERIMENTS.md](../EXPERIMENTS.md)。
 
@@ -43,6 +48,7 @@ gemini-3.8-flash 已完成；其余计划中的模型未跑。
 - **配置**：`experience/05/simulation/config.single-q.json`（显式 `none`，`single_question=true`）。只正式跑过 gemini-3.8-flash。
 - **已放入的汇总**：`experience/05/output/single_q_none_vs_batched_none.csv`（个体准确率 70.91% 对 68.58%）。
 - **缺口**：其余模型未跑；gemini-3.5-flash 残留 136 个单题缓存，未评测。
+- **raw 通道**：`python3 ../../fetch_outputs.py --exp 05`；逐文件 sha256 见 `release_manifest.json`。
 
 ## 原路径（本机权威落盘，不是 git 副本）
 

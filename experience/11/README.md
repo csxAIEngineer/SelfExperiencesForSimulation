@@ -9,10 +9,13 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
 python3 scripts/verify_locks.py
 python3 -m pytest tests -q
+python3 ../../fetch_outputs.py --exp 11   # 一键取回 T0 raw（Release data-v2）
 cd simulation
 python3 simulate.py                 # 默认 T0
 ```
 仅有已完成的 T0 入口；T1 已取消，T2 未跑。
+
+**raw 通道**：git 不含 `responses.jsonl`；T0 本机镜像在 `output/responses/`（2026-11-27，deepseek-flash 93 人 3,720 行，sha256 与源一致），对外为 Release zip（见 [DATA_RELEASES.md](../../DATA_RELEASES.md)）。T1 仅 22 个缓存、T2 未跑，均不在归档内。离线跑时把配置 `responses_dir` 从 `outputs/simulate` 改指 `output/responses`。
 
 > **主线 01–14。** 锁定 Twin-2K-500，n=93，seed 42，人物卡为 `basic-info-v2` 仅人口学。完整目录见根目录 [EXPERIMENTS.md](../EXPERIMENTS.md)。
 
@@ -43,6 +46,7 @@ T0 完成；T1 取消（部分缓存仍在，不要当成完整结果，也不�
 - **配置**：`experience/11/simulation/config.T0.json`（`arm=dual-path-table`）。Skill：`config/skills/需求价格双路思考-查表.md`。
 - **已放入的汇总**：`experience/11/output/dual_path_t0_params.csv`、`dual_path_t0_contrast.csv`、`dual_path_t0_summary.md` 等（已去掉逐人 raw 文本）。
 - **缺口**：T1 于 2026-11-20 08:37（Asia/Shanghai）取消，缓存 22 个文件，不续跑除非另行决定；T2 未跑。
+- **raw 通道**：`python3 ../../fetch_outputs.py --exp 11`；逐文件 sha256 见 `release_manifest.json`。
 
 ## 原路径（本机权威落盘，不是 git 副本）
 

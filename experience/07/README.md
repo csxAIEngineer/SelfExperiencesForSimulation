@@ -9,10 +9,13 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
 python3 scripts/verify_locks.py
 python3 -m pytest tests -q
+python3 ../../fetch_outputs.py --exp 01 06 07   # 评测链：01 基线 → 06 prepare 的 triplets → 本臂 raw
 cd simulation
 python3 simulate.py
 python3 arm_b_report.py --help
 ```
+
+**raw 通道与依赖链**：git 不含 `responses.jsonl`；本机镜像在 `output/responses/`（2026-11-27，7 模型 `__need-inject`，sha256 与源一致），对外为 Release zip（见 [DATA_RELEASES.md](../../DATA_RELEASES.md)）。`arm_b_report.py score` 读 **06 prepare 产出的 `triplets.parquet`** 与本臂回答；先跑 06 的 prepare（需 01 raw）。离线跑时把配置 `responses_dir` 从 `outputs/simulate` 改指 `output/responses`。
 
 > **主线 01–14。** 锁定 Twin-2K-500，n=93，seed 42，人物卡为 `basic-info-v2` 仅人口学。完整目录见根目录 [EXPERIMENTS.md](../EXPERIMENTS.md)。
 
@@ -42,6 +45,7 @@ python3 arm_b_report.py --help
 
 - **配置**：`experience/07/simulation/config.json`（`arm=need-inject`），7 个模型。需求句在题干，不进人物卡。
 - **已放入的汇总**：`experience/07/output/arm_B_metrics.csv`、`arm_B_e7.csv`。未放入逐人 `arm_B_sentences.csv`。
+- **raw 通道**：`python3 ../../fetch_outputs.py --exp 01 06 07`；逐文件 sha256 见 `release_manifest.json`。
 
 ## 原路径（本机权威落盘，不是 git 副本）
 

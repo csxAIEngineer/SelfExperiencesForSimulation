@@ -9,6 +9,7 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
 python3 scripts/verify_locks.py
 python3 -m pytest tests -q
+python3 ../../fetch_outputs.py --exp 14   # 取回编译 responses/errors/manifest/progress（3 模型）
 cd simulation
 python3 run.py dry-run
 python3 run.py build-plan
@@ -16,6 +17,8 @@ python3 run.py simulate --model gemini-3.5-flash-lite --limit-subjects 1
 python3 run.py report
 ```
 输出只写本实验的 `outputs/demographics-only-93/`，不要写到暂停中的 BenchmarkForSimulation2。需要 `CR_API_KEY`。实验已因窗口预算暂停。
+
+**raw 通道**：git 不含批次与 `responses.jsonl`；本机镜像在 `output/responses/`（2026-11-27：lite/3.5-flash 各 60,723 行、deepseek-flash 651 行的编译 responses + errors/manifest/progress），对外为 Release zip（见 [DATA_RELEASES.md](../../DATA_RELEASES.md)）。**batches 不在归档内**（仅在源运行目录）；gemini-3.8-flash 暂停前未 compile，源目录也无编译 responses，故归档不含它。
 
 > **主线 01–14。** 锁定 Twin-2K-500，n=93，seed 42，人物卡为 `basic-info-v2` 仅人口学。完整目录见根目录 [EXPERIMENTS.md](../EXPERIMENTS.md)。
 
@@ -62,7 +65,8 @@ python3 run.py report
 - **数据**：与主线同一套卡，外加 `data/twin2k/question_catalog_and_human_response_csv/`（本地、不入库）。
 - **配置**：`experience/14/simulation/config.example.json`（无密钥路径）。代码在 `src/demo_sim/`。不要把 `output_dir` 指到正在暂停的 BenchmarkForSimulation2 运行目录。
 - **已放入的进度快照**：`experience/14/output/progress_snapshot.json`（2026-11-26 清点，不是新跑结果）。
-- **缺口**：已暂停（2026-11-25 20:03，`403 / Windowed budget exceeded`）。lite 与 3.5-flash 1488/1488（分别 167 / 95 批解析错误）；3.8-flash 1262/1488（9 批解析错误）；deepseek-flash 按要求停在 172；其余 4 个模型无批次。批次文件不入库。
+- **缺口**：已暂停（2026-11-25 20:03，`403 / Windowed budget exceeded`）。lite 与 3.5-flash 1488/1488（分别 167 / 95 批解析错误）；3.8-flash 1262/1488（9 批解析错误）；deepseek-flash 按要求停在 172；其余 4 个模型无批次。批次文件不入库、也不在 Release 归档内。
+- **raw 通道**：`python3 ../../fetch_outputs.py --exp 14`（编译 responses 等）；逐文件 sha256 见 `release_manifest.json`。
 
 ## 原路径（本机权威落盘，不是 git 副本）
 

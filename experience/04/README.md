@@ -9,12 +9,15 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
 python3 scripts/verify_locks.py
 python3 -m pytest tests -q
+python3 ../../fetch_outputs.py --exp 04   # 一键取回 raw（Release data-v2，sha256 校验）到 output/responses/
 cd simulation
 python3 simulate.py --reasoning medium
 python3 simulate.py --reasoning none
 python3 probe_reasoning.py          # 会调用 API 做短探测
 ```
 需要 `CR_API_KEY`。尚未在本仓库从头重跑。
+
+**raw 通道**：git 不含 `responses.jsonl`；本机镜像在 `output/responses/`（2026-11-27，4 模型 × medium/none，sha256 与源一致），对外为 Release zip（见 [DATA_RELEASES.md](../../DATA_RELEASES.md)）。离线评测若用取回的 raw，把配置 `responses_dir` 从运行时目录 `outputs/simulate` 改指 `output/responses`。
 
 > **主线 01–14。** 锁定 Twin-2K-500，n=93，seed 42，人物卡为 `basic-info-v2` 仅人口学。完整目录见根目录 [EXPERIMENTS.md](../EXPERIMENTS.md)。
 

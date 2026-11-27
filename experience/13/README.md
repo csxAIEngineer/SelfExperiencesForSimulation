@@ -10,10 +10,13 @@ cd experience/13
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
 python3 scripts/verify_locks.py
+python3 ../../fetch_outputs.py --exp 01 04 06 07 08 10   # 六套件 raw（08 仅汇总，缺口不变）
 cd simulation
 python3 score_g1.py
 ```
-重评需要各套件原始 `responses.jsonl`（可用环境变量 `SIMXP_SNAP_RESPONSES` 等改路径）。新结果写到本实验 `outputs/evaluate/g1_six_suites/`，不覆盖 `output/` 已有分数表。
+重评需要各套件原始 `responses.jsonl`（可用环境变量 `SIMXP_SNAP_RESPONSES` 等改路径，指向各实验 `output/responses/`）。新结果写到本实验 `outputs/evaluate/g1_six_suites/`，不覆盖 `output/` 已有分数表。
+
+**raw 通道**：git 不含 `responses.jsonl`；六套件回答的本机镜像在 01/04/06/07/10 的 `output/responses/`（2026-11-27），对外为 Release zip（见 [DATA_RELEASES.md](../../DATA_RELEASES.md)）。08 的 zip 仅汇总，N1–N4/BUD 仍记「未提供」。本实验 `output/` 另含评分原始行 `rows.json` 与 `inventory.json`。
 
 > **主线 01–14。** 锁定 Twin-2K-500，n=93，seed 42，人物卡为 `basic-info-v2` 仅人口学。完整目录见根目录 [EXPERIMENTS.md](../EXPERIMENTS.md)。
 
@@ -57,6 +60,7 @@ python3 score_g1.py
 - **范围**：样本内 93 人 G1 评分，不是样本外验证。无总分、无排名。
 - **已放入的汇总**：`experience/13/output/g1_scorecard_insample93.csv`、`REPORT.md`。
 - **缺口**：B 臂二期 N1–N4 与 BUD 因缺 raw jsonl 记为「未提供」；A 臂 G1 不适用。本仓库未重新跑 harness。
+- **raw 通道**：`python3 ../../fetch_outputs.py --exp 01 04 06 07 08 10`；逐文件 sha256 见 `release_manifest.json`。
 
 ## 原路径（本机权威落盘，不是 git 副本）
 

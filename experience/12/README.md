@@ -9,10 +9,13 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
 python3 scripts/verify_locks.py
 python3 -m pytest tests -q
+python3 ../../fetch_outputs.py --exp 12   # 一键取回 raw（Release data-v2，12 套含 tail）
 cd simulation
 python3 simulate.py
-python3 simulate.py --arm P0-oos100
+python3 simulate.py --arm dual-path-table-P0-oos100   # 代码要求全名，README 旧简写 P0-oos100 不被识别
 ```
+
+**raw 通道与口径**：git 不含 `responses.jsonl`；本机镜像在 `output/responses/`（2026-11-27，sha256 与源一致），对外为 Release zip（见 [DATA_RELEASES.md](../../DATA_RELEASES.md)）。归档含 deepseek-flash 的 P0/oos100/oos1865(+tail) 与两个 Gemini 的 P0/oos1965(+tail)。**oos1965 的"合并视图"原在 /tmp 已不存在**；归档给的是 front+tail 原始段，需本地重并（oos100+oos1865 front = deepseek 的 1965 视图）。不要把 oos1865 与 oos1965 写成同一次施测。
 
 > **主线 01–14。** 锁定 Twin-2K-500，n=93，seed 42，人物卡为 `basic-info-v2` 仅人口学。完整目录见根目录 [EXPERIMENTS.md](../EXPERIMENTS.md)。
 
@@ -51,6 +54,7 @@ python3 simulate.py --arm P0-oos100
 - **配置**：`experience/12/simulation/config.P0.json`（`arm=dual-path-table-P0`）。样本外还使用 `dual-path-table-P0-oos100` / `oos1865` / `oos1965` 等 arm 名。
 - **已放入的汇总**：`experience/12/output/{insample,oos100,oos1865,oos1965}/` 下的 params / six_metrics / summary。
 - **缺口**：deepseek-v4-flash 的 P0 仅 21 个缓存，不完整。不要把 oos1865 与 oos1965 写成同一次施测。
+- **raw 通道**：`python3 ../../fetch_outputs.py --exp 12`；逐文件 sha256 见 `release_manifest.json`。
 
 ## 原路径（本机权威落盘，不是 git 副本）
 

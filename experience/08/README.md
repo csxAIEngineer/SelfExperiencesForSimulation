@@ -9,11 +9,12 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
 python3 scripts/verify_locks.py
 python3 -m pytest tests -q
+python3 ../../fetch_outputs.py --exp 08 07   # 08 归档仅汇总（raw 缺失）；07 供一期对照
 cd simulation
 python3 simulate.py --need-arm N1    # 以及 N2、N3、N4、BUD
 python3 need_dose_report.py --help
 ```
-本机预期路径上仍缺少原始 `responses.jsonl`，离线报告可能无法完整重跑。已有汇总在 `output/`。
+本机预期路径上仍缺少原始 `responses.jsonl`，离线报告可能无法完整重跑。已有汇总在 `output/`；`fetch_outputs.py --exp 08` 取回的 zip **也只含汇总表**（与本机现状一致），不要误以为能取到 raw。
 
 > **主线 01–14。** 锁定 Twin-2K-500，n=93，seed 42，人物卡为 `basic-info-v2` 仅人口学。完整目录见根目录 [EXPERIMENTS.md](../EXPERIMENTS.md)。
 
@@ -50,6 +51,7 @@ python3 need_dose_report.py --help
 - **配置**：`experience/08/simulation/config.json`（`arm=need-dose`，示例 `need_arm=N1`；BUD 用 `--need-arm BUD`）。只跑过 3 个模型。
 - **已放入的汇总**：`experience/08/output/need_dose_*.csv`、`budget_contrast.csv`。
 - **缺口**：本机预期 worktree 路径上仍未见 raw `responses.jsonl`，因此无法在本仓库重新评分。不要把汇总表当成完整仿真落盘。
+- **raw 通道**：`python3 ../../fetch_outputs.py --exp 08 07`（08 仅汇总）；逐文件 sha256 见 `release_manifest.json`；对外版本见 [DATA_RELEASES.md](../../DATA_RELEASES.md)。
 
 ## 原路径（本机权威落盘，不是 git 副本）
 
