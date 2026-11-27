@@ -7,6 +7,7 @@
 | 类别 | 路径 | 是否入库 |
 | --- | --- | --- |
 | 锁文件（pid 名单、哈希、字段定义、上游 source-lock） | `data/locks/` | **是**（不含人口学答案或人物卡原文） |
+| 模型模拟回答 `responses.jsonl`（01–14，仅模型答案 + pid/题号 + 数值价格刺激；**不含**真人作答、卡原文或 prompt） | 本机 `experience/NN/output/responses/`；版本化 zip 见 [DATA_RELEASES.md](../DATA_RELEASES.md) | **否**（结果未定稿、按版本更新；git 只留汇总与指针） |
 | 说明文档 | `data/**/*.md` | 是 |
 | Twin-2K 原始问卷与真人作答 | `data/twin2k/question_catalog_and_human_response_csv/` | **否**（本地拷贝，`.gitignore` 排除；其中 `question_catalog_README.md` 可入库） |
 | 全样本 `basic-info-v2` 卡片与 93 人 sample 名单原文 | `data/prepro/twin2k_500/cards.jsonl`、`sample.json` | **否** |

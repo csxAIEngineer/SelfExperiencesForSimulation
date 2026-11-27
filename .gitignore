@@ -48,6 +48,9 @@ data/**/*.tgz
 # Bulky or sensitive artefacts anywhere
 outputs/
 runs/
+# Raw model responses stay OUT of git (provisional, updated over time).
+# Local copies under experience/NN/output/responses/ + versioned Tier-A zips in release/;
+# pointers and sha256 in DATA_RELEASES.md / release_manifest.json.
 **/responses.jsonl
 **/requests.jsonl
 **/batches/
@@ -69,6 +72,7 @@ runs/
 experience/**/batches/
 experience/**/cache/
 experience/**/responses.jsonl
+experience/**/output/responses/
 experience/**/cards.jsonl
 experience/**/outcomes.jsonl
 
@@ -76,6 +80,9 @@ experience/**/outcomes.jsonl
 experience/**/persona/**
 !experience/**/persona/README.md
 !experience/**/persona/**/README.md
+
+# Versioned Tier-A result archives (upload to Releases/Zenodo/cloud; pointers in DATA_RELEASES.md)
+release/
 
 # experiment-local env examples should remain trackable
 !**/.env.example

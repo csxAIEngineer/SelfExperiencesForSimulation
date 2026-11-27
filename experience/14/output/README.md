@@ -1,6 +1,6 @@
 # 14 输出指针
 
-不要复制 batches、cache 或锁文件。
+不要复制 batches、cache 或锁文件。responses/errors/manifest/progress 的本机副本在 `responses/`（不入库），版本化归档见 DATA_RELEASES.md。
 
 - `/Users/shaneson/Github/BenchmarkForSimulation2/outputs/demographics-only-93/`
 - `/Users/shaneson/Github/BenchmarkForSimulation2/reports/demographics-only-93/`

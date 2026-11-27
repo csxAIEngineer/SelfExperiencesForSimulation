@@ -1,0 +1,1258 @@
+{
+ "schema": 1,
+ "version": "v1",
+ "generated_at": "2026-11-27 22:29 UTC+08:00",
+ "status": "provisional",
+ "tier": "A：模型模拟回答+汇总；不含真人作答/卡原文/prompt",
+ "experiments": {
+  "01": {
+   "archive": "exp01_v1.zip",
+   "sha256": "e2b6623a8445626f2746fc1cababb559f4ca9dcbcc9b5cd117465bd9d379ad2d",
+   "bytes": 123683,
+   "n_files": 11,
+   "source": "/Users/shaneson/download/AiAgent/raw/tree/outputs/simulate/{model}/twin2k_500/",
+   "note": "",
+   "contents": [
+    {
+     "path": "experience/01/output/README.md",
+     "sha256": "635fad418f10abb42444e6b0985da561e25689ec9a126eadfe31818cb1b52312",
+     "bytes": 932
+    },
+    {
+     "path": "experience/01/output/responses/MiniMax-M3.1-Flash/twin2k_500/responses.jsonl",
+     "sha256": "0ac69e69ef663540985a720db1e9926c99e5d23086e09faa16f22ad037954e62",
+     "bytes": 569494,
+     "rows": 3720
+    },
+    {
+     "path": "experience/01/output/responses/claude-opus-5-5/twin2k_500/responses.jsonl",
+     "sha256": "e6c3ce4c4cc1a8706573345cf79e5951d866efed65b528001459cc28849959f3",
+     "bytes": 562714,
+     "rows": 3720
+    },
+    {
+     "path": "experience/01/output/responses/deepseek-flash/twin2k_500/responses.jsonl",
+     "sha256": "abbfbd0066b3ee39ad969402b1d93868f726a670cc6c27098636f4837d2b0bcc",
+     "bytes": 555418,
+     "rows": 3720
+    },
+    {
+     "path": "experience/01/output/responses/deepseek-v4-flash/twin2k_500/responses.jsonl",
+     "sha256": "92330325237db8061a05b63c2e4d9225d4e084c014c723c100e0cc1622312ceb",
+     "bytes": 528337,
+     "rows": 3720
+    },
+    {
+     "path": "experience/01/output/responses/gemini-3.5-flash-lite/twin2k_500/responses.jsonl",
+     "sha256": "abf1a27185dd0efd45ab64dd7659b5e53bf268eb34cc5506bdac161c0f8a0571",
+     "bytes": 588123,
+     "rows": 3720
+    },
+    {
+     "path": "experience/01/output/responses/gemini-3.5-flash/twin2k_500/responses.jsonl",
+     "sha256": "658293bb60117ad631c736afa6a6e087a3ce79c5b3598347db43c6cacc6d3bc4",
+     "bytes": 566542,
+     "rows": 3720
+    },
+    {
+     "path": "experience/01/output/responses/gemini-3.8-flash/twin2k_500/responses.jsonl",
+     "sha256": "0b1a4b9abcaa9e8ae87e9b76afd97efe4c138d04d362c2c01dad28b1ecc02f44",
+     "bytes": 541374,
+     "rows": 3720
+    },
+    {
+     "path": "experience/01/output/responses/gpt-5.6-sol/twin2k_500/responses.jsonl",
+     "sha256": "97fae01a5f3fc5079b128223fbd8124d1bf832c7b06e879b2ea69d42d0a67a64",
+     "bytes": 550383,
+     "rows": 3720
+    },
+    {
+     "path": "experience/01/output/twin_pricing_person_8models.csv",
+     "sha256": "62deaf91a8514deeee3efb7a4478ecf73a560ee7de53d0be89e100c78c15df81",
+     "bytes": 2276
+    },
+    {
+     "path": "experience/01/output/twin_pricing_person_8models.json",
+     "sha256": "b0c747c14a4a1cb0d10ab8df918c6aa9bd9205264e275729bbbea72c52ed3912",
+     "bytes": 8194
+    }
+   ]
+  },
+  "02": {
+   "archive": "exp02_v1.zip",
+   "sha256": "334231cfad3cc864c59aa9ebba53ec50eb008b0a57cc91442435ea741a9c3e03",
+   "bytes": 3194,
+   "n_files": 3,
+   "source": "",
+   "note": "离线重评，无自有 raw；归档为汇总表",
+   "contents": [
+    {
+     "path": "experience/02/output/README.md",
+     "sha256": "f717be98ae638ffc75f7e6c1ad68bcb6f23fd15d1cc4164fd5ac1f44c3bf2480",
+     "bytes": 330
+    },
+    {
+     "path": "experience/02/output/twin_pricing_person_8models.csv",
+     "sha256": "62deaf91a8514deeee3efb7a4478ecf73a560ee7de53d0be89e100c78c15df81",
+     "bytes": 2276
+    },
+    {
+     "path": "experience/02/output/twin_pricing_person_8models.json",
+     "sha256": "b0c747c14a4a1cb0d10ab8df918c6aa9bd9205264e275729bbbea72c52ed3912",
+     "bytes": 8194
+    }
+   ]
+  },
+  "03": {
+   "archive": "exp03_v1.zip",
+   "sha256": "8155e221134956a284eea8ed8690a04fdb5cc67b5b53d3fc335767868bb47ec0",
+   "bytes": 9875,
+   "n_files": 5,
+   "source": "",
+   "note": "离线免费档分析；归档为汇总表",
+   "contents": [
+    {
+     "path": "experience/03/output/README.md",
+     "sha256": "e3922debfd65b56f4dba934e7665dab586989f114363f69488f62ae882de7a9d",
+     "bytes": 217
+    },
+    {
+     "path": "experience/03/output/demand_curves.csv",
+     "sha256": "69e12c26a653c8f247d2a9a449218fbae8f962638b4430858e4021c670163ad7",
+     "bytes": 6473
+    },
+    {
+     "path": "experience/03/output/free_price_demand.json",
+     "sha256": "33a935f2692e084d20b5e5a2c38a59a709d246d2daa445cdc012909cd916886b",
+     "bytes": 52890
+    },
+    {
+     "path": "experience/03/output/free_price_summary.csv",
+     "sha256": "3262f82152ff89d805d3fd256e7336d5d8805a61266f4620c2412e93e96c3a03",
+     "bytes": 3894
+    },
+    {
+     "path": "experience/03/output/upward_jumps.csv",
+     "sha256": "23cf70ec3c53dc38939a5cb5345f0e2b66a9c6b0c94ca2c94fe4940adee337e6",
+     "bytes": 376
+    }
+   ]
+  },
+  "04": {
+   "archive": "exp04_v1.zip",
+   "sha256": "8a40f228c89866156a7e324b0472068748f052d6b29500174e4008aaf8ea70ab",
+   "bytes": 127251,
+   "n_files": 19,
+   "source": "/Users/shaneson/download/AiAgent/raw/tree/outputs/simulate/{model}__reasoning-{medium,none}/",
+   "note": "",
+   "contents": [
+    {
+     "path": "experience/04/output/README.md",
+     "sha256": "b60bc42b899078fa9daade42fb941235a5e86ad4ee6ea1878bf901a100366459",
+     "bytes": 245
+    },
+    {
+     "path": "experience/04/output/reasoning_on_off_4models.csv",
+     "sha256": "966e3b830685d65ef8790db4b78feb260c03b0d7205661e29f042c13463ab97e",
+     "bytes": 3969
+    },
+    {
+     "path": "experience/04/output/reasoning_on_off_4models.json",
+     "sha256": "9769bc0d41a20540394fa94c03c81f0de1f2b031034d03cb881971ca9ab0b536",
+     "bytes": 13177
+    },
+    {
+     "path": "experience/04/output/responses/deepseek-flash__reasoning-medium/twin2k_500/manifest.json",
+     "sha256": "810f38d63a21dd33739100d33989840a3f1e0d818a5f2cfabb036af81ca29496",
+     "bytes": 210
+    },
+    {
+     "path": "experience/04/output/responses/deepseek-flash__reasoning-medium/twin2k_500/responses.jsonl",
+     "sha256": "1b438e10259190548b7859bcfafd8093842130bd17568e3f215abd58313feec5",
+     "bytes": 555858,
+     "rows": 3720
+    },
+    {
+     "path": "experience/04/output/responses/deepseek-flash__reasoning-none/twin2k_500/manifest.json",
+     "sha256": "0f7cb34029460b23cb66760d857682027371647b7d74ee3051caf0a3e8a86c2f",
+     "bytes": 208
+    },
+    {
+     "path": "experience/04/output/responses/deepseek-flash__reasoning-none/twin2k_500/responses.jsonl",
+     "sha256": "72cbee2c66601c23b6e12c16481426028b0f47e7775984bfd7a28e24cbf8a941",
+     "bytes": 546978,
+     "rows": 3720
+    },
+    {
+     "path": "experience/04/output/responses/gemini-3.5-flash-lite__reasoning-medium/twin2k_500/manifest.json",
+     "sha256": "45cedbc87687df980b15bd090da8e801e85f4807bc1705ec31785429d7d92605",
+     "bytes": 217
+    },
+    {
+     "path": "experience/04/output/responses/gemini-3.5-flash-lite__reasoning-medium/twin2k_500/responses.jsonl",
+     "sha256": "aaa9cbac49b8fd00919785e6364e29ec232fce292bf83577ea63f1356feabe90",
+     "bytes": 586563,
+     "rows": 3720
+    },
+    {
+     "path": "experience/04/output/responses/gemini-3.5-flash-lite__reasoning-none/twin2k_500/manifest.json",
+     "sha256": "b110a827dbaa07e225bdbfac49c2f064afa736169f592561d9785d24ddaa4467",
+     "bytes": 215
+    },
+    {
+     "path": "experience/04/output/responses/gemini-3.5-flash-lite__reasoning-none/twin2k_500/responses.jsonl",
+     "sha256": "483975c08a6f82b92b0f1d9356aeb24b6e27b025018ceb89c6dc7f6d7f5dab7e",
+     "bytes": 588287,
+     "rows": 3720
+    },
+    {
+     "path": "experience/04/output/responses/gemini-3.5-flash__reasoning-medium/twin2k_500/manifest.json",
+     "sha256": "3c7b8ab738047ebe50e589cd120bcfc293b5c0ac753f6438946e3713e18dbabe",
+     "bytes": 212
+    },
+    {
+     "path": "experience/04/output/responses/gemini-3.5-flash__reasoning-medium/twin2k_500/responses.jsonl",
+     "sha256": "8640959b563e618c8499f196abc486b36a504a0f30ff5b527477fb3d2d9e4de5",
+     "bytes": 576115,
+     "rows": 3720
+    },
+    {
+     "path": "experience/04/output/responses/gemini-3.5-flash__reasoning-none/twin2k_500/manifest.json",
+     "sha256": "966ea1460d6addbceb916d4841028eef89a384f867913eec746997e54b223ac5",
+     "bytes": 210
+    },
+    {
+     "path": "experience/04/output/responses/gemini-3.5-flash__reasoning-none/twin2k_500/responses.jsonl",
+     "sha256": "b35de553d80e8120eef1ad605f717270ed1864c36bd8660af196cfbda7be233c",
+     "bytes": 561920,
+     "rows": 3720
+    },
+    {
+     "path": "experience/04/output/responses/gemini-3.8-flash__reasoning-medium/twin2k_500/manifest.json",
+     "sha256": "8ea7e755ff1f8e6879323ded74319955a5ddc03eac30c8518135c5f358d8273e",
+     "bytes": 212
+    },
+    {
+     "path": "experience/04/output/responses/gemini-3.8-flash__reasoning-medium/twin2k_500/responses.jsonl",
+     "sha256": "274c65b491778e6d9c4ef9a469e4baa0fa245fc6119b32a9c502e69896746359",
+     "bytes": 546341,
+     "rows": 3720
+    },
+    {
+     "path": "experience/04/output/responses/gemini-3.8-flash__reasoning-none/twin2k_500/manifest.json",
+     "sha256": "8670b6d45b75cb5b42351c7f98f7d0ffe1e9863f207909565f11979dae1e8229",
+     "bytes": 210
+    },
+    {
+     "path": "experience/04/output/responses/gemini-3.8-flash__reasoning-none/twin2k_500/responses.jsonl",
+     "sha256": "8dc98e4e9b2ff1a512d41e49ab6ec51755af3283ded956c52621bf1ea27d88cb",
+     "bytes": 568413,
+     "rows": 3720
+    }
+   ]
+  },
+  "05": {
+   "archive": "exp05_v1.zip",
+   "sha256": "b372060e99c481fd5d2a54c11dc08fe0dfdb10f93a7f99f4071d55c97a0548b3",
+   "bytes": 35251,
+   "n_files": 7,
+   "source": "/Users/shaneson/download/AiAgent/raw/tree/outputs/simulate/gemini-3.8-flash__reasoning-none{,__single-q}/",
+   "note": "",
+   "contents": [
+    {
+     "path": "experience/05/output/README.md",
+     "sha256": "9c1a036ec0c455884afca64d4315083455194763b50cbf76907c1b00ee7c13c2",
+     "bytes": 122
+    },
+    {
+     "path": "experience/05/output/responses/gemini-3.8-flash__reasoning-none/twin2k_500/manifest.json",
+     "sha256": "8670b6d45b75cb5b42351c7f98f7d0ffe1e9863f207909565f11979dae1e8229",
+     "bytes": 210
+    },
+    {
+     "path": "experience/05/output/responses/gemini-3.8-flash__reasoning-none/twin2k_500/responses.jsonl",
+     "sha256": "8dc98e4e9b2ff1a512d41e49ab6ec51755af3283ded956c52621bf1ea27d88cb",
+     "bytes": 568413,
+     "rows": 3720
+    },
+    {
+     "path": "experience/05/output/responses/gemini-3.8-flash__reasoning-none__single-q/twin2k_500/manifest.json",
+     "sha256": "d4e083802928f730cd55f594ba828e8eb7b3e99859ef1bcd8dadf9ef36a01cb3",
+     "bytes": 240
+    },
+    {
+     "path": "experience/05/output/responses/gemini-3.8-flash__reasoning-none__single-q/twin2k_500/responses.jsonl",
+     "sha256": "60d07c3c862803af44115394bde4763cfddc894dfe2395661c56f8f1a2e53036",
+     "bytes": 612162,
+     "rows": 3720
+    },
+    {
+     "path": "experience/05/output/single_q_none_vs_batched_none.csv",
+     "sha256": "bd32bb4daebfa5bcab7698196f05a523538a812b7b4d4406b94a1d99cbac79a4",
+     "bytes": 532
+    },
+    {
+     "path": "experience/05/output/single_q_none_vs_batched_none.json",
+     "sha256": "0533b4fe70b3acdf21ea1e11e0973e7565ae04f9b695374f8de21b2b5b47f53d",
+     "bytes": 2506
+    }
+   ]
+  },
+  "06": {
+   "archive": "exp06_v1.zip",
+   "sha256": "d25cfbc8fa1f6325f53c2ea36dc2f8cf6b7f38f8a4aaf4d7bd0845fd560b9cd2",
+   "bytes": 458186,
+   "n_files": 20,
+   "source": "/Users/shaneson/download/AiAgent/raw/tree/outputs/simulate/{model}__three-option/",
+   "note": "",
+   "contents": [
+    {
+     "path": "experience/06/output/README.md",
+     "sha256": "f3120d5af07f10039085d8b7b263072de94ea3582e4f40e502c06db3ffdcd50e",
+     "bytes": 281
+    },
+    {
+     "path": "experience/06/output/arm_A_free_tier_shares.csv",
+     "sha256": "361afdb771896c15fb9306d7d53a038d968e723a901ec02a655df6a62737170c",
+     "bytes": 999
+    },
+    {
+     "path": "experience/06/output/arm_A_metrics.csv",
+     "sha256": "d31c1891794ef743b375163f0d79dfea5ccf81e59604b8ef96a8c35c4f2165db",
+     "bytes": 3277
+    },
+    {
+     "path": "experience/06/output/arm_A_metrics.json",
+     "sha256": "051470e715f5b37fd44edabb55177b856ba7b4f56b7c2bd66f07af6571946a06",
+     "bytes": 9719
+    },
+    {
+     "path": "experience/06/output/arm_A_metrics_with_human_comparisons.csv",
+     "sha256": "f67143080b6ec807be58b1889f00b1141b41e6be95bca26e3369b0a18bd58335",
+     "bytes": 4254
+    },
+    {
+     "path": "experience/06/output/arm_A_permutation_balance.csv",
+     "sha256": "f4b208a24d95879f4ba1274ffff5fd6a5f103769f546a5e1f68e98b51b68d0bb",
+     "bytes": 2370
+    },
+    {
+     "path": "experience/06/output/responses/MiniMax-M3.1-Flash__three-option/twin2k_500/manifest.json",
+     "sha256": "fa37d3b77e1601bcc13979926b5b3f5f744a1b93bf311061c9dce15b2255e82d",
+     "bytes": 282
+    },
+    {
+     "path": "experience/06/output/responses/MiniMax-M3.1-Flash__three-option/twin2k_500/responses.jsonl",
+     "sha256": "4672aa3b3c869fc8c06983d0743779bc4698ba754aab080cb7189ba3310a6cb3",
+     "bytes": 1555916,
+     "rows": 3720
+    },
+    {
+     "path": "experience/06/output/responses/claude-opus-5-5__three-option/twin2k_500/manifest.json",
+     "sha256": "3fb480f1f5ad510d4f43433b533d03723140f758d5de96af2941d945a83a7db2",
+     "bytes": 279
+    },
+    {
+     "path": "experience/06/output/responses/claude-opus-5-5__three-option/twin2k_500/responses.jsonl",
+     "sha256": "16ea4177f144340babef043ee9045be00bd8aba4adf76fd1a50eb12e95cbc5ea",
+     "bytes": 1552197,
+     "rows": 3720
+    },
+    {
+     "path": "experience/06/output/responses/deepseek-flash__three-option/twin2k_500/manifest.json",
+     "sha256": "b737ebdfc319470cc3475cd849153f5066ba3adc3dcdae2ecd5a4c6693c3ad1f",
+     "bytes": 278
+    },
+    {
+     "path": "experience/06/output/responses/deepseek-flash__three-option/twin2k_500/responses.jsonl",
+     "sha256": "66e4af35b74fc07ff5abae7742d05da42df61b6d854fc6867b8358a25a167518",
+     "bytes": 1543999,
+     "rows": 3720
+    },
+    {
+     "path": "experience/06/output/responses/deepseek-v4-flash__three-option/twin2k_500/manifest.json",
+     "sha256": "f49537e860bb622f64bc59ee4f86598682a0f9701ee56b3739dce16428d53b66",
+     "bytes": 281
+    },
+    {
+     "path": "experience/06/output/responses/deepseek-v4-flash__three-option/twin2k_500/responses.jsonl",
+     "sha256": "a6a35a72243abfa4a32c618374bc4ba89ef7445b08c5d3a5bd8dfa711c956f78",
+     "bytes": 1556595,
+     "rows": 3720
+    },
+    {
+     "path": "experience/06/output/responses/gemini-3.5-flash-lite__three-option/twin2k_500/manifest.json",
+     "sha256": "77f9083ec3f08471fb40f98af0e2c2be0b9cd64e99e5dad7b4b795c0d911a09e",
+     "bytes": 285
+    },
+    {
+     "path": "experience/06/output/responses/gemini-3.5-flash-lite__three-option/twin2k_500/responses.jsonl",
+     "sha256": "417a625b147ac0ae11b84b99a8b72135b362276a8e9f00e99f3982335eb7baa8",
+     "bytes": 1568689,
+     "rows": 3720
+    },
+    {
+     "path": "experience/06/output/responses/gemini-3.5-flash__three-option/twin2k_500/manifest.json",
+     "sha256": "db7a2727c04602e5edba37b019b3d64fc731654a415785736c78e9bbb4aabfcf",
+     "bytes": 280
+    },
+    {
+     "path": "experience/06/output/responses/gemini-3.5-flash__three-option/twin2k_500/responses.jsonl",
+     "sha256": "70ed466fe7dc499c5db378475e69f3296262b51e08fffda6282b57aac0696b48",
+     "bytes": 1556789,
+     "rows": 3720
+    },
+    {
+     "path": "experience/06/output/responses/gemini-3.8-flash__three-option/twin2k_500/manifest.json",
+     "sha256": "5fc759af021b00729df537f9fad8e801cb7bdab2e23cabfaa8575bb8a33172f2",
+     "bytes": 280
+    },
+    {
+     "path": "experience/06/output/responses/gemini-3.8-flash__three-option/twin2k_500/responses.jsonl",
+     "sha256": "3dd20acd4745eee433fba3f17c90d08e4c97bda9cbcd7cc6b2c2848152b94f66",
+     "bytes": 1557778,
+     "rows": 3720
+    }
+   ]
+  },
+  "07": {
+   "archive": "exp07_v1.zip",
+   "sha256": "b6beb32184872e2a67364e86149e87b1095bcd107ffd26a477bcd52da9bbc435",
+   "bytes": 400037,
+   "n_files": 17,
+   "source": "/Users/shaneson/download/AiAgent/raw/tree/outputs/simulate/{model}__need-inject/",
+   "note": "",
+   "contents": [
+    {
+     "path": "experience/07/output/README.md",
+     "sha256": "097ba37f398ce12c2fb18f30f0c316239e497a6320ea26358117b202d5cc8eb0",
+     "bytes": 139
+    },
+    {
+     "path": "experience/07/output/arm_B_e7.csv",
+     "sha256": "58e9fe9350b4e938322f72374dad52a3249b18eadda4e19ea51c32798668489a",
+     "bytes": 4977
+    },
+    {
+     "path": "experience/07/output/arm_B_metrics.csv",
+     "sha256": "a259b553476dcd9604fc586268cb87c73780d4e30e541d3c651167bcd6b3b4d5",
+     "bytes": 2616
+    },
+    {
+     "path": "experience/07/output/responses/MiniMax-M3.1-Flash__need-inject/twin2k_500/manifest.json",
+     "sha256": "db55ddc263703c5f5fe85e8dd0847b06613c540b88848ca87a4573ca5f47f68e",
+     "bytes": 281
+    },
+    {
+     "path": "experience/07/output/responses/MiniMax-M3.1-Flash__need-inject/twin2k_500/responses.jsonl",
+     "sha256": "ea9814ac53644be2ab991f389c90e9f4b0353579a195ee09f55b415cb952c185",
+     "bytes": 1467771,
+     "rows": 3720
+    },
+    {
+     "path": "experience/07/output/responses/claude-opus-5-5__need-inject/twin2k_500/manifest.json",
+     "sha256": "8541df85a468194403f65944d1f096a496fa4477628a8dfa85fd13be9e4426eb",
+     "bytes": 278
+    },
+    {
+     "path": "experience/07/output/responses/claude-opus-5-5__need-inject/twin2k_500/responses.jsonl",
+     "sha256": "0331b89671b1f4a79bf79805e72d139ed2c154a86ec1fec23b4507e5eda953e3",
+     "bytes": 1424893,
+     "rows": 3720
+    },
+    {
+     "path": "experience/07/output/responses/deepseek-flash__need-inject/twin2k_500/manifest.json",
+     "sha256": "f53df85a3b2c2464c76e5f0531b59f1ac75354d8478739415fc1381cfebc0cbe",
+     "bytes": 277
+    },
+    {
+     "path": "experience/07/output/responses/deepseek-flash__need-inject/twin2k_500/responses.jsonl",
+     "sha256": "4753ed1d7baa728b2f70637b062d397aac5047f4d2c6d7b75bb41cb41c55807b",
+     "bytes": 1370933,
+     "rows": 3720
+    },
+    {
+     "path": "experience/07/output/responses/deepseek-v4-flash__need-inject/twin2k_500/manifest.json",
+     "sha256": "010f9b8688218bac02e29c52bd1a794e1c3121100149969e364fba94c264293f",
+     "bytes": 280
+    },
+    {
+     "path": "experience/07/output/responses/deepseek-v4-flash__need-inject/twin2k_500/responses.jsonl",
+     "sha256": "87b8e8e089ae97886d47a274194d351911f67b7030ef4f79942d96a84f78e28d",
+     "bytes": 1358357,
+     "rows": 3720
+    },
+    {
+     "path": "experience/07/output/responses/gemini-3.5-flash-lite__need-inject/twin2k_500/manifest.json",
+     "sha256": "bb01a54a3229c3c8be69bc98582eb89b29b806850c923ee394776da4c4846f4f",
+     "bytes": 284
+    },
+    {
+     "path": "experience/07/output/responses/gemini-3.5-flash-lite__need-inject/twin2k_500/responses.jsonl",
+     "sha256": "bca5f6915805d4447090e0ff6401a8ccf157ba391217f0c6596f33eff175a341",
+     "bytes": 1376879,
+     "rows": 3720
+    },
+    {
+     "path": "experience/07/output/responses/gemini-3.5-flash__need-inject/twin2k_500/manifest.json",
+     "sha256": "326d74b7b9e1f3c9987cd153f9dee26eb3fa98192d5ac1e2ac173d7a3d1f4740",
+     "bytes": 279
+    },
+    {
+     "path": "experience/07/output/responses/gemini-3.5-flash__need-inject/twin2k_500/responses.jsonl",
+     "sha256": "5729245f622c8e2b33a9f454a68ef27b9e85e0fbf3706e303dd195c00f527611",
+     "bytes": 1343537,
+     "rows": 3720
+    },
+    {
+     "path": "experience/07/output/responses/gemini-3.8-flash__need-inject/twin2k_500/manifest.json",
+     "sha256": "989ad68a34bc5ad9c4f360dec45eb4ce43c804a3195f83734167412a3b0c91d3",
+     "bytes": 279
+    },
+    {
+     "path": "experience/07/output/responses/gemini-3.8-flash__need-inject/twin2k_500/responses.jsonl",
+     "sha256": "752b1853e4ea8aa730167ea5dec492b735efd7c19fdbaeb43b6097c2847eaeed",
+     "bytes": 1422899,
+     "rows": 3720
+    }
+   ]
+  },
+  "08": {
+   "archive": "exp08_v1.zip",
+   "sha256": "272dbec0e96777028ab09ecebc5b0159830e306d0307087e3d5b81eec3e153a4",
+   "bytes": 5787,
+   "n_files": 7,
+   "source": "raw 缺失；仅 /Users/shaneson/Downloads/Twin-data-temp/B臂2实验/ 汇总",
+   "note": "本机无 raw responses；仅汇总（缺口已知）",
+   "contents": [
+    {
+     "path": "experience/08/output/README.md",
+     "sha256": "51c747b4b0acf5a4f9d4fb15c7cb7802ce1cf054f88f4b39b28b774e4b625e99",
+     "bytes": 291
+    },
+    {
+     "path": "experience/08/output/budget_contrast.csv",
+     "sha256": "9afc37826ab1b5be5cd00abb1f6fccb3b4d076a1fc3c154d1d3414a4f8cc4e3e",
+     "bytes": 987
+    },
+    {
+     "path": "experience/08/output/need_dose_checks.txt",
+     "sha256": "5341f79751dd87beb446959e9dedcf73509a3c3ad40ca06b37cabea5b0631c18",
+     "bytes": 6699
+    },
+    {
+     "path": "experience/08/output/need_dose_contrast.csv",
+     "sha256": "0fac8fd3f92754e320298eafe8693c3c26feaac4259420514897939eaa402408",
+     "bytes": 805
+    },
+    {
+     "path": "experience/08/output/need_dose_params.csv",
+     "sha256": "becb82c611ff00da02f69fc090fec4716ac7cb5009b2629d97c63d56310f028d",
+     "bytes": 2838
+    },
+    {
+     "path": "experience/08/output/need_dose_replication.csv",
+     "sha256": "343b292153abb0e4d1fa211abc44f805325bec76550ae7cececafc6bf236fdde",
+     "bytes": 602
+    },
+    {
+     "path": "experience/08/output/need_dose_shape.csv",
+     "sha256": "e216dd8f82406aca15f2d3778e9fa1104b84244470b39d0a3db46d5547cccb8e",
+     "bytes": 1948
+    }
+   ]
+  },
+  "09": {
+   "archive": "exp09_v1.zip",
+   "sha256": "694ff3cb5464c3df855e60da7510ec51d1e6d70017d920df95d6cfa612ff41b1",
+   "bytes": 1500919,
+   "n_files": 47,
+   "source": "/Users/shaneson/Github/BenchMarkForSimulation-ref-price/outputs/simulate/{model}__ref-price/",
+   "note": "",
+   "contents": [
+    {
+     "path": "experience/09/output/README.md",
+     "sha256": "6e01f1eff1ab837e6c28f908aa271dbadd08c4bae37d29479e18ad0e85814666",
+     "bytes": 226
+    },
+    {
+     "path": "experience/09/output/ref_price_checks.txt",
+     "sha256": "75a746277dd9ed6eaa1fc2381b608d4fb52a9024b23ff2fe2e1982373f6e29f5",
+     "bytes": 19262
+    },
+    {
+     "path": "experience/09/output/ref_price_contrast.csv",
+     "sha256": "2dcc5b435e703e396e63ab8e850aa4403a3e776bdadbf8148460f787aade3735",
+     "bytes": 5393
+    },
+    {
+     "path": "experience/09/output/ref_price_params.csv",
+     "sha256": "45206812cf3f26b1d310dd5803cd0ec676d5c8e9e7dc791af224bb4e0f7eec36",
+     "bytes": 3946
+    },
+    {
+     "path": "experience/09/output/ref_price_regular_prices.csv",
+     "sha256": "39c38636f1449f1886d47162ad923bd915949350dc4bcd05fa36faa5962e0ee8",
+     "bytes": 5113
+    },
+    {
+     "path": "experience/09/output/responses/MiniMax-M3.1-Flash__ref-price/twin2k_500/R0/manifest.json",
+     "sha256": "8e0dcd155f2d641ea4b1a8e812e462e0842e3a4a99c1f21283d21faa811743e9",
+     "bytes": 291
+    },
+    {
+     "path": "experience/09/output/responses/MiniMax-M3.1-Flash__ref-price/twin2k_500/R0/responses.jsonl",
+     "sha256": "d8ab801cfed72c7e35fcaa1d890623a468e4f8cef79727db3fe6657f4e446642",
+     "bytes": 1737799,
+     "rows": 3720
+    },
+    {
+     "path": "experience/09/output/responses/MiniMax-M3.1-Flash__ref-price/twin2k_500/R1/manifest.json",
+     "sha256": "20a829961df00b1621060aa3b8af3f2f42e7eb7664f84961dce15856c4dae1bb",
+     "bytes": 291
+    },
+    {
+     "path": "experience/09/output/responses/MiniMax-M3.1-Flash__ref-price/twin2k_500/R1/responses.jsonl",
+     "sha256": "31881a10f45c9eeea84115d69635653eb10ad19d0891394cc2c65d5272933bf2",
+     "bytes": 1724432,
+     "rows": 3720
+    },
+    {
+     "path": "experience/09/output/responses/MiniMax-M3.1-Flash__ref-price/twin2k_500/R2/manifest.json",
+     "sha256": "41a1d2e63afbb4919fd096979f91244f6899d3f6a901f7aeb6faa4347561437d",
+     "bytes": 291
+    },
+    {
+     "path": "experience/09/output/responses/MiniMax-M3.1-Flash__ref-price/twin2k_500/R2/responses.jsonl",
+     "sha256": "6173a7996328bc916d6af8013dcfd89159e72340b9b7232ea6b6ba45e50ad149",
+     "bytes": 1756574,
+     "rows": 3720
+    },
+    {
+     "path": "experience/09/output/responses/claude-opus-5-5__ref-price/twin2k_500/R0/manifest.json",
+     "sha256": "2a19aa2fc50622027c53693b14888e25a96a349b39e65f064547581076c26bc6",
+     "bytes": 288
+    },
+    {
+     "path": "experience/09/output/responses/claude-opus-5-5__ref-price/twin2k_500/R0/responses.jsonl",
+     "sha256": "c1e4688073c35b3b2a47bfe804ef1eebf41117766b8b74d09538c382392484a6",
+     "bytes": 1690717,
+     "rows": 3720
+    },
+    {
+     "path": "experience/09/output/responses/claude-opus-5-5__ref-price/twin2k_500/R1/manifest.json",
+     "sha256": "26848b6fa940d23d59b7c96555ee5da3f7d58324568293ae5ecf0f6ff919db33",
+     "bytes": 288
+    },
+    {
+     "path": "experience/09/output/responses/claude-opus-5-5__ref-price/twin2k_500/R1/responses.jsonl",
+     "sha256": "21db9ce7840afa63547e460eab450687f04a700984aedbd45de100db7a924444",
+     "bytes": 1693528,
+     "rows": 3720
+    },
+    {
+     "path": "experience/09/output/responses/claude-opus-5-5__ref-price/twin2k_500/R2/manifest.json",
+     "sha256": "649afae50bc7af724abf32433d97e8d86ca0b158463aac67df79a6eb51219868",
+     "bytes": 288
+    },
+    {
+     "path": "experience/09/output/responses/claude-opus-5-5__ref-price/twin2k_500/R2/responses.jsonl",
+     "sha256": "5f8a8b09804d0d59701b2467539509083f517ebebb80f34b1371bb7a09ed92bc",
+     "bytes": 1734576,
+     "rows": 3720
+    },
+    {
+     "path": "experience/09/output/responses/deepseek-flash__ref-price/twin2k_500/R0/manifest.json",
+     "sha256": "09adabed869959b3ed3b624f991947a63bfb0c023edbc017172bc8a23bc90540",
+     "bytes": 287
+    },
+    {
+     "path": "experience/09/output/responses/deepseek-flash__ref-price/twin2k_500/R0/responses.jsonl",
+     "sha256": "366a0b72a711cc7497850f4162ac5a6cac68aba84de1d5a8b6db85268215b051",
+     "bytes": 1633831,
+     "rows": 3720
+    },
+    {
+     "path": "experience/09/output/responses/deepseek-flash__ref-price/twin2k_500/R1/manifest.json",
+     "sha256": "28b9ccb9daa68424e89c1d98329e94302cf6a91f70bc936f1288f6032e3726d7",
+     "bytes": 287
+    },
+    {
+     "path": "experience/09/output/responses/deepseek-flash__ref-price/twin2k_500/R1/responses.jsonl",
+     "sha256": "5e0e0a968fcfbff5d2d1f6daf5c9d651f17ca303788bc295f662799b6282f906",
+     "bytes": 1686000,
+     "rows": 3720
+    },
+    {
+     "path": "experience/09/output/responses/deepseek-flash__ref-price/twin2k_500/R2/manifest.json",
+     "sha256": "ec037e0e7aee55cdd56a5a41e0817ce24212eefdef2577fca8d5f5676b0330b7",
+     "bytes": 287
+    },
+    {
+     "path": "experience/09/output/responses/deepseek-flash__ref-price/twin2k_500/R2/responses.jsonl",
+     "sha256": "2ac4042149b79693067bc2dfa21b257a5e7338b89bb2e02c23c00dd2ec336f21",
+     "bytes": 1645696,
+     "rows": 3720
+    },
+    {
+     "path": "experience/09/output/responses/deepseek-v4-flash__ref-price/twin2k_500/R0/manifest.json",
+     "sha256": "c80621be8d25dc31990a2109cc23c61d496d313f19ad5c0a0b49feddfa17e670",
+     "bytes": 290
+    },
+    {
+     "path": "experience/09/output/responses/deepseek-v4-flash__ref-price/twin2k_500/R0/responses.jsonl",
+     "sha256": "2218b37f6043758074300ef2396a69e9a76b1d79ecf66a592b9f137b1edd3bd8",
+     "bytes": 1635781,
+     "rows": 3720
+    },
+    {
+     "path": "experience/09/output/responses/deepseek-v4-flash__ref-price/twin2k_500/R1/manifest.json",
+     "sha256": "1f7a4ea4afb2aeb44a4a2c6ccfc3cf879ea2977f52c482bbba67b4050a334bdf",
+     "bytes": 290
+    },
+    {
+     "path": "experience/09/output/responses/deepseek-v4-flash__ref-price/twin2k_500/R1/responses.jsonl",
+     "sha256": "96d5bb77059f432976a5a14f321719adba9b49c5b7a3dd3ee60dee04125442f8",
+     "bytes": 1623860,
+     "rows": 3720
+    },
+    {
+     "path": "experience/09/output/responses/deepseek-v4-flash__ref-price/twin2k_500/R2/manifest.json",
+     "sha256": "6830bb856a107b006669aed2c0cd8400efaeeede91b2b499cc4bac0dbb8707c5",
+     "bytes": 290
+    },
+    {
+     "path": "experience/09/output/responses/deepseek-v4-flash__ref-price/twin2k_500/R2/responses.jsonl",
+     "sha256": "eb1dfed46792efeddeca622222ab0b21af3b249ff06622cce3daf47f8bd67495",
+     "bytes": 1649686,
+     "rows": 3720
+    },
+    {
+     "path": "experience/09/output/responses/gemini-3.5-flash-lite__ref-price/twin2k_500/R0/manifest.json",
+     "sha256": "b1ec434fa629f790ede8c8f7f9695176625f03426bff99bdda9d1723ad802392",
+     "bytes": 294
+    },
+    {
+     "path": "experience/09/output/responses/gemini-3.5-flash-lite__ref-price/twin2k_500/R0/responses.jsonl",
+     "sha256": "ab4668eb798c12253706971db8ba275eb3bbcd8cb58404119de02517e4c84d3a",
+     "bytes": 1631061,
+     "rows": 3720
+    },
+    {
+     "path": "experience/09/output/responses/gemini-3.5-flash-lite__ref-price/twin2k_500/R1/manifest.json",
+     "sha256": "f6bc6f41d52f39d6d9fa20a8e36ba8f34c1a4ba7787f08a5ca39fced39898fcb",
+     "bytes": 294
+    },
+    {
+     "path": "experience/09/output/responses/gemini-3.5-flash-lite__ref-price/twin2k_500/R1/responses.jsonl",
+     "sha256": "0abc6c9b76a39946b597d31336a2318ab972a81e3c1be2ac5d0dd3abaf020894",
+     "bytes": 1653980,
+     "rows": 3720
+    },
+    {
+     "path": "experience/09/output/responses/gemini-3.5-flash-lite__ref-price/twin2k_500/R2/manifest.json",
+     "sha256": "3bb8139bef047dba3e2db91554a676b19ccd36d072266fa7a7389b46c876654b",
+     "bytes": 294
+    },
+    {
+     "path": "experience/09/output/responses/gemini-3.5-flash-lite__ref-price/twin2k_500/R2/responses.jsonl",
+     "sha256": "d0e7a45329b06805828d9836f3649cc961978865dd1d1af2fb9a8083126dd0cc",
+     "bytes": 1659914,
+     "rows": 3720
+    },
+    {
+     "path": "experience/09/output/responses/gemini-3.5-flash__ref-price/twin2k_500/R0/manifest.json",
+     "sha256": "f13567ae2ddc61c23617a55ec44cb45d8268cfd0478859a2272c8c9d6fa49d64",
+     "bytes": 289
+    },
+    {
+     "path": "experience/09/output/responses/gemini-3.5-flash__ref-price/twin2k_500/R0/responses.jsonl",
+     "sha256": "79a3e6a555406876ffe2c19399731e0c00c3cc8b546c8794b03791126068aa66",
+     "bytes": 1611559,
+     "rows": 3720
+    },
+    {
+     "path": "experience/09/output/responses/gemini-3.5-flash__ref-price/twin2k_500/R1/manifest.json",
+     "sha256": "0bf34f97e66723f3f106844fcbb0cc7fa8cebf76063cef3e432f293c6536017b",
+     "bytes": 289
+    },
+    {
+     "path": "experience/09/output/responses/gemini-3.5-flash__ref-price/twin2k_500/R1/responses.jsonl",
+     "sha256": "6ad45acd6e0b316cfed5a1719b6b59daf5025d1ac282445129fbbbea9d54c1ec",
+     "bytes": 1609040,
+     "rows": 3720
+    },
+    {
+     "path": "experience/09/output/responses/gemini-3.5-flash__ref-price/twin2k_500/R2/manifest.json",
+     "sha256": "541a64b1084bd25a78a719489e32dd0bd9db012ee52c40c27167fdd3f61e9c44",
+     "bytes": 289
+    },
+    {
+     "path": "experience/09/output/responses/gemini-3.5-flash__ref-price/twin2k_500/R2/responses.jsonl",
+     "sha256": "2d0ed340af11f709c3881cbce3e99884817040315cdb52cb777563541e3d985a",
+     "bytes": 1617958,
+     "rows": 3720
+    },
+    {
+     "path": "experience/09/output/responses/gemini-3.8-flash__ref-price/twin2k_500/R0/manifest.json",
+     "sha256": "ce9a090ee27e9ee2bc38ea399257a042f7f66301e512d5851d1195e94136468f",
+     "bytes": 289
+    },
+    {
+     "path": "experience/09/output/responses/gemini-3.8-flash__ref-price/twin2k_500/R0/responses.jsonl",
+     "sha256": "49f5b3c2a2f694386cd4dd9d9ad50ee746b3ec96c39882f63ed5c47536967c32",
+     "bytes": 1735333,
+     "rows": 3720
+    },
+    {
+     "path": "experience/09/output/responses/gemini-3.8-flash__ref-price/twin2k_500/R1/manifest.json",
+     "sha256": "af7b05889fd53068c0af1a5c59e431f2a0102d098ccff525cf6537ffe617e811",
+     "bytes": 289
+    },
+    {
+     "path": "experience/09/output/responses/gemini-3.8-flash__ref-price/twin2k_500/R1/responses.jsonl",
+     "sha256": "cf6b6ea67257f2ef5b851dbbaf85abec953b71e4f565b2c0f422917713b4c554",
+     "bytes": 1758220,
+     "rows": 3720
+    },
+    {
+     "path": "experience/09/output/responses/gemini-3.8-flash__ref-price/twin2k_500/R2/manifest.json",
+     "sha256": "1f09e5fc62e3df404ddc261f715a6d3defed1459123f68a66383d0bd8bd227a0",
+     "bytes": 289
+    },
+    {
+     "path": "experience/09/output/responses/gemini-3.8-flash__ref-price/twin2k_500/R2/responses.jsonl",
+     "sha256": "4915e9af95a06efe2f0467ec99df70b7318c6211c04a46528335b141f798f161",
+     "bytes": 1767572,
+     "rows": 3720
+    }
+   ]
+  },
+  "10": {
+   "archive": "exp10_v1.zip",
+   "sha256": "7e79ab48fa55ebce67cd5deb62431c9709ba5984c159e4a03ccd4d3652de46e8",
+   "bytes": 1463386,
+   "n_files": 15,
+   "source": "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/outputs/simulate/{model}__dual-path/",
+   "note": "",
+   "contents": [
+    {
+     "path": "experience/10/output/README.md",
+     "sha256": "bb9ec8f99d6b5ba9fe6e03e660a0257bc59a18a854446476490753068d6a29c7",
+     "bytes": 326
+    },
+    {
+     "path": "experience/10/output/responses/MiniMax-M3.1-Flash__dual-path/twin2k_500/manifest.json",
+     "sha256": "843d54eba8f3708b585b7532308d979e496fcf1b582411784e8d4783c124cf46",
+     "bytes": 304
+    },
+    {
+     "path": "experience/10/output/responses/MiniMax-M3.1-Flash__dual-path/twin2k_500/responses.jsonl",
+     "sha256": "fa51d4e8a7cb5aed6721278fa54f46e541aa5ad43868ba004413c28a1e31f162",
+     "bytes": 2479061,
+     "rows": 3720
+    },
+    {
+     "path": "experience/10/output/responses/claude-opus-5-5__dual-path/twin2k_500/manifest.json",
+     "sha256": "254bd1f89b5e477b945dec0ed61973a756da86353e385a84aae202e01bb43aa0",
+     "bytes": 301
+    },
+    {
+     "path": "experience/10/output/responses/claude-opus-5-5__dual-path/twin2k_500/responses.jsonl",
+     "sha256": "879c0aa291a93d8bd73bc12afcd76f31f098761d7fd7490e266d0e33d88c9cd6",
+     "bytes": 2273005,
+     "rows": 3720
+    },
+    {
+     "path": "experience/10/output/responses/deepseek-flash__dual-path/twin2k_500/manifest.json",
+     "sha256": "5561e4ede1fd400a63f6fc486ed06b83f1071acdfdbdc77dac26ea2e044e6e22",
+     "bytes": 300
+    },
+    {
+     "path": "experience/10/output/responses/deepseek-flash__dual-path/twin2k_500/responses.jsonl",
+     "sha256": "2b951cd6fdf786fa3cb5d71a9be653d09e7dc390b1e2d6574c577e57b8621a5a",
+     "bytes": 2371546,
+     "rows": 3720
+    },
+    {
+     "path": "experience/10/output/responses/deepseek-v4-flash__dual-path/twin2k_500/manifest.json",
+     "sha256": "f0f422c794a6a3e7478d2fa4c63501f167c5c60219d4b90190e405ca0daee93e",
+     "bytes": 303
+    },
+    {
+     "path": "experience/10/output/responses/deepseek-v4-flash__dual-path/twin2k_500/responses.jsonl",
+     "sha256": "751a70a97dda7c1a860c310ed6bb8651d60ace3d146e0ca058b8b18685f3c39a",
+     "bytes": 2373700,
+     "rows": 3720
+    },
+    {
+     "path": "experience/10/output/responses/gemini-3.5-flash-lite__dual-path/twin2k_500/manifest.json",
+     "sha256": "d2d815da973e3369ddd0304d927a9d65946a121e06bbe6fb8ae2f72eb7ced663",
+     "bytes": 307
+    },
+    {
+     "path": "experience/10/output/responses/gemini-3.5-flash-lite__dual-path/twin2k_500/responses.jsonl",
+     "sha256": "cc247d2f0cd0f2e4e063da5e3f9b05dccb8cae34fc1215b3f51a67918b7985eb",
+     "bytes": 2402767,
+     "rows": 3720
+    },
+    {
+     "path": "experience/10/output/responses/gemini-3.5-flash__dual-path/twin2k_500/manifest.json",
+     "sha256": "facf9e4b48573090e25359d9baa564467c518165dbfbe5e63e6ccd8b3303fc0a",
+     "bytes": 302
+    },
+    {
+     "path": "experience/10/output/responses/gemini-3.5-flash__dual-path/twin2k_500/responses.jsonl",
+     "sha256": "8b5bda822e6a7f0f9359dbd6ce2095b4336488f94556285f12ada192b06591c9",
+     "bytes": 2397076,
+     "rows": 3720
+    },
+    {
+     "path": "experience/10/output/responses/gemini-3.8-flash__dual-path/twin2k_500/manifest.json",
+     "sha256": "7858ad43d0409e0e72ae0001556d8283e2f35afeb36db83f1cb86bf6e01c9fa0",
+     "bytes": 302
+    },
+    {
+     "path": "experience/10/output/responses/gemini-3.8-flash__dual-path/twin2k_500/responses.jsonl",
+     "sha256": "882a61ac3c1273d755befc017ed8356f42eb4e33a06b8f6d1fc90f17c774e1eb",
+     "bytes": 2506716,
+     "rows": 3720
+    }
+   ]
+  },
+  "11": {
+   "archive": "exp11_v1.zip",
+   "sha256": "2c42eeb3f34107b8f763a085232cd37ac76a7535523c72300802c82a2a398a07",
+   "bytes": 241361,
+   "n_files": 9,
+   "source": "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/outputs/simulate/deepseek-flash__dual-path-T0/",
+   "note": "",
+   "contents": [
+    {
+     "path": "experience/11/output/README.md",
+     "sha256": "a197b7d0e410fd3596a4b97392f714d0e4fade068eacb142f1b597818c478199",
+     "bytes": 446
+    },
+    {
+     "path": "experience/11/output/dual_path_t0_contrast.csv",
+     "sha256": "4c10506b9ec228c5b4399696a76c30ba49a74a20f9491c3f9e25828e993eeb16",
+     "bytes": 1854
+    },
+    {
+     "path": "experience/11/output/dual_path_t0_need_by_tier.csv",
+     "sha256": "5dd7929e1e4f8966e7552b38b9703392e4c9f73add067c644e8d5231f2af26bd",
+     "bytes": 499
+    },
+    {
+     "path": "experience/11/output/dual_path_t0_params.csv",
+     "sha256": "0fc8dba8dc81ae59a692284d14e8117c1d9f348b6f2e1f4350fad6603a5af930",
+     "bytes": 4245
+    },
+    {
+     "path": "experience/11/output/dual_path_t0_provenance.json",
+     "sha256": "09af35a7ca9910bd1c862458e575bf4a76905c77443967415674e94f5133c91a",
+     "bytes": 1978
+    },
+    {
+     "path": "experience/11/output/dual_path_t0_results.json",
+     "sha256": "23a754205e629ef729546baf19b07c779addee94557cab552092c5d20d239fd2",
+     "bytes": 21654
+    },
+    {
+     "path": "experience/11/output/dual_path_t0_summary.md",
+     "sha256": "3a9459e956889c2dac9c7decc3ac6a9b747d5adf3a511e60243a9e2eb49bc38e",
+     "bytes": 17645
+    },
+    {
+     "path": "experience/11/output/responses/deepseek-flash__dual-path-T0/twin2k_500/manifest.json",
+     "sha256": "26693c2874622d7ca8e8ad148b9b23fae0937a6ff9c2ff849b56da58f7ebfcef",
+     "bytes": 306
+    },
+    {
+     "path": "experience/11/output/responses/deepseek-flash__dual-path-T0/twin2k_500/responses.jsonl",
+     "sha256": "5fd15fa54f9ded267147280e384a1d3a4a6e45faa9924bdfb07ab7b0d9e48f1b",
+     "bytes": 2716257,
+     "rows": 3720
+    }
+   ]
+  },
+  "12": {
+   "archive": "exp12_v1.zip",
+   "sha256": "a5e5c78b1a2fd39ffc75d159904dc709e4137a89614dca0857e26dcae99c504d",
+   "bytes": 33543609,
+   "n_files": 25,
+   "source": "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/outputs/simulate/{model}__dual-path-P0*/",
+   "note": "含 oos1865/oos1965 的 front+tail 原始段；合并视图需本地重并",
+   "contents": [
+    {
+     "path": "experience/12/output/README.md",
+     "sha256": "fe74f0bd54e9901b85be25e1c47ce34e2d3739146825872ed6888bddcb738475",
+     "bytes": 497
+    },
+    {
+     "path": "experience/12/output/responses/deepseek-flash__dual-path-P0-oos100/twin2k_500/manifest.json",
+     "sha256": "8b3a817452f14572780f0b689c512fa18cfe9b76f373385affa15ceb61b931ce",
+     "bytes": 317
+    },
+    {
+     "path": "experience/12/output/responses/deepseek-flash__dual-path-P0-oos100/twin2k_500/responses.jsonl",
+     "sha256": "4a3d273e2f9720af09423cf83b8c2a0215a738df8e22476267bd7aeceafb1709",
+     "bytes": 2859123,
+     "rows": 4000
+    },
+    {
+     "path": "experience/12/output/responses/deepseek-flash__dual-path-P0-oos1865-tail/twin2k_500/manifest.json",
+     "sha256": "b98015a00312e18b57ec44cd3970845416589287133649d1bf823e2ccf0a6486",
+     "bytes": 325
+    },
+    {
+     "path": "experience/12/output/responses/deepseek-flash__dual-path-P0-oos1865-tail/twin2k_500/responses.jsonl",
+     "sha256": "d6488e70e5c2de7e1f9a8ac4bee3e2c7f501289af9f33134a50ef7879536d0a5",
+     "bytes": 53189861,
+     "rows": 74600
+    },
+    {
+     "path": "experience/12/output/responses/deepseek-flash__dual-path-P0-oos1865/twin2k_500/manifest.json",
+     "sha256": "824f42687506cfd6e1483832532735a322390679bf68ef2053417d80b92f578b",
+     "bytes": 320
+    },
+    {
+     "path": "experience/12/output/responses/deepseek-flash__dual-path-P0-oos1865/twin2k_500/responses.jsonl",
+     "sha256": "8724c64837e25bf3994e59a1ed57b1f867d9aafea4357cf623090299f86a438f",
+     "bytes": 53189609,
+     "rows": 74600
+    },
+    {
+     "path": "experience/12/output/responses/deepseek-flash__dual-path-P0/twin2k_500/manifest.json",
+     "sha256": "b49ad90505fb91418e65b7a78fccf813fc26ca22cd4182dd85b43dc5a53a2062",
+     "bytes": 309
+    },
+    {
+     "path": "experience/12/output/responses/deepseek-flash__dual-path-P0/twin2k_500/responses.jsonl",
+     "sha256": "c66804173eb8e06094196c43cc13282f105cb7fd3be01a9776670eedb29b1a15",
+     "bytes": 2655968,
+     "rows": 3720
+    },
+    {
+     "path": "experience/12/output/responses/gemini-3.5-flash__dual-path-P0-oos1965-tail/twin2k_500/manifest.json",
+     "sha256": "ee56433ec1ef92741fb421af4376c3fd9154514f55a0ecb2d495442d8e4f2546",
+     "bytes": 327
+    },
+    {
+     "path": "experience/12/output/responses/gemini-3.5-flash__dual-path-P0-oos1965-tail/twin2k_500/responses.jsonl",
+     "sha256": "891a6dc244eab87fd6418cd16af16e8f1c3d520f505fe006819392608bb942e9",
+     "bytes": 56634435,
+     "rows": 78600
+    },
+    {
+     "path": "experience/12/output/responses/gemini-3.5-flash__dual-path-P0-oos1965/twin2k_500/manifest.json",
+     "sha256": "ab9aae10dc7d10e13b0abcbe77822155ebed52421c3a45e513f4f633df911880",
+     "bytes": 322
+    },
+    {
+     "path": "experience/12/output/responses/gemini-3.5-flash__dual-path-P0-oos1965/twin2k_500/responses.jsonl",
+     "sha256": "c03267652de6fb03b1c4984e096e1948b42db4e0650d1bb292ea868adb9c4030",
+     "bytes": 56640698,
+     "rows": 78600
+    },
+    {
+     "path": "experience/12/output/responses/gemini-3.5-flash__dual-path-P0-tail/twin2k_500/manifest.json",
+     "sha256": "17d55aeba29f42d419e6591b581497e0ef0f90365523af05421bf09a877083f0",
+     "bytes": 316
+    },
+    {
+     "path": "experience/12/output/responses/gemini-3.5-flash__dual-path-P0-tail/twin2k_500/responses.jsonl",
+     "sha256": "274ba5eb020c5fd185724be257694c5442dcc264020f08560a48d3a046452708",
+     "bytes": 2671019,
+     "rows": 3720
+    },
+    {
+     "path": "experience/12/output/responses/gemini-3.5-flash__dual-path-P0/twin2k_500/manifest.json",
+     "sha256": "9511e591317ffce4cc6e001618ceaf939f670b19f8acd6cf2db8d54b340e93b4",
+     "bytes": 311
+    },
+    {
+     "path": "experience/12/output/responses/gemini-3.5-flash__dual-path-P0/twin2k_500/responses.jsonl",
+     "sha256": "7e3f80aef3e29b9800666be7c5a2ceea1ddf77f3c463ab8c3fc46432b2a4dad6",
+     "bytes": 2671019,
+     "rows": 3720
+    },
+    {
+     "path": "experience/12/output/responses/gemini-3.8-flash__dual-path-P0-oos1965-tail/twin2k_500/manifest.json",
+     "sha256": "28675da947b7c74fdf9a6b00293d1fab911537d1969475ec0d5a8e8617dadc3c",
+     "bytes": 327
+    },
+    {
+     "path": "experience/12/output/responses/gemini-3.8-flash__dual-path-P0-oos1965-tail/twin2k_500/responses.jsonl",
+     "sha256": "77f12db8247235e9b5f98c0e9c90270e616527b56a6cc21ad02c5e8def621ce2",
+     "bytes": 59232679,
+     "rows": 78600
+    },
+    {
+     "path": "experience/12/output/responses/gemini-3.8-flash__dual-path-P0-oos1965/twin2k_500/manifest.json",
+     "sha256": "21dd59fe5f46ff4af5b69bcacfed319ec95a4c1bfa46838efe1abdf749d94d54",
+     "bytes": 322
+    },
+    {
+     "path": "experience/12/output/responses/gemini-3.8-flash__dual-path-P0-oos1965/twin2k_500/responses.jsonl",
+     "sha256": "1eb7e5d9bfab9da6cff757392c1e09f21374adc15c7559ae0e4505d286c39329",
+     "bytes": 59232067,
+     "rows": 78600
+    },
+    {
+     "path": "experience/12/output/responses/gemini-3.8-flash__dual-path-P0-tail/twin2k_500/manifest.json",
+     "sha256": "f5a3f4054744f37ab7b2cc42144e4f84375a17c0179538265adb3b1b34265336",
+     "bytes": 316
+    },
+    {
+     "path": "experience/12/output/responses/gemini-3.8-flash__dual-path-P0-tail/twin2k_500/responses.jsonl",
+     "sha256": "298d9a1ff96d1ac97432bc447a04adee5767b0b6c28f7975e431665e7684b2df",
+     "bytes": 2805551,
+     "rows": 3720
+    },
+    {
+     "path": "experience/12/output/responses/gemini-3.8-flash__dual-path-P0/twin2k_500/manifest.json",
+     "sha256": "90e943d2dcc7a094f3772d7ef7ca6e72563b8c6b437e61cf6acf24ed07b31f68",
+     "bytes": 311
+    },
+    {
+     "path": "experience/12/output/responses/gemini-3.8-flash__dual-path-P0/twin2k_500/responses.jsonl",
+     "sha256": "ba4cd31e34f88d96a9e9232415f096eda2ec3d498888ca01c1425834c8c26e32",
+     "bytes": 2804112,
+     "rows": 3720
+    }
+   ]
+  },
+  "13": {
+   "archive": "exp13_v1.zip",
+   "sha256": "d8487b648a9d831079e76296710f475b3901aae0709fbbae1703c406e7a7371f",
+   "bytes": 27254,
+   "n_files": 6,
+   "source": "/Users/shaneson/Github/BenchMarkForSimulation-ref-price/benchmark/output/six-suites-insample93/",
+   "note": "",
+   "contents": [
+    {
+     "path": "experience/13/output/README.md",
+     "sha256": "76bd9532c4bc25949486b7c24332d6a626fd3c4792804180e1147a188b40a7bd",
+     "bytes": 422
+    },
+    {
+     "path": "experience/13/output/REPORT.md",
+     "sha256": "c27abd1413a322a1984e77f895dffeb8328150b42e97efd327cecf5ae19c2828",
+     "bytes": 22023
+    },
+    {
+     "path": "experience/13/output/anchors/insample93_wave3_anchors.json",
+     "sha256": "6fced3aa35094ecf2342369ba93d74b404267d952778c72627f358fdd407081c",
+     "bytes": 1209
+    },
+    {
+     "path": "experience/13/output/g1_scorecard_insample93.csv",
+     "sha256": "4dcb38a1d293d74b913c55d37991ae30826542930932460dc560fcdf287f439a",
+     "bytes": 77453
+    },
+    {
+     "path": "experience/13/output/inventory.json",
+     "sha256": "8f60ba4e366e56b0261054774b099561889ac91251fbb12b512532352a9d7a04",
+     "bytes": 25074
+    },
+    {
+     "path": "experience/13/output/rows.json",
+     "sha256": "4212318719baa30c5326c40d0bc1373ac0e087820e2d525822404f1ddf68956d",
+     "bytes": 136947
+    }
+   ]
+  },
+  "14": {
+   "archive": "exp14_v1.zip",
+   "sha256": "7a08f1de2a2a71700a25c38baf7d1638eb551ebcc9e54dd62535e811b65e57db",
+   "bytes": 2635423,
+   "n_files": 15,
+   "source": "/Users/shaneson/Github/BenchmarkForSimulation2/outputs/demographics-only-93/{model}/",
+   "note": "gemini-3.8-flash 源目录无编译 responses（仅 batches），未含",
+   "contents": [
+    {
+     "path": "experience/14/output/README.md",
+     "sha256": "7098079ea8685fec2218b7aaa941f35011874ccc5eb556e6a3ede16640ddd00f",
+     "bytes": 469
+    },
+    {
+     "path": "experience/14/output/progress_snapshot.json",
+     "sha256": "f5f096b25cebb961936b40c3c18007e8584264acc710a1aa9699abe3da1551a0",
+     "bytes": 1189
+    },
+    {
+     "path": "experience/14/output/responses/deepseek-flash/errors.jsonl",
+     "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+     "bytes": 0,
+     "rows": 0
+    },
+    {
+     "path": "experience/14/output/responses/deepseek-flash/manifest.json",
+     "sha256": "709d97106797aee200b56debac41042a07d7dff8daa7e378c5adae9ba9315fdf",
+     "bytes": 1234
+    },
+    {
+     "path": "experience/14/output/responses/deepseek-flash/progress.json",
+     "sha256": "a6ed4f0451c2b832c53f3b3184a8d6b3694d4483337bca5eea080ee08c802ec9",
+     "bytes": 205
+    },
+    {
+     "path": "experience/14/output/responses/deepseek-flash/responses.jsonl",
+     "sha256": "65a10071bae289a8deb19e06ac3897ca60752be5e74f651dcca36d4c4a07e12f",
+     "bytes": 244317,
+     "rows": 651
+    },
+    {
+     "path": "experience/14/output/responses/gemini-3.5-flash-lite/errors.jsonl",
+     "sha256": "d69efd2f7e3e5bbfd2671aa5a598a5413e36cf79b9688089de812a90f9ece434",
+     "bytes": 70391,
+     "rows": 608
+    },
+    {
+     "path": "experience/14/output/responses/gemini-3.5-flash-lite/manifest.json",
+     "sha256": "c85427c07fba80696a5265839c006a8e7c2b9d46625452409951ad7ddeb90b87",
+     "bytes": 2333
+    },
+    {
+     "path": "experience/14/output/responses/gemini-3.5-flash-lite/progress.json",
+     "sha256": "647102049af55c528a7c9bd485b2b7c12aac8088a3977e6046beb99c0da09145",
+     "bytes": 215
+    },
+    {
+     "path": "experience/14/output/responses/gemini-3.5-flash-lite/responses.jsonl",
+     "sha256": "c6b23f7d4c94eef0a8280cd5777113800df315822a08ae115e0a6cdb12887f2e",
+     "bytes": 23120726,
+     "rows": 60723
+    },
+    {
+     "path": "experience/14/output/responses/gemini-3.5-flash/errors.jsonl",
+     "sha256": "0a92a736e3686f4536bf98234a9a238abda7e6db9f98322918c9d11c559ae132",
+     "bytes": 38541,
+     "rows": 340
+    },
+    {
+     "path": "experience/14/output/responses/gemini-3.5-flash/manifest.json",
+     "sha256": "7d9fa3f7bd59cccfdfe68ccd7b9d26e9ba8a3878d57a12f6207edaa406450988",
+     "bytes": 2320
+    },
+    {
+     "path": "experience/14/output/responses/gemini-3.5-flash/progress.json",
+     "sha256": "5e49f4f916d9a49f0f762b5bb571b6c4180104c8b79bf163be04f69fc2b87f89",
+     "bytes": 211
+    },
+    {
+     "path": "experience/14/output/responses/gemini-3.5-flash/responses.jsonl",
+     "sha256": "21de2cd8589bf95d3fb88b25019f7745e505bdce47d7b2c8819df7eab53a13ff",
+     "bytes": 22967273,
+     "rows": 60723
+    },
+    {
+     "path": "experience/14/output/responses/gemini-3.8-flash/progress.json",
+     "sha256": "44b1ce331158327a24ca2bd62e54826fe878c24ec1b2a70ef3cc383321ce9caf",
+     "bytes": 210
+    }
+   ]
+  }
+ }
+}

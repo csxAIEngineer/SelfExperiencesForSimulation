@@ -22,6 +22,8 @@
 
 人物卡在各实验的 `persona/`（符号链接到共享 `data/`，不入库）。受控微数据的获取与许可见 [data/DATA.md](data/DATA.md)。更细的字段表和原机落盘路径见 [EXPERIMENTS.md](experience/EXPERIMENTS.md)。代码来源见 [NOTICE.md](experience/NOTICE.md)。
 
+模型回答的打包归档（A 层、版本化、**结果未定稿**）与更新流程见 [DATA_RELEASES.md](DATA_RELEASES.md)；zip 本体在 `release/`（不入库），校验用 [release_manifest.json](release_manifest.json)。
+
 下面是全部 20 个实验的摘要。点表格里的实验名称即可进入该实验的详细说明；详细设计、复现步骤和完整口径都写在各目录的 `README.md` 里，不在本页展开。
 
 状态与数字以 2026-11-26 本机已核记录为准（Asia/Shanghai）。**只收录已核过的结论，不在此处重新计算。** 正文未摘录的指标，请进入对应实验目录或原报告查看。
