@@ -1,5 +1,5 @@
 {
-  "responses_dir": "outputs/simulate",
+  "responses_dir": "output/responses",
   "outcomes_dir": "../../data/prepro/outcomes",
   "output": "outputs/evaluate/experience01/report.json",
   "datasets": [

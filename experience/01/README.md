@@ -19,7 +19,7 @@ python3 evaluate.py                 # 离线；responses_dir 见下方说明
 
 默认配置是 `simulation/config.json`（`cards_dir=persona`，outcomes 为 `../../data/prepro/outcomes`）。新结果写到本实验的 `outputs/`（不入库，也不覆盖 `output/` 里已整理的汇总表）。
 
-**离线评测的两个配置坑**：`simulation/evaluate.json` 的 `responses_dir` 默认是运行时目录 `outputs/simulate`；用取回的 raw 时改为 `output/responses`（子结构同为 `{model}/twin2k_500/`）。归档的 `evaluate.json` 缺 `model` 字段，按 `scripts/evaluate.py` 的要求需补上（如 `"model": "gemini-3.8-flash"`）再跑。
+**离线评测（2026-11-28 已修好开箱即用）**：`simulation/evaluate.json` 的 `responses_dir` 已指 `output/responses`（子结构 `{model}/twin2k_500/`）。`evaluate.py` 支持 `--model <id>`（可重复）与 `--responses-dir` 覆盖；配置缺 `model`/`models` 时自动回退 `config/official_models.json` 的 official_eight 并逐模型评分，报告写 `outputs/evaluate/experience01/report__<model>.json`。单模型时仍打印完整 JSON。已核：8 模型个体准确率与 `output/twin_pricing_person_8models.csv` 逐一致（<1e-12）。
 
 > **主线 01–14。** 锁定 Twin-2K-500，n=93，seed 42，人物卡为 `basic-info-v2` 仅人口学。完整目录见根目录 [EXPERIMENTS.md](../EXPERIMENTS.md)。
 
