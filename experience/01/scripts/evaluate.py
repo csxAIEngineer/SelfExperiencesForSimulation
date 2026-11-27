@@ -35,6 +35,56 @@ from popbench.evaluate.stimulus import parse_stimulus  # noqa: E402
 from popbench.evaluate.metrics import pearson, sd_ratio  # noqa: E402
 
 
+DEFAULT_ANCHORS = ROOT.parent / "13" / "output" / "anchors" / "insample93_wave3_anchors.json"
+
+
+def _clip01(x: float) -> float:
+    return max(0.0, min(1.0, x))
+
+
+def g1_scores(bench: dict, anchors_path: Path, wave: str) -> dict:
+    """按 gated_bench.g1 的公式把 |Δμ| / r_person / SD 比 归一为 0–100 分。
+
+    S_pos = 100*clip01((dmu_floor-|Δμ|)/(dmu_floor-dmu_ceiling))
+    S_r   = 100*clip01((r-r_floor)/(r_ceiling-r_floor))
+    S_sd  = 100*clip01(sdr/sdr_ceiling)；二值臂 S_sd* = S_sd；S_gate = min(S_r, S_sd*)。
+    锚点默认用 13 已入库锚点文件中与真值波次匹配的那组（wave4 用 secondary）。
+    """
+    import math
+    payload = json.loads(anchors_path.read_text(encoding="utf-8"))
+    g1 = payload["g1"] if wave == "wave3" else payload["secondary_wave_anchors"]["g1"]
+    if g1.get("truth_wave") != wave:
+        raise ValueError(f"anchors truth_wave {g1.get('truth_wave')} != requested {wave}")
+    dmu, r, sdr = bench["dmu_abs_aggregate_tvd"], bench["r_person"], bench["sd_ratio"]
+    n = bench["n_complete_subjects"]
+    out = {"anchors_wave": wave, "anchors_source": str(anchors_path)}
+    if dmu is None or r is None or sdr is None or n < 4:
+        out.update({"S_pos": None, "S_r": None, "S_sd": None, "S_sd_star": None, "S_gate": None,
+                    "g1_criteria_1_3_pass": None})
+        return out
+    s_pos = 100 * _clip01((g1["dmu_floor"] - dmu) / (g1["dmu_floor"] - g1["dmu_ceiling"]))
+    s_r = 100 * _clip01((r - g1["r_floor"]) / (g1["r_ceiling"] - g1["r_floor"]))
+    s_sd = 100 * _clip01(sdr / g1["sdr_ceiling"]) if g1["sdr_ceiling"] else float("nan")
+    z = math.atanh(max(-0.999999, min(0.999999, r)))
+    se = 1.0 / math.sqrt(n - 3)
+    ci_lo, ci_hi = math.tanh(z - 1.959963985 * se), math.tanh(z + 1.959963985 * se)
+    s_sd_star = s_sd  # 二值抽样臂无去抽样视图
+    s_gate = min(s_r, s_sd_star)
+    c1 = s_r >= 50 and ci_lo > 0
+    c2 = s_sd_star >= 50
+    c3 = s_gate >= 50
+    eval_n = int(payload.get("eval_n") or 93)
+    complete_matrix = n == eval_n
+    out.update({"S_pos": s_pos, "S_r": s_r, "S_sd": s_sd, "S_sd_star": s_sd_star, "S_gate": s_gate,
+                "r_ci_lo": ci_lo, "r_ci_hi": ci_hi,
+                "criterion1_r": c1, "criterion2_sd": c2, "criterion3_gate": c3,
+                "g1_criteria_1_3_pass": bool(c1 and c2 and c3),
+                "complete_matrix": complete_matrix,
+                "g1_official_pass": bool(c1 and c2 and c3 and complete_matrix),
+                "criterion4_placebo": "未提供（本入口不做打乱配对检验）"})
+    return out
+
+
 def _load_jsonl(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
@@ -183,6 +233,9 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--curve", nargs="?", const=str(ROOT / "output" / "demand_curve_tiers.png"),
                         default=None, metavar="PNG",
                         help="also write tier x purchase-rate line chart + demand_by_tier.csv")
+    parser.add_argument("--anchors", default=str(DEFAULT_ANCHORS), help="G1 anchors json (default: 13/output/anchors)")
+    parser.add_argument("--anchors-wave", choices=["wave3", "wave4"], default="wave4",
+                        help="truth wave of outcomes.jsonl (default wave4)")
     args = parser.parse_args(argv)
     config = json.loads(Path(args.config).read_text(encoding="utf-8"))
     if args.responses_dir:
@@ -218,6 +271,10 @@ def main(argv: list[str] | None = None) -> int:
             pp = (report["datasets"].get("twin2k_500") or {}).get("pricing_person") or {}
             bench["r_person"] = (pp.get("cross_person_pearson") or {}).get("value")
             bench["sd_ratio"] = (pp.get("sd_ratio") or {}).get("value")
+            try:
+                bench.update(g1_scores(bench, Path(args.anchors), args.anchors_wave))
+            except (OSError, ValueError, KeyError) as exc:
+                print(f"warn[{model}]: G1 scores skipped: {exc}", file=sys.stderr)
             report["benchmark"] = bench
             # score_run 已先落盘；补写含 benchmark 的完整报告
             _rel(ROOT, cfg["output"]).write_text(
@@ -234,6 +291,9 @@ def main(argv: list[str] | None = None) -> int:
             b = report.get("benchmark") or {}
             print(f"{model}: indiv_acc_micro={micro} |Δμ|={b.get('dmu_abs_aggregate_tvd')} "
                   f"r_person={b.get('r_person')} sd_ratio={b.get('sd_ratio')}")
+            if b.get("S_gate") is not None:
+                print(f"    S_pos={b['S_pos']:.2f} S_r={b['S_r']:.2f} S_sd={b['S_sd']:.2f} "
+                      f"S_gate={b['S_gate']:.2f} pass(1-3)={b['g1_criteria_1_3_pass']}")
         else:
             print(json.dumps(report, ensure_ascii=False, indent=2))
     if args.curve and curves_by_model:
