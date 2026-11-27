@@ -30,7 +30,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT))
 
 from popbench.evaluate.score import score_run  # noqa: E402
-from popbench.evaluate.demand import build_offers, product_curves, equal_product_curve  # noqa: E402
+from popbench.evaluate.demand import build_offers  # noqa: E402
 from popbench.evaluate.stimulus import parse_stimulus  # noqa: E402
 from popbench.evaluate.metrics import pearson, sd_ratio  # noqa: E402
 
@@ -81,11 +81,38 @@ def benchmark_and_curve(root: Path, config: dict, model: str):
         "r_person_recomputed": pearson(mr, hr) if len(mr) >= 2 else None,
         "sd_ratio_recomputed": sd_ratio(mr, hr) if len(mr) >= 2 else None,
     }
-    curves = {
-        "model": equal_product_curve(product_curves(offers, "model")),
-        "human": equal_product_curve(product_curves(offers, "human")),
-    }
+    # 价格档位以常规价（=最高价/2，已核 40 产品 max/regular 恒为 2）为分母：0–200%，步长 20%
+    maxima: dict[str, float] = {}
+    for o in offers:
+        if o["price_usd"] is not None and o["product"]:
+            maxima[o["product"]] = max(maxima.get(o["product"], 0.0), float(o["price_usd"]))
+    curves = {"model": _curve_by_regular_pct(offers, "model", maxima),
+              "human": _curve_by_regular_pct(offers, "human", maxima)}
     return bench, curves
+
+
+def _curve_by_regular_pct(offers: list, side: str, maxima: dict) -> list:
+    """产品等权购买率 × 价格档位（占常规价百分比，0–200）。"""
+    code_key = f"{side}_code"
+    grouped: dict[tuple[str, int], list[int]] = {}
+    for o in offers:
+        code = o[code_key]
+        if code is None or not o["product"] or o["price_usd"] is None:
+            continue
+        ref = maxima.get(o["product"], 0.0) / 2.0
+        if ref <= 0:
+            continue
+        pct = int(round(float(o["price_usd"]) / ref * 100))
+        grouped.setdefault((o["product"], pct), []).append(int(code))
+    by_pct: dict[int, list[float]] = {}
+    counts: dict[int, int] = {}
+    for (product, pct), codes in grouped.items():
+        by_pct.setdefault(pct, []).append(sum(codes) / len(codes))
+        counts[pct] = counts.get(pct, 0) + len(codes)
+    return [{"tier": pct, "tier_fraction": pct / 100,
+             "purchase_rate": sum(rates) / len(rates),
+             "n_products": len(rates), "n_mapped": counts[pct]}
+            for pct, rates in sorted(by_pct.items())]
 
 
 def draw_curve_chart(curves_by_model: dict, human_curve: list, path: Path) -> None:
@@ -100,16 +127,16 @@ def draw_curve_chart(curves_by_model: dict, human_curve: list, path: Path) -> No
     ox, oy, pw, ph = 150, 950, 1300, 780
     d.line([(ox, oy - ph), (ox, oy)], fill=(31, 41, 55), width=4)
     d.line([(ox, oy), (ox + pw, oy)], fill=(31, 41, 55), width=4)
-    for t in range(11):
-        x = ox + pw * t / 10
+    for t in range(0, 201, 20):
+        x = ox + pw * t / 200
         d.line([(x, oy), (x, oy + 10)], fill=(31, 41, 55), width=3)
-        d.text((x, oy + 22), f"{t * 10}%", font=F(26), fill=(107, 114, 128), anchor="ma")
+        d.text((x, oy + 22), f"{t}%", font=F(26), fill=(107, 114, 128), anchor="ma")
     for v in range(0, 11, 2):
         y = oy - ph * v / 10
         d.line([(ox - 10, y), (ox, y)], fill=(31, 41, 55), width=3)
         d.line([(ox, y), (ox + pw, y)], fill=(226, 232, 240), width=2)
         d.text((ox - 20, y), f"{v / 10:.1f}", font=F(26), fill=(107, 114, 128), anchor="rm")
-    d.text((ox + pw / 2, oy + 70), "价格档位（占该产品最高价的比例）", font=F(30, True), fill=(31, 41, 55), anchor="ma")
+    d.text((ox + pw / 2, oy + 70), "价格档位（占常规价的比例，0–200%）", font=F(30, True), fill=(31, 41, 55), anchor="ma")
     d.text((ox - 90, oy - ph - 40), "购买率", font=F(30, True), fill=(31, 41, 55), anchor="ra")
     d.text((ox + pw / 2, 40), "价格档位 × 购买率（产品等权 · 锁定 93 人 · Wave4 金标）", font=F(38, True), fill=(31, 41, 55), anchor="ma")
     palette = [(37, 99, 235), (220, 38, 38), (5, 150, 105), (217, 119, 6),
@@ -118,7 +145,7 @@ def draw_curve_chart(curves_by_model: dict, human_curve: list, path: Path) -> No
     for i, (name, curve) in enumerate(series):
         color = (31, 41, 55) if name.startswith("human") else palette[i % len(palette)]
         width = 9 if name.startswith("human") else 5
-        pts = [(ox + pw * r["tier"] / 10, oy - ph * float(r["purchase_rate"])) for r in sorted(curve, key=lambda r: r["tier"])]
+        pts = [(ox + pw * r["tier"] / 200, oy - ph * float(r["purchase_rate"])) for r in sorted(curve, key=lambda r: r["tier"])]
         if len(pts) >= 2:
             d.line(pts, fill=color, width=width, joint="curve")
         for p in pts:
