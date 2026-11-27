@@ -23,6 +23,8 @@ python3 evaluate.py                 # 离线；responses_dir 见下方说明
 
 **benchmark 三指标与需求曲线（2026-11-28 新增）**：每模型报告含 `benchmark` 块——① 均值偏移 `dmu_abs_aggregate_tvd` = |Δμ|（完整个案人均购买率均值差；二值下等于聚合版 TVD，与 G1 `dmu_aggregate` 同口径）② `r_person`（跨人 Pearson）③ `sd_ratio`；②③ 与官方表逐一致，另附独立重算值自校。`python3 evaluate.py --curve [PNG]` 额外产出价格档位×购买率折线图（产品等权、8 模型+真人粗黑线）与 `output/demand_by_tier.csv`；默认图路径 `output/demand_curve_tiers.png`。**档位以常规价为分母，0–200%、步长 20%**（已核 40 产品最高价恒等于 2×常规价；旧版以最高价为分母的 0–100% 标注已废弃）。
 
+**G1 归一化分数（2026-11-28 新增）**：`benchmark` 块另含 `S_pos / S_r / S_sd / S_sd_star / S_gate`（0–100），按 `gated_bench.g1` 公式用 13 已入库锚点归一（`--anchors`、`--anchors-wave` 可改；默认 wave4 副锚点），附 r 的 Fisher z 置信区间、判据 1–3 与 `g1_official_pass`（不完整矩阵 n<93 只作诊断，不算官方过关；判据 4 placebo 未提供）。已核：8 模型 S_pos/S_r/S_sd/S_gate 与 `13/output/g1_scorecard_insample93.csv`（suite 1 · wave4）逐一致（4 位小数），CI 一致到 6 位。
+
 > **主线 01–14。** 锁定 Twin-2K-500，n=93，seed 42，人物卡为 `basic-info-v2` 仅人口学。完整目录见根目录 [EXPERIMENTS.md](../EXPERIMENTS.md)。
 
 ## 目的
