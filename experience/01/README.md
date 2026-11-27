@@ -21,6 +21,8 @@ python3 evaluate.py                 # 离线；responses_dir 见下方说明
 
 **离线评测（2026-11-28 已修好开箱即用）**：`simulation/evaluate.json` 的 `responses_dir` 已指 `output/responses`（子结构 `{model}/twin2k_500/`）。`evaluate.py` 支持 `--model <id>`（可重复）与 `--responses-dir` 覆盖；配置缺 `model`/`models` 时自动回退 `config/official_models.json` 的 official_eight 并逐模型评分，报告写 `outputs/evaluate/experience01/report__<model>.json`。单模型时仍打印完整 JSON。已核：8 模型个体准确率与 `output/twin_pricing_person_8models.csv` 逐一致（<1e-12）。
 
+**benchmark 三指标与需求曲线（2026-11-28 新增）**：每模型报告含 `benchmark` 块——① 均值偏移 `dmu_abs_aggregate_tvd` = |Δμ|（完整个案人均购买率均值差；二值下等于聚合版 TVD，与 G1 `dmu_aggregate` 同口径）② `r_person`（跨人 Pearson）③ `sd_ratio`；②③ 与官方表逐一致，另附独立重算值自校。`python3 evaluate.py --curve [PNG]` 额外产出价格档位×购买率折线图（产品等权、8 模型+真人粗黑线）与 `output/demand_by_tier.csv`；默认图路径 `output/demand_curve_tiers.png`。
+
 > **主线 01–14。** 锁定 Twin-2K-500，n=93，seed 42，人物卡为 `basic-info-v2` 仅人口学。完整目录见根目录 [EXPERIMENTS.md](../EXPERIMENTS.md)。
 
 ## 目的
