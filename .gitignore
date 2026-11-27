@@ -3,6 +3,7 @@
 ._*
 
 # secrets and local env — never commit
+.gh-config/
 .env
 .env.*
 !.env.example
