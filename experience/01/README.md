@@ -11,12 +11,15 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
 python3 scripts/verify_locks.py
 python3 -m pytest tests -q
+python3 ../../fetch_outputs.py --exp 01   # 一键取回 raw（Release data-v2，sha256 校验）到 output/responses/
 cd simulation
 python3 simulate.py                 # 需要 .env 中的 CR_API_KEY；尚未在本仓库从头重跑
-python3 evaluate.py                 # 离线；需要本机 outputs/simulate 下的 responses.jsonl
+python3 evaluate.py                 # 离线；responses_dir 见下方说明
 ```
 
 默认配置是 `simulation/config.json`（`cards_dir=persona`，outcomes 为 `../../data/prepro/outcomes`）。新结果写到本实验的 `outputs/`（不入库，也不覆盖 `output/` 里已整理的汇总表）。
+
+**离线评测的两个配置坑**：`simulation/evaluate.json` 的 `responses_dir` 默认是运行时目录 `outputs/simulate`；用取回的 raw 时改为 `output/responses`（子结构同为 `{model}/twin2k_500/`）。归档的 `evaluate.json` 缺 `model` 字段，按 `scripts/evaluate.py` 的要求需补上（如 `"model": "gemini-3.8-flash"`）再跑。
 
 > **主线 01–14。** 锁定 Twin-2K-500，n=93，seed 42，人物卡为 `basic-info-v2` 仅人口学。完整目录见根目录 [EXPERIMENTS.md](../EXPERIMENTS.md)。
 
@@ -43,7 +46,7 @@ python3 evaluate.py                 # 离线；需要本机 outputs/simulate 下
 
 ## 状态
 
-已完成。原始回答在 2026-11 从云端虚拟机打包到本机 `download/AiAgent`。
+已完成。原始回答在 2026-11 从云端虚拟机打包到本机 `download/AiAgent`；2026-11-27 拷贝到本实验 `output/responses/`（8 模型各 3,720 行，sha256 与源逐一致，**不入库**）。对外分发走版本化归档 [DATA_RELEASES.md](../../DATA_RELEASES.md)（data-v1/v2），读者用仓库根 `fetch_outputs.py` 一键取回。
 
 ## 复现
 
@@ -51,13 +54,14 @@ python3 evaluate.py                 # 离线；需要本机 outputs/simulate 下
 - **配置**：`experience/01/simulation/config.json`；官方模型名单见 `config/official_models.json`。默认批量 40 题、温度 0、省略 `reasoning_effort`。
 - **命令（需 CR 密钥，尚未在本仓库环境跑通）**：`python3 scripts/simulate.py experience/01/simulation/config.json --model <id>`，再 `python3 scripts/evaluate.py`。
 - **本仓库已放入的汇总**：`experience/01/output/twin_pricing_person_8models.csv`（及 `.json`）。
-- **缺口**：完整 `responses.jsonl` 不入库；历史 gpt-5.6-sol 温度 1，后来不再调用；GLM 未纳入。
+- **raw 通道**：git 不含 `responses.jsonl`；本机副本在 `output/responses/`，对外为 Release zip（`release_manifest.json` 逐文件 sha256）；`python3 ../../fetch_outputs.py --exp 01` 取回。
+- **缺口**：历史 gpt-5.6-sol 温度 1，后来不再调用；GLM 未纳入。
 
 ## 原路径（本机权威落盘，不是 git 副本）
 
 
 - 归档说明：`/Users/shaneson/download/AiAgent/README.md`
-- 原始回答：`/Users/shaneson/download/AiAgent/raw/tree/outputs/simulate/<model>/twin2k_500/responses.jsonl`
+- 原始回答：`/Users/shaneson/download/AiAgent/raw/tree/outputs/simulate/<model>/twin2k_500/responses.jsonl`（本实验 `output/responses/` 为其 2026-11-27 本机镜像）
 - 打包：`/Users/shaneson/download/AiAgent/raw/archives/default__two-option.tar.gz`
 - 正式评测表（含后来不再调用的 gpt-5.6-sol）：`/Users/shaneson/download/AiAgent/reports/default-evaluate/`
 - 结果文稿：`/Users/shaneson/download/AiAgent/writeup/twin2k-pricing-results.md`
