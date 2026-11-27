@@ -1,23 +1,18 @@
 {
  "schema": 1,
- "version": "v1",
- "generated_at": "2026-11-27 22:29 UTC+08:00",
+ "version": "v2",
+ "generated_at": "2026-11-27 22:52 UTC+08:00",
  "status": "provisional",
  "tier": "A：模型模拟回答+汇总；不含真人作答/卡原文/prompt",
  "experiments": {
   "01": {
-   "archive": "exp01_v1.zip",
-   "sha256": "e2b6623a8445626f2746fc1cababb559f4ca9dcbcc9b5cd117465bd9d379ad2d",
-   "bytes": 123683,
-   "n_files": 11,
+   "archive": "exp01_v2.zip",
+   "sha256": "ad8c86de4704e6ea2ada20e96d3058478e5a1f572ebf60f427eb6bada05df057",
+   "bytes": 122872,
+   "n_files": 10,
    "source": "/Users/shaneson/download/AiAgent/raw/tree/outputs/simulate/{model}/twin2k_500/",
    "note": "",
    "contents": [
-    {
-     "path": "experience/01/output/README.md",
-     "sha256": "635fad418f10abb42444e6b0985da561e25689ec9a126eadfe31818cb1b52312",
-     "bytes": 932
-    },
     {
      "path": "experience/01/output/responses/MiniMax-M3.1-Flash/twin2k_500/responses.jsonl",
      "sha256": "0ac69e69ef663540985a720db1e9926c99e5d23086e09faa16f22ad037954e62",
@@ -79,18 +74,13 @@
    ]
   },
   "02": {
-   "archive": "exp02_v1.zip",
-   "sha256": "334231cfad3cc864c59aa9ebba53ec50eb008b0a57cc91442435ea741a9c3e03",
-   "bytes": 3194,
-   "n_files": 3,
+   "archive": "exp02_v2.zip",
+   "sha256": "f537abbc5677d6ff5a3965c7ac74875e50aa2191607ef00e2ae3a47d16efab51",
+   "bytes": 2886,
+   "n_files": 2,
    "source": "",
    "note": "离线重评，无自有 raw；归档为汇总表",
    "contents": [
-    {
-     "path": "experience/02/output/README.md",
-     "sha256": "f717be98ae638ffc75f7e6c1ad68bcb6f23fd15d1cc4164fd5ac1f44c3bf2480",
-     "bytes": 330
-    },
     {
      "path": "experience/02/output/twin_pricing_person_8models.csv",
      "sha256": "62deaf91a8514deeee3efb7a4478ecf73a560ee7de53d0be89e100c78c15df81",
@@ -104,18 +94,13 @@
    ]
   },
   "03": {
-   "archive": "exp03_v1.zip",
-   "sha256": "8155e221134956a284eea8ed8690a04fdb5cc67b5b53d3fc335767868bb47ec0",
-   "bytes": 9875,
-   "n_files": 5,
+   "archive": "exp03_v2.zip",
+   "sha256": "c01a1581194cbc8c073ac81756870e0098e6fd7a0f025f154d3b826d0a29dca7",
+   "bytes": 9571,
+   "n_files": 4,
    "source": "",
    "note": "离线免费档分析；归档为汇总表",
    "contents": [
-    {
-     "path": "experience/03/output/README.md",
-     "sha256": "e3922debfd65b56f4dba934e7665dab586989f114363f69488f62ae882de7a9d",
-     "bytes": 217
-    },
     {
      "path": "experience/03/output/demand_curves.csv",
      "sha256": "69e12c26a653c8f247d2a9a449218fbae8f962638b4430858e4021c670163ad7",
@@ -139,18 +124,13 @@
    ]
   },
   "04": {
-   "archive": "exp04_v1.zip",
-   "sha256": "8a40f228c89866156a7e324b0472068748f052d6b29500174e4008aaf8ea70ab",
-   "bytes": 127251,
-   "n_files": 19,
+   "archive": "exp04_v2.zip",
+   "sha256": "29d94d067fb3841605bd42be6ecbc94ba0562fafd5cc1e10ffd6acee165ca822",
+   "bytes": 126908,
+   "n_files": 18,
    "source": "/Users/shaneson/download/AiAgent/raw/tree/outputs/simulate/{model}__reasoning-{medium,none}/",
    "note": "",
    "contents": [
-    {
-     "path": "experience/04/output/README.md",
-     "sha256": "b60bc42b899078fa9daade42fb941235a5e86ad4ee6ea1878bf901a100366459",
-     "bytes": 245
-    },
     {
      "path": "experience/04/output/reasoning_on_off_4models.csv",
      "sha256": "966e3b830685d65ef8790db4b78feb260c03b0d7205661e29f042c13463ab97e",
@@ -252,18 +232,13 @@
    ]
   },
   "05": {
-   "archive": "exp05_v1.zip",
-   "sha256": "b372060e99c481fd5d2a54c11dc08fe0dfdb10f93a7f99f4071d55c97a0548b3",
-   "bytes": 35251,
-   "n_files": 7,
+   "archive": "exp05_v2.zip",
+   "sha256": "6988581ef575e843746ca9ccdd762033a64e9a52cff7ad0046e93c0071fb947c",
+   "bytes": 35002,
+   "n_files": 6,
    "source": "/Users/shaneson/download/AiAgent/raw/tree/outputs/simulate/gemini-3.8-flash__reasoning-none{,__single-q}/",
    "note": "",
    "contents": [
-    {
-     "path": "experience/05/output/README.md",
-     "sha256": "9c1a036ec0c455884afca64d4315083455194763b50cbf76907c1b00ee7c13c2",
-     "bytes": 122
-    },
     {
      "path": "experience/05/output/responses/gemini-3.8-flash__reasoning-none/twin2k_500/manifest.json",
      "sha256": "8670b6d45b75cb5b42351c7f98f7d0ffe1e9863f207909565f11979dae1e8229",
@@ -299,18 +274,13 @@
    ]
   },
   "06": {
-   "archive": "exp06_v1.zip",
-   "sha256": "d25cfbc8fa1f6325f53c2ea36dc2f8cf6b7f38f8a4aaf4d7bd0845fd560b9cd2",
-   "bytes": 458186,
-   "n_files": 20,
+   "archive": "exp06_v2.zip",
+   "sha256": "e0dc991c8f83556b7aa9cd8018949cee8e0b93bda491841afb7366714e635cb1",
+   "bytes": 457786,
+   "n_files": 19,
    "source": "/Users/shaneson/download/AiAgent/raw/tree/outputs/simulate/{model}__three-option/",
    "note": "",
    "contents": [
-    {
-     "path": "experience/06/output/README.md",
-     "sha256": "f3120d5af07f10039085d8b7b263072de94ea3582e4f40e502c06db3ffdcd50e",
-     "bytes": 281
-    },
     {
      "path": "experience/06/output/arm_A_free_tier_shares.csv",
      "sha256": "361afdb771896c15fb9306d7d53a038d968e723a901ec02a655df6a62737170c",
@@ -416,18 +386,13 @@
    ]
   },
   "07": {
-   "archive": "exp07_v1.zip",
-   "sha256": "b6beb32184872e2a67364e86149e87b1095bcd107ffd26a477bcd52da9bbc435",
-   "bytes": 400037,
-   "n_files": 17,
+   "archive": "exp07_v2.zip",
+   "sha256": "95ec0e003a12acfa74c802997e285d50a448feceb82ac733796c3edcbf16e9ab",
+   "bytes": 399783,
+   "n_files": 16,
    "source": "/Users/shaneson/download/AiAgent/raw/tree/outputs/simulate/{model}__need-inject/",
    "note": "",
    "contents": [
-    {
-     "path": "experience/07/output/README.md",
-     "sha256": "097ba37f398ce12c2fb18f30f0c316239e497a6320ea26358117b202d5cc8eb0",
-     "bytes": 139
-    },
     {
      "path": "experience/07/output/arm_B_e7.csv",
      "sha256": "58e9fe9350b4e938322f72374dad52a3249b18eadda4e19ea51c32798668489a",
@@ -518,18 +483,13 @@
    ]
   },
   "08": {
-   "archive": "exp08_v1.zip",
-   "sha256": "272dbec0e96777028ab09ecebc5b0159830e306d0307087e3d5b81eec3e153a4",
-   "bytes": 5787,
-   "n_files": 7,
+   "archive": "exp08_v2.zip",
+   "sha256": "5fdc9ba7e315a618d40320ae80215965ab9cc688479c299d9f5ef2e25f017c37",
+   "bytes": 5381,
+   "n_files": 6,
    "source": "raw 缺失；仅 /Users/shaneson/Downloads/Twin-data-temp/B臂2实验/ 汇总",
    "note": "本机无 raw responses；仅汇总（缺口已知）",
    "contents": [
-    {
-     "path": "experience/08/output/README.md",
-     "sha256": "51c747b4b0acf5a4f9d4fb15c7cb7802ce1cf054f88f4b39b28b774e4b625e99",
-     "bytes": 291
-    },
     {
      "path": "experience/08/output/budget_contrast.csv",
      "sha256": "9afc37826ab1b5be5cd00abb1f6fccb3b4d076a1fc3c154d1d3414a4f8cc4e3e",
@@ -563,18 +523,13 @@
    ]
   },
   "09": {
-   "archive": "exp09_v1.zip",
-   "sha256": "694ff3cb5464c3df855e60da7510ec51d1e6d70017d920df95d6cfa612ff41b1",
-   "bytes": 1500919,
-   "n_files": 47,
+   "archive": "exp09_v2.zip",
+   "sha256": "96ee7d704768fd85d124c8a4a0f00c0f527dd807a0b81ee8bc5954ff7152ff5c",
+   "bytes": 1500592,
+   "n_files": 46,
    "source": "/Users/shaneson/Github/BenchMarkForSimulation-ref-price/outputs/simulate/{model}__ref-price/",
    "note": "",
    "contents": [
-    {
-     "path": "experience/09/output/README.md",
-     "sha256": "6e01f1eff1ab837e6c28f908aa271dbadd08c4bae37d29479e18ad0e85814666",
-     "bytes": 226
-    },
     {
      "path": "experience/09/output/ref_price_checks.txt",
      "sha256": "75a746277dd9ed6eaa1fc2381b608d4fb52a9024b23ff2fe2e1982373f6e29f5",
@@ -829,18 +784,13 @@
    ]
   },
   "10": {
-   "archive": "exp10_v1.zip",
-   "sha256": "7e79ab48fa55ebce67cd5deb62431c9709ba5984c159e4a03ccd4d3652de46e8",
-   "bytes": 1463386,
-   "n_files": 15,
+   "archive": "exp10_v2.zip",
+   "sha256": "65de53c8b959ae399ad96ca3534df7e2276efa354a0a5f835e538b84646e498f",
+   "bytes": 1462944,
+   "n_files": 14,
    "source": "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/outputs/simulate/{model}__dual-path/",
    "note": "",
    "contents": [
-    {
-     "path": "experience/10/output/README.md",
-     "sha256": "bb9ec8f99d6b5ba9fe6e03e660a0257bc59a18a854446476490753068d6a29c7",
-     "bytes": 326
-    },
     {
      "path": "experience/10/output/responses/MiniMax-M3.1-Flash__dual-path/twin2k_500/manifest.json",
      "sha256": "843d54eba8f3708b585b7532308d979e496fcf1b582411784e8d4783c124cf46",
@@ -921,18 +871,13 @@
    ]
   },
   "11": {
-   "archive": "exp11_v1.zip",
-   "sha256": "2c42eeb3f34107b8f763a085232cd37ac76a7535523c72300802c82a2a398a07",
-   "bytes": 241361,
-   "n_files": 9,
+   "archive": "exp11_v2.zip",
+   "sha256": "52858247848383af4006e0a693ab1735ffc5b159990f68356d5948df22c4a262",
+   "bytes": 240888,
+   "n_files": 8,
    "source": "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/outputs/simulate/deepseek-flash__dual-path-T0/",
    "note": "",
    "contents": [
-    {
-     "path": "experience/11/output/README.md",
-     "sha256": "a197b7d0e410fd3596a4b97392f714d0e4fade068eacb142f1b597818c478199",
-     "bytes": 446
-    },
     {
      "path": "experience/11/output/dual_path_t0_contrast.csv",
      "sha256": "4c10506b9ec228c5b4399696a76c30ba49a74a20f9491c3f9e25828e993eeb16",
@@ -977,18 +922,13 @@
    ]
   },
   "12": {
-   "archive": "exp12_v1.zip",
-   "sha256": "a5e5c78b1a2fd39ffc75d159904dc709e4137a89614dca0857e26dcae99c504d",
-   "bytes": 33543609,
-   "n_files": 25,
+   "archive": "exp12_v2.zip",
+   "sha256": "3ecdacc319ae8418b98c1b98cb21195512882edf464c6aba1bced120020d9628",
+   "bytes": 33543190,
+   "n_files": 24,
    "source": "/Users/shaneson/Github/BenchMarkForSimulation-dual-path/outputs/simulate/{model}__dual-path-P0*/",
    "note": "含 oos1865/oos1965 的 front+tail 原始段；合并视图需本地重并",
    "contents": [
-    {
-     "path": "experience/12/output/README.md",
-     "sha256": "fe74f0bd54e9901b85be25e1c47ce34e2d3739146825872ed6888bddcb738475",
-     "bytes": 497
-    },
     {
      "path": "experience/12/output/responses/deepseek-flash__dual-path-P0-oos100/twin2k_500/manifest.json",
      "sha256": "8b3a817452f14572780f0b689c512fa18cfe9b76f373385affa15ceb61b931ce",
@@ -1124,18 +1064,13 @@
    ]
   },
   "13": {
-   "archive": "exp13_v1.zip",
-   "sha256": "d8487b648a9d831079e76296710f475b3901aae0709fbbae1703c406e7a7371f",
-   "bytes": 27254,
-   "n_files": 6,
+   "archive": "exp13_v2.zip",
+   "sha256": "239eb63f3feec9e729fc5205d93c3eb4bdbb35e8def9350ff9d699c9b0d6084d",
+   "bytes": 26790,
+   "n_files": 5,
    "source": "/Users/shaneson/Github/BenchMarkForSimulation-ref-price/benchmark/output/six-suites-insample93/",
    "note": "",
    "contents": [
-    {
-     "path": "experience/13/output/README.md",
-     "sha256": "76bd9532c4bc25949486b7c24332d6a626fd3c4792804180e1147a188b40a7bd",
-     "bytes": 422
-    },
     {
      "path": "experience/13/output/REPORT.md",
      "sha256": "c27abd1413a322a1984e77f895dffeb8328150b42e97efd327cecf5ae19c2828",
@@ -1164,18 +1099,13 @@
    ]
   },
   "14": {
-   "archive": "exp14_v1.zip",
-   "sha256": "7a08f1de2a2a71700a25c38baf7d1638eb551ebcc9e54dd62535e811b65e57db",
-   "bytes": 2635423,
-   "n_files": 15,
+   "archive": "exp14_v2.zip",
+   "sha256": "979fa678a75e81886cf4106cc5267150b15fd3f0625542c3b6b58c486ce46698",
+   "bytes": 2634930,
+   "n_files": 14,
    "source": "/Users/shaneson/Github/BenchmarkForSimulation2/outputs/demographics-only-93/{model}/",
    "note": "gemini-3.8-flash 源目录无编译 responses（仅 batches），未含",
    "contents": [
-    {
-     "path": "experience/14/output/README.md",
-     "sha256": "7098079ea8685fec2218b7aaa941f35011874ccc5eb556e6a3ede16640ddd00f",
-     "bytes": 469
-    },
     {
      "path": "experience/14/output/progress_snapshot.json",
      "sha256": "f5f096b25cebb961936b40c3c18007e8584264acc710a1aa9699abe3da1551a0",

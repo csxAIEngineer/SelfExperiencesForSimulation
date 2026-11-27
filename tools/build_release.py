@@ -13,7 +13,7 @@ import hashlib, json, os, zipfile
 from datetime import datetime, timezone, timedelta
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-VERSION = "v1"
+VERSION = "v2"
 TZ = timezone(timedelta(hours=8))
 NOW = datetime.now(TZ).strftime("%Y-%m-%d %H:%M %Z")
 REL = os.path.join(ROOT, "release")
@@ -59,8 +59,8 @@ for exp in EXPS:
     files = []
     for base, _dirs, names in os.walk(outdir):
         for n in sorted(names):
-            if n == ".DS_Store":
-                continue
+            if n == ".DS_Store" or n == "README.md":
+                continue  # 文档以 git 为准，归档只装结果
             p = os.path.join(base, n)
             rel = os.path.relpath(p, outdir)
             if rel.startswith("responses" + os.sep) or exp == "13" or "/" not in rel.replace(os.sep, "/"):
@@ -96,7 +96,11 @@ lines = ["# 实验结果归档指针（A 层 · 版本化）", "",
 for exp in EXPS:
     e = manifest["experiments"][exp]
     lines.append(f"| {exp} | `{e['archive']}` | {e['bytes']/1e6:.1f} MB | `{e['sha256'][:12]}` | 待上传 | {e['note'] or '—'} |")
-lines += ["", "## 更新流程（结果定稿或修订时）", "",
+lines += ["", "## 历史版本", "",
+          "| tag | 日期 | 说明 |",
+          "| --- | --- | --- |",
+          "| data-v1 | 2026-11-27 | 首版；包内含 output/README.md，与后续 git 文档不同步，已被 v2 取代 |",
+          "", "## 更新流程（结果定稿或修订时）", "",
           "1. 重跑/修订实验，更新 `experience/NN/output/`；",
           "2. 改 `tools/build_release.py` 的 `VERSION`（v2、v3…），重跑生成新 zip 与 manifest；",
           "3. 新 zip 上传为**新** Release tag / Zenodo 新版本 / 云盘新文件夹，绝不覆盖旧版；",
