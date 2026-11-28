@@ -1,0 +1,18 @@
+{
+  "responses_dir": "output/responses",
+  "outcomes_dir": "../../data/prepro/outcomes",
+  "output": "outputs/evaluate/experience07/report.json",
+  "datasets": [
+    "twin2k_500"
+  ],
+  "models": [
+    "gemini-3.8-flash__need-inject",
+    "claude-opus-5-5__need-inject",
+    "gemini-3.5-flash__need-inject",
+    "gemini-3.5-flash-lite__need-inject",
+    "deepseek-v4-flash__need-inject",
+    "MiniMax-M3.1-Flash__need-inject",
+    "deepseek-flash__need-inject"
+  ],
+  "align_buy": true
+}

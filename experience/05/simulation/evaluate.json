@@ -1,0 +1,12 @@
+{
+  "responses_dir": "output/responses",
+  "outcomes_dir": "../../data/prepro/outcomes",
+  "output": "outputs/evaluate/experience05/report.json",
+  "datasets": [
+    "twin2k_500"
+  ],
+  "models": [
+    "gemini-3.8-flash__reasoning-none__single-q",
+    "gemini-3.8-flash__reasoning-none"
+  ]
+}

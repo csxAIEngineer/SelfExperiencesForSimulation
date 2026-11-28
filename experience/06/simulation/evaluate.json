@@ -1,0 +1,17 @@
+{
+  "responses_dir": "output/responses",
+  "outcomes_dir": "../../data/prepro/outcomes",
+  "output": "outputs/evaluate/experience06/report.json",
+  "datasets": [
+    "twin2k_500"
+  ],
+  "models": [
+    "gemini-3.8-flash__three-option",
+    "claude-opus-5-5__three-option",
+    "gemini-3.5-flash__three-option",
+    "gemini-3.5-flash-lite__three-option",
+    "deepseek-v4-flash__three-option",
+    "MiniMax-M3.1-Flash__three-option",
+    "deepseek-flash__three-option"
+  ]
+}

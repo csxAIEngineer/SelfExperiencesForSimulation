@@ -1,0 +1,12 @@
+{
+  "responses_dir": "output/responses",
+  "outcomes_dir": "../../data/prepro/outcomes",
+  "output": "outputs/evaluate/experience11/report.json",
+  "datasets": [
+    "twin2k_500"
+  ],
+  "models": [
+    "deepseek-flash__dual-path-T0"
+  ],
+  "align_buy": true
+}

@@ -97,8 +97,9 @@ def _plot(path: Path, human_curve: list[dict[str, object]], model_curves: dict[s
         import matplotlib
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
-    except ImportError as exc:
-        raise SystemExit("matplotlib is required for the demand chart. pip install matplotlib") from exc
+    except ImportError:
+        print("warn: matplotlib missing; demand chart skipped (json/csv still written)", file=sys.stderr)
+        return
     names = list(model_curves)
     columns = 3
     rows = (len(names) + columns - 1) // columns
@@ -119,13 +120,13 @@ def _plot(path: Path, human_curve: list[dict[str, object]], model_curves: dict[s
         axis.axvline(0, color="#c0392b", linestyle="--", linewidth=1, label="free tier")
         axis.set_title(name, fontsize=9)
         axis.set_ylim(-0.02, 1.02)
-        axis.set_xlabel("Fraction of product maximum price")
+        axis.set_xlabel("Fraction of regular price (0-2 = 0-200%)")
         axis.set_ylabel("Purchase rate")
     for axis in flat[len(names) :]:
         axis.axis("off")
     if flat:
         flat[0].legend(fontsize=7, loc="best")
-    figure.suptitle("Twin2K n=93 product-equal-weight purchase rate. Zero is the free tier.", fontsize=11)
+    figure.suptitle("Twin2K n=93 product-equal-weight purchase rate vs regular price (0-200%). Zero is the free tier.", fontsize=11)
     figure.tight_layout()
     path.parent.mkdir(parents=True, exist_ok=True)
     figure.savefig(path, dpi=140)
@@ -173,6 +174,14 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         responses = _load_jsonl(response_path)
         offers = build_offers(outcomes, responses, sample_ids, stimuli)
+        # 档位分母改为常规价（=最高价/2，已核 40 产品恒为 2×）：tier 0–20 → fraction 0–2（0–200%）
+        maxima: dict[str, float] = {}
+        for o in offers:
+            if o["price_usd"] is not None and o["product"]:
+                maxima[o["product"]] = max(maxima.get(o["product"], 0.0), float(o["price_usd"]))
+        for o in offers:
+            if o["price_usd"] is not None and o["product"] and maxima.get(o["product"], 0.0) > 0:
+                o["tier"] = int(round(float(o["price_usd"]) / (maxima[o["product"]] / 2.0) * 10))
         free = free_endpoint(offers)
         human_products = product_curves(offers, "human")
         model_products = product_curves(offers, "model")

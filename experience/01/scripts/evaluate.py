@@ -114,7 +114,21 @@ def benchmark_and_curve(root: Path, config: dict, model: str):
             st = parse_stimulus(str(item.get("question_text") or ""))
             if st is not None:
                 stimuli[(sid, str(item.get("question_id")))] = st
-    offers = build_offers(outcomes, responses, sample, stimuli)
+    resp_subjects = {str(r.get("subject_id")) for r in responses}
+    matches = resp_subjects == set(sample)
+    cohort = sample if matches else sorted(resp_subjects)
+    if not matches:
+        stimuli = {}
+        cohort_set = set(cohort)
+        for row in outcomes:
+            sid = str(row.get("subject_id") or "")
+            if sid not in cohort_set:
+                continue
+            for item in row.get("items") or []:
+                st = parse_stimulus(str(item.get("question_text") or ""))
+                if st is not None:
+                    stimuli[(sid, str(item.get("question_id")))] = st
+    offers = build_offers(outcomes, responses, cohort, stimuli)
     by_sub: dict[str, list[dict]] = {}
     for o in offers:
         by_sub.setdefault(str(o["subject_id"]), []).append(o)
@@ -124,6 +138,8 @@ def benchmark_and_curve(root: Path, config: dict, model: str):
             mr.append(sum(o["model_code"] for o in rows) / len(rows))
             hr.append(sum(o["human_code"] for o in rows) / len(rows))
     bench = {
+        "cohort_matches_sample": matches,
+        "n_response_subjects": len(resp_subjects),
         "n_complete_subjects": len(mr),
         "mean_model_rate": (sum(mr) / len(mr)) if mr else None,
         "mean_human_rate": (sum(hr) / len(hr)) if hr else None,
@@ -256,6 +272,21 @@ def main(argv: list[str] | None = None) -> int:
         if multi:
             out = Path(str(cfg["output"]))
             cfg["output"] = str(out.with_name(f"{out.stem}__{model}{out.suffix}"))
+        if cfg.get("align_buy"):
+            # 干预臂（need-inject / dual-path / T0 / P0）的 answer 字段是字母或思考块，
+            # 权威二值在 buy 字段；先映射成官方选项文本再评，落 aligned 副本（outputs/，不入库）
+            yes, no = "Yes, I would purchase the product", "No, I would not purchase the product"
+            src = _rel(ROOT, cfg["responses_dir"]) / model / "twin2k_500" / "responses.jsonl"
+            aligned_root = ROOT / "outputs" / "evaluate" / "aligned"
+            dst = aligned_root / model / "twin2k_500" / "responses.jsonl"
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            with dst.open("w", encoding="utf-8") as f:
+                for r in _load_jsonl(src):
+                    r = dict(r)
+                    if r.get("buy") is not None:
+                        r["answer"] = yes if int(r["buy"]) == 1 else no
+                    f.write(json.dumps(r, ensure_ascii=False) + "\n")
+            cfg["responses_dir"] = str(aligned_root)
         try:
             report = score_run(ROOT, cfg)
         except (OSError, ValueError, KeyError) as exc:
@@ -271,19 +302,23 @@ def main(argv: list[str] | None = None) -> int:
             pp = (report["datasets"].get("twin2k_500") or {}).get("pricing_person") or {}
             bench["r_person"] = (pp.get("cross_person_pearson") or {}).get("value")
             bench["sd_ratio"] = (pp.get("sd_ratio") or {}).get("value")
-            try:
-                bench.update(g1_scores(bench, Path(args.anchors), args.anchors_wave))
-            except (OSError, ValueError, KeyError) as exc:
-                print(f"warn[{model}]: G1 scores skipped: {exc}", file=sys.stderr)
+            if bench.get("cohort_matches_sample"):
+                try:
+                    bench.update(g1_scores(bench, Path(args.anchors), args.anchors_wave))
+                except (OSError, ValueError, KeyError) as exc:
+                    print(f"warn[{model}]: G1 scores skipped: {exc}", file=sys.stderr)
+            else:
+                bench["g1_skipped_reason"] = "cohort != insample93（样本外臂不适用 insample93 锚点）"
             report["benchmark"] = bench
             # score_run 已先落盘；补写含 benchmark 的完整报告
             _rel(ROOT, cfg["output"]).write_text(
                 json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8")
-            curves_by_model[model] = curves["model"]
-            human_curve = curves["human"]
-            for side in ("model", "human"):
-                for r in curves[side]:
-                    csv_rows.append({"series": model if side == "model" else "human", **r})
+            if bench.get("cohort_matches_sample"):
+                curves_by_model[model] = curves["model"]
+                human_curve = curves["human"]
+                for side in ("model", "human"):
+                    for r in curves[side]:
+                        csv_rows.append({"series": model if side == "model" else "human", **r})
         if multi:
             ds = report["datasets"].get("twin2k_500", {})
             pp = ds.get("pricing_person") or {}

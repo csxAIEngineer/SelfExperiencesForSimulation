@@ -1,0 +1,18 @@
+{
+  "responses_dir": "output/responses",
+  "outcomes_dir": "../../data/prepro/outcomes",
+  "output": "outputs/evaluate/experience10/report.json",
+  "datasets": [
+    "twin2k_500"
+  ],
+  "models": [
+    "gemini-3.8-flash__dual-path",
+    "claude-opus-5-5__dual-path",
+    "gemini-3.5-flash__dual-path",
+    "gemini-3.5-flash-lite__dual-path",
+    "deepseek-v4-flash__dual-path",
+    "MiniMax-M3.1-Flash__dual-path",
+    "deepseek-flash__dual-path"
+  ],
+  "align_buy": true
+}
