@@ -293,11 +293,15 @@ def main(argv: list[str] | None = None) -> int:
             print(f"error[{model}]: {exc}", file=sys.stderr)
             rc = 1
             continue
-        try:
-            bench, curves = benchmark_and_curve(ROOT, cfg, model)
-        except (OSError, ValueError, KeyError) as exc:
-            print(f"warn[{model}]: benchmark/curve skipped: {exc}", file=sys.stderr)
+        if cfg.get("skip_benchmark"):
             bench, curves = None, None
+            report["benchmark"] = {"skipped": "三选一等非二值臂：G1 不适用，不发明二值投影（与 13 口径一致）"}
+        else:
+            try:
+                bench, curves = benchmark_and_curve(ROOT, cfg, model)
+            except (OSError, ValueError, KeyError) as exc:
+                print(f"warn[{model}]: benchmark/curve skipped: {exc}", file=sys.stderr)
+                bench, curves = None, None
         if bench is not None:
             pp = (report["datasets"].get("twin2k_500") or {}).get("pricing_person") or {}
             bench["r_person"] = (pp.get("cross_person_pearson") or {}).get("value")

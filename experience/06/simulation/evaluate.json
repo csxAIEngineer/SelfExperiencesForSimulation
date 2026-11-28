@@ -13,5 +13,6 @@
     "deepseek-v4-flash__three-option",
     "MiniMax-M3.1-Flash__three-option",
     "deepseek-flash__three-option"
-  ]
+  ],
+  "skip_benchmark": true
 }
