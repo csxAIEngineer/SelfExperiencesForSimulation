@@ -52,3 +52,5 @@ python3 ref_price_report.py --help
 - 日志：`.../outputs/simulate/ref-price-logs/`
 - 报告：`/Users/shaneson/Github/BenchMarkForSimulation-ref-price/reports/`（`ref_price_params.csv`、`ref_price_contrast.csv`、`ref_price_regular_prices.csv`、`ref_price_unmapped.csv`、`ref_price_checks.txt`）
 - 代码：`scripts/ref_price_report.py`、`scripts/run_ref_price_all.sh`、`config/simulate_ref_price.json`、`src/popbench/simulate/ref_price.py`
+
+**离线复现（2026-11-29 核）**：`python3 tools/stage_outputs.py --exp 09` → `python3 scripts/ref_price_report.py`。`ref_price_params.csv` 21 行、`contrast` 14 行、`regular_prices` 40 行与归档逐一致（≤1e-15）。**注意 exit 1 = `RESULT FAIL`**：预注册判据未全过（如 R2−R0 辅助对照），属结论语义而非运行错误。

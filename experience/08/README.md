@@ -61,3 +61,5 @@ python3 need_dose_report.py --help
 - 结论：`.../22_B臂二期结果与结论.md`
 - 离线复核脚本（读取上述 Downloads 表）：`.../_analysis/b2_review.py`
 - 代码：`/Users/shaneson/Github/BenchMarkForSimulation-ref-price/src/popbench/simulate/need_dose.py`、`scripts/need_dose_report.py`、`config/simulate_need_dose.json`
+
+**复现阻塞（2026-11-29 核）**：`tools/stage_outputs.py --exp 08` 后跑 `need_dose_report.py` 仍失败：缺 raw `responses.jsonl`（`__need-dose/<臂>/`、`__budget/`）**且**缺 `/tmp/need_dose_phase1_snapshot.json`（已失）。缺口维持，汇总只能引用归档。

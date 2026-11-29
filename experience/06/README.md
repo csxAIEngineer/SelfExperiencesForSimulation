@@ -55,3 +55,5 @@ python3 arm_a_report.py score
 - 回答：`/Users/shaneson/download/AiAgent/raw/tree/outputs/simulate/<model>__three-option/`
 - 打包：`.../archives/armA__three-option.tar.gz`
 - 代码：worktree 中 `scripts/arm_a_report.py`、`config/simulate_three_option.json`
+
+**离线复现（2026-11-29 核）**：`python3 tools/stage_outputs.py --exp 06 --prepare`（解释器需 numpy+pyarrow，见 requirements）→ `python3 scripts/arm_a_report.py score --models <7 模型>`。`arm_A_metrics.csv` 7 行、`arm_A_permutation_balance.csv` 42 行与归档逐一致（≤1e-14）。**缺口**：`arm_A_free_tier_shares.csv` 为归档-only（现脚本不产），引用回原路径。

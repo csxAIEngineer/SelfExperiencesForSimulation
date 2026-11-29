@@ -271,7 +271,7 @@ def score_finished(models: list[str], mtimes: dict[str, float], sample_path: Pat
             {
                 "datasets": ["twin2k_500"],
                 "model": f"{model}__three-option",
-                "outcomes_dir": "data/prepro/outcomes",
+                "outcomes_dir": "../../data/prepro/outcomes",
                 "output": f"outputs/evaluate/arm_a_{model}.json",
                 "responses_dir": "outputs/simulate",
             },

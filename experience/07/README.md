@@ -54,3 +54,5 @@ python3 arm_b_report.py --help
 - 回答：`/Users/shaneson/download/AiAgent/raw/tree/outputs/simulate/<model>__need-inject/`
 - 打包：`.../archives/armB__need-inject.tar.gz`
 - 代码：`scripts/arm_b_report.py`、`config/simulate_need_inject.json`（ref-price / dual-path 工作树）
+
+**离线复现（2026-11-29 核）**：`python3 tools/stage_outputs.py --exp 07`（triplets 自 06 传递）→ `python3 scripts/arm_b_report.py --models <7 模型>`。`arm_B_metrics.csv` 21 行、`arm_B_e7.csv` 7 行与归档逐一致（≤1e-14）。
