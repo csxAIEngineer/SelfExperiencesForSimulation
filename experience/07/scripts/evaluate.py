@@ -111,13 +111,14 @@ def matched_block(responses: list, outcomes: list) -> dict:
             continue
         hc = code_purchase(human[key], book)
         mc = code_purchase(str(row.get("answer") or "").strip(), book)
-        if hc is None or mc is None:
+        if hc is None:
             continue
-        pairs.setdefault(qid, []).append((hc, mc))
+        # 归档 matched 口径：unmapped 模型回复记为第三类（不丢弃、不强制 0）
+        pairs.setdefault(qid, []).append((hc, 2 if mc is None else mc))
     tvds, top1s = [], []
     for qid, ps in sorted(pairs.items()):
-        sh = [sum(1 for h, _ in ps if h == v) / len(ps) for v in (0, 1)]
-        sm = [sum(1 for _, m in ps if m == v) / len(ps) for v in (0, 1)]
+        sh = [sum(1 for h, _ in ps if h == v) / len(ps) for v in (0, 1, 2)]
+        sm = [sum(1 for _, m in ps if m == v) / len(ps) for v in (0, 1, 2)]
         tvds.append(total_variation_distance(sm, sh))
         top1s.append(distribution_top1_accuracy(sm, sh))
     return {"mean_tvd": (sum(tvds) / len(tvds)) if tvds else None,
