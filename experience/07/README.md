@@ -11,11 +11,12 @@ python3 scripts/verify_locks.py
 python3 -m pytest tests -q
 python3 ../../fetch_outputs.py --exp 01 06 07   # 评测链：01 基线 → 06 prepare 的 triplets → 本臂 raw
 cd simulation
-python3 simulate.py
-python3 arm_b_report.py --help
+python3 evaluate.py --baseline ../01/output/responses   # 离线：分需求档位 P_buy + d_buy CI + fill−基线
+python3 simulate.py                 # 在线：需 CR_API_KEY
+python3 arm_b_report.py --help      # 离线完整报告（需先 stage，见下）
 ```
 
-**raw 通道与依赖链**：git 不含 `responses.jsonl`；本机镜像在 `output/responses/`（2026-11-27，7 模型 `__need-inject`，sha256 与源一致），对外为 Release zip（见 [DATA_RELEASES.md](../../DATA_RELEASES.md)）。`arm_b_report.py score` 读 **06 prepare 产出的 `triplets.parquet`** 与本臂回答；先跑 06 的 prepare（需 01 raw）。离线跑时把配置 `responses_dir` 从 `outputs/simulate` 改指 `output/responses`。 离线评测入口 `simulation/evaluate.py`：**2026-11-30 起改为分需求档位口径**（见下），不再算池化保真/G1。
+**raw 通道与依赖链**：git 不含 `responses.jsonl`；本机镜像在 `output/responses/`（2026-11-27，7 模型 `__need-inject`，sha256 与源一致），对外为 Release zip（见 [DATA_RELEASES.md](../../DATA_RELEASES.md)）。两条离线通道路径不同：`evaluate.py` 读 config 的 `responses_dir=output/responses`（镜像，无需手改）；`arm_b_report.py` 硬编码运行时 `outputs/simulate`，需先 `python3 tools/stage_outputs.py --exp 07` 把镜像链接进去（triplets 自 06 prepare 传递）。离线评测入口 `simulation/evaluate.py`：**2026-11-30 起改为分需求档位口径**（见下），不再算池化保真/G1。
 
 > **主线 01–14。** 锁定 Twin-2K-500，n=93，seed 42，人物卡为 `basic-info-v2` 仅人口学。完整目录见根目录 [EXPERIMENTS.md](../EXPERIMENTS.md)。
 
@@ -46,6 +47,7 @@ python3 arm_b_report.py --help
 - **配置**：`experience/07/simulation/config.json`（`arm=need-inject`），7 个模型。需求句在题干，不进人物卡。
 - **已放入的汇总**：`experience/07/output/arm_B_metrics.csv`、`arm_B_e7.csv`。未放入逐人 `arm_B_sentences.csv`。
 - **raw 通道**：`python3 ../../fetch_outputs.py --exp 01 06 07`；逐文件 sha256 见 `release_manifest.json`。
+- **离线评测**：`cd simulation && python3 evaluate.py --baseline ../01/output/responses` → 分状态 P_buy / d_buy CI / e7 / fill−基线；产出 `outputs/evaluate/experience07/need_state__*.json` 与 `need_state_p_buy.csv`。
 
 ## 原路径（本机权威落盘，不是 git 副本）
 

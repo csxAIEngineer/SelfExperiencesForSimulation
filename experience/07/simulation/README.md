@@ -25,7 +25,9 @@ pip install -r requirements.txt
 ## 本目录文件
 
 - `simulate.py`：仿真入口，默认 `config.json`
-- `arm_b_report.py`：离线报告（包装 `scripts/arm_b_report.py`）
+- `evaluate.py`：离线评测入口（包装 `scripts/evaluate.py`），默认 `evaluate.json`。**2026-11-30 起为分需求档位口径**：high/low/fill 的 P_buy、d_buy + 聚类 CI、e7、`--baseline` 时 fill−基线；不算池化保真/G1（那些看 13 计分卡）。该脚本故意偏离 01 通用版，勿同步覆盖。
+- `evaluate.json`：评测配置（models = 7 个 `__need-inject` 存储，`responses_dir=output/responses`）
+- `arm_b_report.py`：离线完整报告（包装 `scripts/arm_b_report.py`；需先 `tools/stage_outputs.py --exp 07`）
 - `config.json`
 
 ## 如何运行
