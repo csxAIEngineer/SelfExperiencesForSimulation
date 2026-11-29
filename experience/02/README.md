@@ -16,7 +16,7 @@ cd simulation
 python3 evaluate.py                 # 离线；responses_dir 见下方说明
 ```
 
-**raw 通道与评测入口**：git 不含 `responses.jsonl`；01 的本机镜像在 `experience/01/output/responses/`，对外为 Release zip（见 [DATA_RELEASES.md](../../DATA_RELEASES.md)）。`simulation/evaluate.json` 的 `responses_dir` 已指 `../01/output/responses`；`evaluate.py` 支持 `--model`（可重复）/`--responses-dir`，缺 model 时回退 official_eight 逐模型评分（2026-11-28 修复，开箱即用）。
+**raw 通道与评测入口**：git 不含 `responses.jsonl`；01 的本机镜像在 `experience/01/output/responses/`，对外为 Release zip（见 [DATA_RELEASES.md](../../DATA_RELEASES.md)）。`simulation/evaluate.json` 的 `responses_dir` 已指 `../01/output/responses`；`evaluate.py` 支持 `--model`（可重复）/`--responses-dir`，缺 model 时回退 official_eight 逐模型评分（2026-11-28 修复，开箱即用）；2026-11-29 起另含 `matched` 块（选项对齐逐题 TVD/Top-1，unmapped 记第三类）与 G1 四分数，8/8 与官方表及 13 计分卡逐一致。
 
 > **主线 01–14。** 锁定 Twin-2K-500，n=93，seed 42，人物卡为 `basic-info-v2` 仅人口学。完整目录见根目录 [EXPERIMENTS.md](../EXPERIMENTS.md)。
 
