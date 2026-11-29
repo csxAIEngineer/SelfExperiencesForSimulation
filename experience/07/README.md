@@ -63,6 +63,6 @@ python3 arm_b_report.py --models gemini-3.8-flash deepseek-flash gemini-3.5-flas
 - 打包：`.../archives/armB__need-inject.tar.gz`
 - 代码：`scripts/arm_b_report.py`、`config/simulate_need_inject.json`（ref-price / dual-path 工作树）
 
-**离线复现（2026-11-29 核，2026-11-30 补前置）**：先 `python3 tools/stage_outputs.py --exp 06 --prepare`（**必需前置**：triplets.parquet 是 06 prepare 的运行时产物，不入库；零克隆直接跑 07 会缺它），再 `--exp 07`，再 `python3 scripts/arm_b_report.py --models <7 模型>`。`arm_B_metrics.csv` 21 行、`arm_B_e7.csv` 7 行与归档逐一致（≤1e-14）。
+**离线复现（2026-11-29 核，2026-11-30 补前置）**：先 `python3 tools/stage_outputs.py --exp 06 --prepare`（**必需前置**：triplets.parquet 是 06 prepare 的运行时产物，不入库；零克隆直接跑 07 会缺它），再 `--exp 07`，再 `python3 scripts/arm_b_report.py --models <7 模型>`。`arm_B_metrics.csv` 21 行、`arm_B_e7.csv` 7 行与归档逐一致（≤1e-14）。**exit 语义**：0=全检查过；1=硬失败。检查 8（baseline mtimes 溯源锁）在零克隆下为 SKIP+警告（锁是运行时产物、不入库），不再导致 exit 1；锁存在时仍硬校验（2026-11-30 修）。
 
 **evaluate 口径变更（2026-11-30）**：加了需求句后，"整臂池化像不像真人"不是 07 的问题，故 `scripts/evaluate.py` **重写为分状态干预效应**：直接输出 high/low/fill 的 `P_buy`（观测等权）、`d_buy=high−low` + 受试者聚类 bootstrap CI、`e7_pass`，加 `--baseline ../01/output/responses` 时另给 `fill−基线`（中性对照是否中性的检查）。产出 `outputs/evaluate/experience07/need_state__<storage>.json` 与长表 `need_state_p_buy.csv`。**本文件故意偏离 01 的通用 evaluate，勿用同步覆盖**；07 的保真分数只在 13 计分卡（suite 3 · need-inject-phase1）里看。核验：7 模型 × 3 状态 P_buy 与 `arm_B_metrics.csv`、d_buy/CI 与 `arm_B_e7.csv` 逐一致（≤1e-9）；fill−基线复现"填充句不中性"发现（3.8 −0.184、3.5 −0.215、claude −0.089、deepseek-v4 −0.077，其余 ±0.09 内）。

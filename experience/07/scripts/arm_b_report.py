@@ -195,10 +195,15 @@ def score(models: list[str], mtimes: dict[str, float]) -> int:
             ),
             (
                 "8 baseline mtimes",
-                current_base is not None
-                and current_base == mtimes.get(f"{model}:baseline")
-                and current_three == mtimes.get(f"{model}:three-option"),
-                f"baseline {mtimes.get(f'{model}:baseline')} -> {current_base}; three-option {mtimes.get(f'{model}:three-option')} -> {current_three}",
+                # 锁缺失（零克隆）= 不可验证 → 跳过并警告，不算硬失败；锁存在时才硬校验
+                (not mtimes)
+                or (
+                    current_base is not None
+                    and current_base == mtimes.get(f"{model}:baseline")
+                    and current_three == mtimes.get(f"{model}:three-option")
+                ),
+                ("SKIP: no mtimes lock (fresh clone; provenance unverifiable) " if not mtimes else "")
+                + f"baseline {mtimes.get(f'{model}:baseline')} -> {current_base}; three-option {mtimes.get(f'{model}:three-option')} -> {current_three}",
             ),
         ]
         check_lines.append(f"model {model}")
