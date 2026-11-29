@@ -9,12 +9,18 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
 python3 scripts/verify_locks.py
 python3 -m pytest tests -q
-python3 ../../fetch_outputs.py --exp 01 06 07   # 评测链：01 基线 → 06 prepare 的 triplets → 本臂 raw
+python3 ../../fetch_outputs.py --exp 01 06 07   # 取 01 基线 + 06 + 07 raw
 cd simulation
-python3 evaluate.py --baseline ../01/output/responses   # 离线：分需求档位 P_buy + d_buy CI + fill−基线
+python3 evaluate.py --baseline ../01/output/responses   # 离线分档位 P_buy + d_buy CI + fill−基线（需 venv：arm_b→arm_a 依赖 pyarrow）
 python3 simulate.py                 # 在线：需 CR_API_KEY
-python3 arm_b_report.py --help      # 离线完整报告（需先 stage，见下）
+cd ../..
+python3 tools/stage_outputs.py --exp 06 --prepare   # 前置：06 prepare 产 triplets.parquet（运行时产物，不入库）
+python3 tools/stage_outputs.py --exp 07             # 镜像链接进 outputs/simulate + 传递 triplets
+cd experience/07/simulation
+python3 arm_b_report.py --models gemini-3.8-flash deepseek-flash gemini-3.5-flash deepseek-v4-flash claude-opus-5-5 MiniMax-M3.1-Flash gemini-3.5-flash-lite
 ```
+
+路径语义：`--baseline ../01/output/responses` 相对**实验目录**（脚本按 ROOT 解析），故在 `simulation/` 下写 `../01` 正确；stage/prepare 命令相对**仓库根**。
 
 **raw 通道与依赖链**：git 不含 `responses.jsonl`；本机镜像在 `output/responses/`（2026-11-27，7 模型 `__need-inject`，sha256 与源一致），对外为 Release zip（见 [DATA_RELEASES.md](../../DATA_RELEASES.md)）。两条离线通道路径不同：`evaluate.py` 读 config 的 `responses_dir=output/responses`（镜像，无需手改）；`arm_b_report.py` 硬编码运行时 `outputs/simulate`，需先 `python3 tools/stage_outputs.py --exp 07` 把镜像链接进去（triplets 自 06 prepare 传递）。离线评测入口 `simulation/evaluate.py`：**2026-11-30 起改为分需求档位口径**（见下），不再算池化保真/G1。
 
@@ -57,6 +63,6 @@ python3 arm_b_report.py --help      # 离线完整报告（需先 stage，见下
 - 打包：`.../archives/armB__need-inject.tar.gz`
 - 代码：`scripts/arm_b_report.py`、`config/simulate_need_inject.json`（ref-price / dual-path 工作树）
 
-**离线复现（2026-11-29 核）**：`python3 tools/stage_outputs.py --exp 07`（triplets 自 06 传递）→ `python3 scripts/arm_b_report.py --models <7 模型>`。`arm_B_metrics.csv` 21 行、`arm_B_e7.csv` 7 行与归档逐一致（≤1e-14）。
+**离线复现（2026-11-29 核，2026-11-30 补前置）**：先 `python3 tools/stage_outputs.py --exp 06 --prepare`（**必需前置**：triplets.parquet 是 06 prepare 的运行时产物，不入库；零克隆直接跑 07 会缺它），再 `--exp 07`，再 `python3 scripts/arm_b_report.py --models <7 模型>`。`arm_B_metrics.csv` 21 行、`arm_B_e7.csv` 7 行与归档逐一致（≤1e-14）。
 
 **evaluate 口径变更（2026-11-30）**：加了需求句后，"整臂池化像不像真人"不是 07 的问题，故 `scripts/evaluate.py` **重写为分状态干预效应**：直接输出 high/low/fill 的 `P_buy`（观测等权）、`d_buy=high−low` + 受试者聚类 bootstrap CI、`e7_pass`，加 `--baseline ../01/output/responses` 时另给 `fill−基线`（中性对照是否中性的检查）。产出 `outputs/evaluate/experience07/need_state__<storage>.json` 与长表 `need_state_p_buy.csv`。**本文件故意偏离 01 的通用 evaluate，勿用同步覆盖**；07 的保真分数只在 13 计分卡（suite 3 · need-inject-phase1）里看。核验：7 模型 × 3 状态 P_buy 与 `arm_B_metrics.csv`、d_buy/CI 与 `arm_B_e7.csv` 逐一致（≤1e-9）；fill−基线复现"填充句不中性"发现（3.8 −0.184、3.5 −0.215、claude −0.089、deepseek-v4 −0.077，其余 ±0.09 内）。
