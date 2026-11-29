@@ -15,7 +15,7 @@ python3 simulate.py
 python3 arm_b_report.py --help
 ```
 
-**raw 通道与依赖链**：git 不含 `responses.jsonl`；本机镜像在 `output/responses/`（2026-11-27，7 模型 `__need-inject`，sha256 与源一致），对外为 Release zip（见 [DATA_RELEASES.md](../../DATA_RELEASES.md)）。`arm_b_report.py score` 读 **06 prepare 产出的 `triplets.parquet`** 与本臂回答；先跑 06 的 prepare（需 01 raw）。离线跑时把配置 `responses_dir` 从 `outputs/simulate` 改指 `output/responses`。 离线评测入口 `simulation/evaluate.py`（2026-11-28 加入，config 见 `simulation/evaluate.json`）：复现归档口径 + G1 四分数 + 0–200% 曲线；干预臂经 `align_buy` 映射、06 经 `skip_benchmark` 保持不发明二值投影。
+**raw 通道与依赖链**：git 不含 `responses.jsonl`；本机镜像在 `output/responses/`（2026-11-27，7 模型 `__need-inject`，sha256 与源一致），对外为 Release zip（见 [DATA_RELEASES.md](../../DATA_RELEASES.md)）。`arm_b_report.py score` 读 **06 prepare 产出的 `triplets.parquet`** 与本臂回答；先跑 06 的 prepare（需 01 raw）。离线跑时把配置 `responses_dir` 从 `outputs/simulate` 改指 `output/responses`。 离线评测入口 `simulation/evaluate.py`：**2026-11-30 起改为分需求档位口径**（见下），不再算池化保真/G1。
 
 > **主线 01–14。** 锁定 Twin-2K-500，n=93，seed 42，人物卡为 `basic-info-v2` 仅人口学。完整目录见根目录 [EXPERIMENTS.md](../EXPERIMENTS.md)。
 
@@ -56,3 +56,5 @@ python3 arm_b_report.py --help
 - 代码：`scripts/arm_b_report.py`、`config/simulate_need_inject.json`（ref-price / dual-path 工作树）
 
 **离线复现（2026-11-29 核）**：`python3 tools/stage_outputs.py --exp 07`（triplets 自 06 传递）→ `python3 scripts/arm_b_report.py --models <7 模型>`。`arm_B_metrics.csv` 21 行、`arm_B_e7.csv` 7 行与归档逐一致（≤1e-14）。
+
+**evaluate 口径变更（2026-11-30）**：加了需求句后，"整臂池化像不像真人"不是 07 的问题，故 `scripts/evaluate.py` **重写为分状态干预效应**：直接输出 high/low/fill 的 `P_buy`（观测等权）、`d_buy=high−low` + 受试者聚类 bootstrap CI、`e7_pass`，加 `--baseline ../01/output/responses` 时另给 `fill−基线`（中性对照是否中性的检查）。产出 `outputs/evaluate/experience07/need_state__<storage>.json` 与长表 `need_state_p_buy.csv`。**本文件故意偏离 01 的通用 evaluate，勿用同步覆盖**；07 的保真分数只在 13 计分卡（suite 3 · need-inject-phase1）里看。核验：7 模型 × 3 状态 P_buy 与 `arm_B_metrics.csv`、d_buy/CI 与 `arm_B_e7.csv` 逐一致（≤1e-9）；fill−基线复现"填充句不中性"发现（3.8 −0.184、3.5 −0.215、claude −0.089、deepseek-v4 −0.077，其余 ±0.09 内）。
