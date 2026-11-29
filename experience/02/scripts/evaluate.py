@@ -85,6 +85,46 @@ def g1_scores(bench: dict, anchors_path: Path, wave: str) -> dict:
     return out
 
 
+def matched_block(responses: list, outcomes: list) -> dict:
+    """选项对齐后的逐题 TVD / Top-1（归档表 matched_mean_* 列的口径）。"""
+    from popbench.evaluate.options import binary_codebook, code_purchase
+    from popbench.evaluate.metrics import total_variation_distance, distribution_top1_accuracy
+    human: dict[tuple[str, str], str] = {}
+    opts: dict[str, set] = {}
+    for row in outcomes:
+        sid = str(row.get("subject_id") or "")
+        for item in row.get("items") or []:
+            qid = str(item.get("question_id") or "")
+            ans = str(item.get("answer") or "").strip()
+            human[(sid, qid)] = ans
+            if ans:
+                opts.setdefault(qid, set()).add(ans)
+    books = {q: binary_codebook(sorted(o)) for q, o in opts.items()}
+    pairs: dict[str, list[tuple[int, int]]] = {}
+    for row in responses:
+        key = (str(row.get("subject_id")), str(row.get("question_id")))
+        if key not in human or row.get("parse_error"):
+            continue
+        qid = key[1]
+        book = books.get(qid)
+        if not book:
+            continue
+        hc = code_purchase(human[key], book)
+        mc = code_purchase(str(row.get("answer") or "").strip(), book)
+        if hc is None or mc is None:
+            continue
+        pairs.setdefault(qid, []).append((hc, mc))
+    tvds, top1s = [], []
+    for qid, ps in sorted(pairs.items()):
+        sh = [sum(1 for h, _ in ps if h == v) / len(ps) for v in (0, 1)]
+        sm = [sum(1 for _, m in ps if m == v) / len(ps) for v in (0, 1)]
+        tvds.append(total_variation_distance(sm, sh))
+        top1s.append(distribution_top1_accuracy(sm, sh))
+    return {"mean_tvd": (sum(tvds) / len(tvds)) if tvds else None,
+            "mean_top1_acc": (sum(top1s) / len(top1s)) if top1s else None,
+            "n_items": len(tvds)}
+
+
 def _load_jsonl(path: Path) -> list[dict]:
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
@@ -293,6 +333,13 @@ def main(argv: list[str] | None = None) -> int:
             print(f"error[{model}]: {exc}", file=sys.stderr)
             rc = 1
             continue
+        if not cfg.get("skip_benchmark"):
+            try:
+                report["matched"] = matched_block(
+                    _load_jsonl(_rel(ROOT, cfg["responses_dir"]) / model / "twin2k_500" / "responses.jsonl"),
+                    _load_jsonl(_rel(ROOT, cfg["outcomes_dir"]) / "twin2k_500" / "outcomes.jsonl"))
+            except (OSError, ValueError, KeyError) as exc:
+                print(f"warn[{model}]: matched block skipped: {exc}", file=sys.stderr)
         if cfg.get("skip_benchmark"):
             bench, curves = None, None
             report["benchmark"] = {"skipped": "三选一等非二值臂：G1 不适用，不发明二值投影（与 13 口径一致）"}
