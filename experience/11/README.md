@@ -15,7 +15,7 @@ python3 simulate.py                 # 默认 T0
 ```
 仅有已完成的 T0 入口；T1 已取消，T2 未跑。
 
-**raw 通道**：git 不含 `responses.jsonl`；T0 本机镜像在 `output/responses/`（2026-11-27，deepseek-flash 93 人 3,720 行，sha256 与源一致），对外为 Release zip（见 [DATA_RELEASES.md](../../DATA_RELEASES.md)）。T1 仅 22 个缓存、T2 未跑，均不在归档内。离线跑时把配置 `responses_dir` 从 `outputs/simulate` 改指 `output/responses`。
+**raw 通道**：git 不含 `responses.jsonl`；T0 本机镜像在 `output/responses/`（2026-11-27，deepseek-flash 93 人 3,720 行，sha256 与源一致），对外为 Release zip（见 [DATA_RELEASES.md](../../DATA_RELEASES.md)）。T1 仅 22 个缓存、T2 未跑，均不在归档内。离线跑时把配置 `responses_dir` 从 `outputs/simulate` 改指 `output/responses`。 离线评测入口 `simulation/evaluate.py`（2026-11-28 加入，config 见 `simulation/evaluate.json`）：复现归档口径 + G1 四分数 + 0–200% 曲线；干预臂经 `align_buy` 映射、06 经 `skip_benchmark` 保持不发明二值投影。
 
 > **主线 01–14。** 锁定 Twin-2K-500，n=93，seed 42，人物卡为 `basic-info-v2` 仅人口学。完整目录见根目录 [EXPERIMENTS.md](../EXPERIMENTS.md)。
 

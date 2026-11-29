@@ -15,7 +15,7 @@ python3 simulate.py
 ```
 skill 正文在本实验 `config/skills/` 与 `src/popbench/simulate/dual_path.py`。本机仍未找到官方 M0 汇总表。
 
-**raw 通道**：git 不含 `responses.jsonl`；本机镜像在 `output/responses/`（2026-11-27，7 模型 `__dual-path`，sha256 与源一致），对外为 Release zip（见 [DATA_RELEASES.md](../../DATA_RELEASES.md)）。注意 zip 里只有 raw 回答，**官方 M0 汇总表缺口依旧**。离线跑时把配置 `responses_dir` 从 `outputs/simulate` 改指 `output/responses`。
+**raw 通道**：git 不含 `responses.jsonl`；本机镜像在 `output/responses/`（2026-11-27，7 模型 `__dual-path`，sha256 与源一致），对外为 Release zip（见 [DATA_RELEASES.md](../../DATA_RELEASES.md)）。注意 zip 里只有 raw 回答，**官方 M0 汇总表缺口依旧**。离线跑时把配置 `responses_dir` 从 `outputs/simulate` 改指 `output/responses`。 离线评测入口 `simulation/evaluate.py`（2026-11-28 加入，config 见 `simulation/evaluate.json`）：复现归档口径 + G1 四分数 + 0–200% 曲线；干预臂经 `align_buy` 映射、06 经 `skip_benchmark` 保持不发明二值投影。
 
 > **主线 01–14。** 锁定 Twin-2K-500，n=93，seed 42，人物卡为 `basic-info-v2` 仅人口学。完整目录见根目录 [EXPERIMENTS.md](../EXPERIMENTS.md)。
 
