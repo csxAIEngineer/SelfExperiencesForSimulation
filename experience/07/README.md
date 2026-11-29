@@ -15,7 +15,7 @@ python3 simulate.py
 python3 arm_b_report.py --help
 ```
 
-**raw 通道与依赖链**：git 不含 `responses.jsonl`；本机镜像在 `output/responses/`（2026-11-27，7 模型 `__need-inject`，sha256 与源一致），对外为 Release zip（见 [DATA_RELEASES.md](../../DATA_RELEASES.md)）。`arm_b_report.py score` 读 **06 prepare 产出的 `triplets.parquet`** 与本臂回答；先跑 06 的 prepare（需 01 raw）。离线跑时把配置 `responses_dir` 从 `outputs/simulate` 改指 `output/responses`。
+**raw 通道与依赖链**：git 不含 `responses.jsonl`；本机镜像在 `output/responses/`（2026-11-27，7 模型 `__need-inject`，sha256 与源一致），对外为 Release zip（见 [DATA_RELEASES.md](../../DATA_RELEASES.md)）。`arm_b_report.py score` 读 **06 prepare 产出的 `triplets.parquet`** 与本臂回答；先跑 06 的 prepare（需 01 raw）。离线跑时把配置 `responses_dir` 从 `outputs/simulate` 改指 `output/responses`。 离线评测入口 `simulation/evaluate.py`（2026-11-28 加入，config 见 `simulation/evaluate.json`）：复现归档口径 + G1 四分数 + 0–200% 曲线；干预臂经 `align_buy` 映射、06 经 `skip_benchmark` 保持不发明二值投影。
 
 > **主线 01–14。** 锁定 Twin-2K-500，n=93，seed 42，人物卡为 `basic-info-v2` 仅人口学。完整目录见根目录 [EXPERIMENTS.md](../EXPERIMENTS.md)。
 

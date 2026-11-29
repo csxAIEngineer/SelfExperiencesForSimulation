@@ -15,7 +15,7 @@ python3 simulate.py
 python3 simulate.py --arm dual-path-table-P0-oos100   # 代码要求全名，README 旧简写 P0-oos100 不被识别
 ```
 
-**raw 通道与口径**：git 不含 `responses.jsonl`；本机镜像在 `output/responses/`（2026-11-27，sha256 与源一致），对外为 Release zip（见 [DATA_RELEASES.md](../../DATA_RELEASES.md)）。归档含 deepseek-flash 的 P0/oos100/oos1865(+tail) 与两个 Gemini 的 P0/oos1965(+tail)。**oos1965 的"合并视图"原在 /tmp 已不存在**；归档给的是 front+tail 原始段，需本地重并（oos100+oos1865 front = deepseek 的 1965 视图）。不要把 oos1865 与 oos1965 写成同一次施测。
+**raw 通道与口径**：git 不含 `responses.jsonl`；本机镜像在 `output/responses/`（2026-11-27，sha256 与源一致），对外为 Release zip（见 [DATA_RELEASES.md](../../DATA_RELEASES.md)）。归档含 deepseek-flash 的 P0/oos100/oos1865(+tail) 与两个 Gemini 的 P0/oos1965(+tail)。**oos1965 的"合并视图"原在 /tmp 已不存在**；归档给的是 front+tail 原始段，需本地重并（oos100+oos1865 front = deepseek 的 1965 视图）。不要把 oos1865 与 oos1965 写成同一次施测。 离线评测入口 `simulation/evaluate.py`（2026-11-28 加入，config 见 `simulation/evaluate.json`）：复现归档口径 + G1 四分数 + 0–200% 曲线；干预臂经 `align_buy` 映射、06 经 `skip_benchmark` 保持不发明二值投影。
 
 > **主线 01–14。** 锁定 Twin-2K-500，n=93，seed 42，人物卡为 `basic-info-v2` 仅人口学。完整目录见根目录 [EXPERIMENTS.md](../EXPERIMENTS.md)。
 
