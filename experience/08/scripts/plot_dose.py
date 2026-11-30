@@ -7,6 +7,8 @@ Row 1: per model, fitted purchase prob at 0/100/200% of regular price across arm
 Row 2: beta / human-beta across arms (human slope fixed -0.01486), dashed line = 1.
 
     python3 scripts/plot_dose.py [--out PATH]
+
+Needs Pillow; reads archived summaries only (raw responses missing for 08).
 """
 from __future__ import annotations
 

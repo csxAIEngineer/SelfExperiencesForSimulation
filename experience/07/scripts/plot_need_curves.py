@@ -7,13 +7,14 @@ converted from the max-based tier (tier k = 2k% of regular, since max = 2x regul
 Gray dashed = 01 default-arm baseline curve (from 01/output/demand_by_tier.csv).
 
     python3 scripts/plot_need_curves.py [--out PATH]
+
+Needs Pillow (bundled runtime or a venv with Pillow); no pyarrow required.
 """
 from __future__ import annotations
 
 import argparse
 import csv
 import json
-import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]

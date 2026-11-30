@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>数字孪生定价实验总结 · 从 Twin-2K 讲起</title>
+<style>
+:root{
+  --ink:#1f2937; --muted:#6b7280; --faint:#9ca3af;
+  --blue:#2563eb; --blue-l:#dbeafe; --blue-ll:#eff6ff;
+  --amber:#d97706; --amber-b:#f59e0b; --amber-l:#fef3c7;
+  --green:#059669; --green-l:#d1fae5;
+  --red:#dc2626; --red-l:#fee2e2;
+  --violet:#7c3aed; --violet-l:#ede9fe;
+  --paper:#faf9f7; --card:#ffffff; --border:#e2e8f0;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Hiragino Sans GB","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  background:var(--paper);color:var(--ink);line-height:1.75;font-size:16px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:rgba(250,249,247,.92);backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--border)}
+nav .wrap{display:flex;align-items:center;gap:4px;height:52px;overflow-x:auto}
+nav .brand{font-weight:700;color:var(--violet);white-space:nowrap;margin-right:12px;font-size:15px}
+nav a{color:var(--muted);text-decoration:none;font-size:14px;padding:6px 10px;border-radius:8px;white-space:nowrap}
+nav a:hover{background:var(--blue-l);color:var(--blue)}
+nav a.on{background:var(--blue);color:#fff}
+/* hero */
+header.hero{padding:64px 0 36px}
+.kicker{display:inline-block;font-size:13px;font-weight:700;padding:4px 14px;border-radius:999px;
+  background:var(--violet-l);color:var(--violet);margin-bottom:16px}
+h1{font-size:40px;line-height:1.3;letter-spacing:.5px}
+.hero p.sub{color:var(--muted);font-size:17px;margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px}
+.stat b{display:block;font-size:28px;color:var(--blue)}
+.stat span{font-size:13px;color:var(--muted)}
+/* sections */
+section{padding:44px 0 8px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:6px}
+.sec-no{font-size:14px;font-weight:700;color:#fff;background:var(--blue);border-radius:8px;padding:2px 10px}
+.sec-no.amber{background:var(--amber-b)} .sec-no.violet{background:var(--violet)} .sec-no.green{background:var(--green)}
+h2{font-size:27px}
+.lede{color:var(--muted);margin-bottom:20px;font-size:15.5px}
+figure{margin:18px 0}
+figure img{width:100%;border-radius:16px;background:var(--card);border:1px solid var(--border);display:block}
+figcaption{font-size:13px;color:var(--faint);text-align:center;margin-top:8px}
+/* cards & boxes */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px 20px}
+.card h4{font-size:17px;margin-bottom:6px}
+.card p{font-size:14.5px;color:var(--muted)}
+.card .tag{font-size:12px;font-weight:700}
+.callout{border-radius:14px;padding:14px 18px;font-size:14.5px;margin:16px 0;border:1px solid}
+.callout.info{background:var(--blue-ll);border-color:var(--blue-l)}
+.callout.warn{background:var(--amber-l);border-color:#fde68a}
+.callout.bad{background:var(--red-l);border-color:#fecaca}
+.callout.good{background:var(--green-l);border-color:#a7f3d0}
+.callout b{display:block;margin-bottom:2px}
+/* experiment block */
+.exp{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px 24px;margin:18px 0}
+.exp .head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.exp .num{font-weight:700;font-size:15px;color:#fff;border-radius:8px;padding:2px 10px}
+.exp h3{font-size:20px}
+.badge{font-size:12px;font-weight:700;border-radius:999px;padding:2px 12px}
+.b-done{background:var(--green-l);color:var(--green)}
+.b-part{background:var(--amber-l);color:var(--amber)}
+.b-stop{background:var(--red-l);color:var(--red)}
+.b-off{background:var(--blue-l);color:var(--blue)}
+.specs{display:grid;grid-template-columns:repeat(2,1fr);gap:8px 24px;margin:12px 0;font-size:14px}
+.specs div{display:flex;gap:8px}
+.specs dt{color:var(--faint);min-width:72px;flex-shrink:0}
+.specs dd{color:var(--ink)}
+.numbers{display:flex;gap:12px;flex-wrap:wrap;margin:10px 0}
+.num-chip{background:var(--blue-ll);border:1px solid var(--blue-l);border-radius:10px;padding:6px 14px;font-size:14px}
+.num-chip b{color:var(--blue);font-size:17px}
+.num-chip.amber{background:var(--amber-l);border-color:#fde68a}.num-chip.amber b{color:var(--amber)}
+.num-chip.red{background:var(--red-l);border-color:#fecaca}.num-chip.red b{color:var(--red)}
+.num-chip.green{background:var(--green-l);border-color:#a7f3d0}.num-chip.green b{color:var(--green)}
+.note{font-size:13.5px;color:var(--muted);border-left:3px solid var(--border);padding-left:12px;margin-top:10px}
+/* table */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:14px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:900px}
+th{background:var(--blue-ll);color:var(--blue);text-align:left;padding:10px 12px;font-size:13px;white-space:nowrap}
+td{padding:9px 12px;border-top:1px solid var(--border);vertical-align:top}
+tr:hover td{background:var(--blue-ll)}
+td.n{font-weight:700;color:var(--blue);white-space:nowrap}
+td.n.amber{color:var(--amber)}
+/* svg graph */
+.graph{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:10px}
+.graph svg{width:100%;height:auto;display:block}
+/* footer */
+footer{margin-top:56px;border-top:1px solid var(--border);padding:26px 0 46px;color:var(--faint);font-size:13px}
+footer code{background:var(--blue-ll);border-radius:6px;padding:1px 6px;color:var(--blue)}
+ul.tight{padding-left:20px;font-size:14.5px}
+ul.tight li{margin:6px 0}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--muted);margin:8px 0}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+@media(max-width:760px){
+  .stats,.grid2,.grid3,.specs{grid-template-columns:1fr}
+  h1{font-size:30px} h2{font-size:22px}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <span class="brand">Twin-2K · 20 实验</span>
+  <a href="#s1">数据集</a><a href="#s2">方法</a><a href="#s3">全景</a><a href="#s4">早期 15–20</a>
+  <a href="#s5">转折</a><a href="#s6">主线 01–14</a><a href="#s7">总账</a><a href="#s8">依赖逻辑</a><a href="#s9">结论与边界</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <span class="kicker">实验总结 · 2026-11 · 面向零基础同事</span>
+  <h1>AI 能「变成」真人吗？</h1>
+  <p class="sub">20 个数字孪生定价实验的完整梳理：从 Twin-2K 数据集讲起，按<b>真实时间</b>与<b>因果逻辑</b>展开。所有数字均经本机核对。</p>
+  <div class="stats">
+    <div class="stat"><b>2,058</b><span>Twin-2K 真人总体</span></div>
+    <div class="stat"><b>93</b><span>主线锁定样本（seed 42）</span></div>
+    <div class="stat"><b>3,720</b><span>每模型定价回答数（93×40）</span></div>
+    <div class="stat"><b>20</b><span>实验：早期 15–20 + 主线 01–14</span></div>
+  </div>
+</div></header>
+
+<div class="wrap">
+
+<section id="s1">
+  <div class="sec-head"><span class="sec-no amber">01</span><h2>起点：Twin-2K 数据集</h2></div>
+  <p class="lede">一切实验的"标准答案"来源：一份已发布的真人问卷数据。</p>
+  <figure><img src="{{IMG:twin2k.png}}" alt="Twin-2K 数据集：2058 人点阵、4 波问卷、定价题示例">
+    <figcaption>2,058 位真人 · 4 波问卷 · 40 道定价题；蓝点为后来锁定的 93 人</figcaption></figure>
+  <div class="grid3">
+    <div class="card"><h4>真人总体</h4><p>2,058 人，约 500 道题/人，含 14 项人口学（QID11–24）。上游 Hugging Face <code>LLM-Digital-Twin/Twin-2K-500</code>，revision 已锁定。</p></div>
+    <div class="card"><h4>定价金标 = Wave 4</h4><p>QID9_1–40 共 40 道"这个价你买吗"。Wave 1–3 里也有 QID9，但那是更早一次施测，<b>不是</b>主线留出题。</p></div>
+    <div class="card"><h4>数据公用、实验分开</h4><p>共享数据在 <code>data/</code>（锁文件可入库，微数据不入库）；每个实验在 <code>experience/NN/</code> 内自包含、可单独复现。</p></div>
+  </div>
+</section>
+
+<section id="s2">
+  <div class="sec-head"><span class="sec-no amber">02</span><h2>研究问题与评测方法</h2></div>
+  <p class="lede">给大模型一张"人物卡"，让它回答同一个人答过的题；"像不像"统一用 benchmark（13 G1）的三个指标衡量。</p>
+  <figure><img src="{{IMG:pipeline.png}}" alt="评测管线：真人→人物卡→大模型→模拟答案，与真实答案汇入 benchmark 三指标：位置、相关、离散">
+    <figcaption>人物卡只含人口学、不含任何答案（代码中有防泄漏断言）；两条答案汇入同一个三指标评分器</figcaption></figure>
+  <div class="grid3">
+    <div class="card"><span class="tag" style="color:var(--blue)">位置 → S_pos</span><h4>均值差 dmu</h4><p>|模型人均购买率均值 − 真人均值|，<b>越小越好</b>：平均水平对不对。按锚点归一为 S_pos；只报告、<b>不进门槛</b>（零个体信息机制也能打满）。</p></div>
+    <div class="card"><span class="tag" style="color:var(--green)">相关 → S_r</span><h4>跨人相关 r</h4><p>每人购买率（40 题上 Yes 的比例）的跨人 Pearson 相关，Fisher z 置信区间，<b>越高越好</b>：人与人的排序对不对。</p></div>
+    <div class="card"><span class="tag" style="color:var(--violet)">离散 → S_sd</span><h4>SD 比 sdr</h4><p>模型人均购买率 SD ÷ 真人 SD（ddof=1），<b>越接近 1 越好</b>：个体差异有没有被压缩；&lt;1 即"千人一面"。</p></div>
+  </div>
+  <div class="callout info"><b>统一口径：三指标即 benchmark 标尺</b>13 的 G1 门控 <code>S_gate = min(S_r, S_sd*)</code>、阈值 50，只由相关与离散把关（位置可被无个体信息机制打满，故不进门槛）。个体准确率、TVD / Top-1 属诊断或分布口径：15–20 的 TVD 对照<b>人群份额</b>、主线对照<b>同一人答案</b>，均不在三指标门控内，不可混比。来源：<code>13/src/gated_bench/g1.py</code>、<code>01/src/popbench/evaluate/person.py</code>。</div>
+</section>
+
+<section id="s3">
+  <div class="sec-head"><span class="sec-no violet">03</span><h2>全景：两段旅程，20 个实验</h2></div>
+  <p class="lede">编号是<b>归档顺序</b>，不是时间顺序。按真实时间：早期合成卡探索（15–20）在前，主线严格对照（01–14）在后。</p>
+  <figure><img src="{{IMG:timeline.png}}" alt="时间线：早期 15–20 琥珀色在前，三条教训箭头指向主线 01–14 蓝色">
+    <figcaption>因果主线：卡片怎么做 → 坑在哪里 → 怎样严格验证</figcaption></figure>
+  <div class="legend">
+    <span><span class="dot" style="background:var(--amber-b)"></span>早期探索 15–20（合成/改写卡）</span>
+    <span><span class="dot" style="background:var(--blue)"></span>主线 01–14（真人锁定卡）</span>
+    <span><span class="dot" style="background:var(--violet)"></span>因果转折</span>
+  </div>
+</section>
+
+<section id="s4">
+  <div class="sec-head"><span class="sec-no amber">04</span><h2>早期探索 15–20：合成卡的三次尝试</h2></div>
+  <p class="lede">时间上更早。人物卡是合成或改写的生活史/模板卡，<b>不是</b>主线那张仅人口学卡。</p>
+
+  <div class="exp">
+    <div class="head"><span class="num" style="background:var(--amber-b)">15–17</span><h3>叙事卡链：写人生故事 → 改收入 → 改职业</h3><span class="badge b-done">15/16 完成</span><span class="badge b-part">17 部分</span></div>
+    <figure><img src="{{IMG:cards1517.png}}" alt="三张叙事卡逐步改写与 TVD 柱状图"></figure>
+    <dl class="specs">
+      <div><dt>样本</dt><dd>同一批 50 个 id；15 原卡 → 16 改 31 张收入 → 17 再改 31 张 Work path</dd></div>
+      <div><dt>模型</dt><dd>deepseek-v4-pro（16 另有 MiniMax，25/50 被叫停）</dd></div>
+      <div><dt>金标口径</dt><dd>Twin-2K <b>人群总体份额</b>（2,058 人），不是同一人答案</dd></div>
+      <div><dt>方法</dt><dd><code>user_persona_card</code>：卡文本直接进 prompt，一人 40 题一批</dd></div>
+    </dl>
+    <div class="numbers">
+      <span class="num-chip amber"><b>0.426</b> 15 原卡</span>
+      <span class="num-chip amber"><b>0.398</b> 16 改收入</span>
+      <span class="num-chip"><b>0.409*</b> 17 仅 22/50</span>
+    </div>
+    <p class="note">* 17 与 16-MiniMax 均为部分样本，不能与完整 n=50 直接比。改收入使分布更接近真人（0.426→0.398），是这条链上唯一确认的改进。来源：各 <code>output/*metrics.json</code>。</p>
+  </div>
+
+  <div class="exp">
+    <div class="head"><span class="num" style="background:var(--amber-b)">18–19</span><h3>模板卡与一个 bug：0.086 好得可疑</h3><span class="badge b-part">18 不完整</span><span class="badge b-done">19 完成</span></div>
+    <figure><img src="{{IMG:bugfix.png}}" alt="18 修复前 0.086 坏卡分数与 19 修复后 0.103 对比"></figure>
+    <dl class="specs">
+      <div><dt>样本</dt><dd>Twin-2K 50 人×40 题（2,000 条）；18 另含 BDM 50×7</dd></div>
+      <div><dt>模型</dt><dd>18：deepseek/gpt-5.5/glm（后两者失败或未全完）；19：deepseek-v4-pro</dd></div>
+      <div><dt>卡方法</dt><dd><code>atus_expanded</code> 模板合成 Basics / Life history</dd></div>
+      <div><dt>修复内容</dt><dd>QID 人口学映射（<code>card_fix=twin2k_qid_mapped_atus_expanded</code>）</dd></div>
+    </dl>
+    <div class="numbers">
+      <span class="num-chip red"><b>0.086</b> 18 坏卡分数</span>
+      <span class="num-chip green"><b>0.103</b> 19 修复后</span>
+      <span class="num-chip"><b>69.4%</b> 19 个体准确率</span>
+    </div>
+    <p class="note">18 的极低 TVD 对应<b>映射修复前的坏卡</b>，不是方法优势；修复后"变差"才是真实水平。归档代码已是修复后版本，"坏卡"是历史运行事实。来源：<code>18/output/deepseek_*_metrics.json</code>（标 <code>partial_experiment</code>）、<code>19/output/run_summary_metrics.json</code>。</p>
+  </div>
+
+  <div class="exp">
+    <div class="head"><span class="num" style="background:var(--amber-b)">20</span><h3>skill 对照：加"答题技巧"反而更差</h3><span class="badge b-done">主目录结束</span><span class="badge b-part">变体未全</span></div>
+    <figure><img src="{{IMG:skill20.png}}" alt="同一张卡加减 skill 的准确率对比 52.8% 对 44.7%"></figure>
+    <dl class="specs">
+      <div><dt>对照</dt><dd><code>atus_expanded</code> vs <code>atus_expanded_skill</code>（加倾向卡+规则 prompt+外层抽样）</dd></div>
+      <div><dt>模型</dt><dd>deepseek-v4-flash</dd></div>
+      <div><dt>题集</dt><dd>twin2k_500 为 50×87=<b>4,350</b> 题（全题，非纯 QID9 的 2,000）；另 BDM 350、mega 208</dd></div>
+      <div><dt>两套口径</dt><dd>manifest accuracy（精确匹配）与后写六指标（编码后）<b>不可混用</b></dd></div>
+    </dl>
+    <div class="numbers">
+      <span class="num-chip"><b>52.8%</b> 基线 accuracy</span>
+      <span class="num-chip red"><b>44.7%</b> skill accuracy</span>
+      <span class="num-chip red"><b>−8.1pp</b> skill−基线</span>
+    </div>
+    <p class="note">六指标口径下 twin2k_500 的 mean TVD 为 0.321 vs 0.221（skill 反而更小）——两套口径结论方向不同，引用必须写来源文件。mega 评分为空（n_scored=0）。来源：<code>20/output/compare_vs_human*.json</code>。</p>
+  </div>
+</section>
+
+<section id="s5">
+  <div class="sec-head"><span class="sec-no violet">05</span><h2>转折：三条教训 → 主线严格设计</h2></div>
+  <p class="lede">早期实验的每个坑，都变成主线的一条设计约束。</p>
+  <figure><img src="{{IMG:lock93.png}}" alt="2058 人漏斗锁定 93 人与主线三原则"></figure>
+  <div class="grid3">
+    <div class="card"><span class="tag" style="color:var(--amber)">教训①②：卡会骗人</span><h4>→ 真人卡</h4><p>只抄 14 项人口学（basic-info-v2），不编生活史；合成/改写卡全部弃用。</p></div>
+    <div class="card"><span class="tag" style="color:var(--amber)">教训②：分数会伪装</span><h4>→ 金标留出 + 锁样本</h4><p>Wave 4 作留出题；93 人 seed 42 锁定，pid 名单与哈希可入库校验。</p></div>
+    <div class="card"><span class="tag" style="color:var(--amber)">教训③：技巧不可信</span><h4>→ 单变量对照</h4><p>每个实验只改一个地方（选项/题干/参数/skill），其余全同，结论才可归因。</p></div>
+  </div>
+</section>
+
+<section id="s6">
+  <div class="sec-head"><span class="sec-no">06</span><h2>主线 01–14：单变量实验矩阵</h2></div>
+  <p class="lede">同一份共享代码（popbench）、同一批 93 人、同一套 40 题；实验差异几乎全在一个配置字段。</p>
+
+  <div class="exp">
+    <div class="head"><span class="num" style="background:var(--blue)">01–03</span><h3>基线、重评与免费档</h3><span class="badge b-done">完成</span><span class="badge b-off">02/03 离线</span></div>
+    <figure><img src="{{IMG:demand.png}}" alt="需求曲线示意与免费档检验：lite 上升 0.184 真人负跃升"></figure>
+    <dl class="specs">
+      <div><dt>01</dt><dd>默认两选项，8 模型 × 93 人 × 40 题 = 每模型 3,720 条</dd></div>
+      <div><dt>02</dt><dd>对 01 已有回答做选项对齐后离线重评（人物级指标），零新调用</dd></div>
+      <div><dt>03</dt><dd>免费档 $0→10%（341 条 $0.00）：仅 lite 确认跃升 +0.184；真人对应跃升为负</dd></div>
+      <div><dt>依赖</dt><dd>02/03 离线复用 01 的 responses；不重复调用模型</dd></div>
+    </dl>
+    <p class="note">免费档上模型与真人方向相反，是"像不像真人"的第一个直接反例。来源：<code>03/output/upward_jumps.csv</code>、<code>01/02/output/twin_pricing_person_8models.csv</code>（两目录为同一份表）。</p>
+  </div>
+
+  <div class="exp">
+    <div class="head"><span class="num" style="background:var(--blue)">04–05</span><h3>调"旋钮"：思考开关与请求方式</h3><span class="badge b-done">完成</span></div>
+    <figure><img src="{{IMG:knobs.png}}" alt="reasoning 开关示意与批量 70.9% 对单题 68.6%"></figure>
+    <dl class="specs">
+      <div><dt>04</dt><dd>显式开/关 <code>reasoning_effort</code>；4 模型可开关，3 模型显式 none 返回 400</dd></div>
+      <div><dt>05</dt><dd>一题一请求 vs 批量 40 题；仅 gemini-3.8-flash 完成：批量 70.91% &gt; 单题 68.58%</dd></div>
+    </dl>
+    <p class="note">05 的结论只在单个模型上验证，不外推。来源：<code>04/output/reasoning_on_off_4models.csv</code>（12 行=4 模型×3 臂）、<code>05/output/single_q_none_vs_batched_none.csv</code>。</p>
+  </div>
+
+  <div class="exp">
+    <div class="head"><span class="num" style="background:var(--blue)">06–09</span><h3>干预实验：每次只改一句话</h3><span class="badge b-done">06/07/09 完成</span><span class="badge b-part">08 缺 raw</span></div>
+    <figure><img src="{{IMG:interventions.png}}" alt="四个干预臂：三选一、需求注入、需求剂量、参考价"></figure>
+    <dl class="specs">
+      <div><dt>06 A 臂</dt><dd>选项二选一→三选一（买/不需要/太贵），7 模型；排列平衡按哈希</dd></div>
+      <div><dt>07 B 一期</dt><dd>题干注入需求状态 high/low/filler，7 模型；d_buy 与 e7 检验</dd></div>
+      <div><dt>08 B 二期</dt><dd>需求剂量 N1–N4 + 预算臂 BUD，3 模型；汇总完成但本机缺 raw 回答</dd></div>
+      <div><dt>09 R 臂</dt><dd>题干给参考价 R0/R1/R2，7 模型；logit 拟合 α/β 与 bootstrap 对照</dd></div>
+    </dl>
+    <p class="note">评测链：06 的 prepare 由 01 基线生成 triplets.parquet → 07/08 复用；08 另对照 07 回答。08 缺 raw 导致 13 中记"未提供"。来源：<code>06–09/output/</code> 各 csv。</p>
+  </div>
+
+  <div class="exp">
+    <div class="head"><span class="num" style="background:var(--blue)">10–12</span><h3>技能进化：自由想 → 查表 → 掷骰子</h3><span class="badge b-part">10 缺汇总</span><span class="badge b-done">11/12 主结果</span></div>
+    <figure><img src="{{IMG:dualpath.png}}" alt="M0 自由合并、T0 确定性查表、P0 概率表加骰子，及样本外三队列"></figure>
+    <dl class="specs">
+      <div><dt>10 M0</dt><dd>需求/价格双路 0–4 分后自由合并；仿真完成，<b>仓库无官方汇总表</b></dd></div>
+      <div><dt>11 T0</dt><dd>25 格确定性查表（deepseek-flash）；T1 取消、T2 未跑</dd></div>
+      <div><dt>12 P0</dt><dd>格内为真人购买概率 π（仅用锁定 93 人估计）+ 可复现随机抽样</dd></div>
+      <div><dt>样本外</dt><dd>oos100 / oos1865 / oos1965；<b>1865 与 1965 不是同一次施测</b></dd></div>
+    </dl>
+    <p class="note">归档四套输出均为 deepseek-flash；其 oos1965 是 oos100+oos1865 的合并统计视图（78,600 行），文档中"两个 Gemini 的 oos1965"不在仓库。来源：<code>12/output/{insample,oos100,oos1865,oos1965}/</code>。</p>
+  </div>
+
+  <div class="exp">
+    <div class="head"><span class="num" style="background:var(--blue)">13</span><h3>统一裁判：G1 门控元评测</h3><span class="badge b-done">评分完成</span></div>
+    <figure><img src="{{IMG:gate.png}}" alt="六套件全部未通过 G1 门控，唯一通过为人类重测基线"></figure>
+    <dl class="specs">
+      <div><dt>六套件</dt><dd>01 默认、06 A 臂、07 B 一期、04 推理开关、08 BUD、10 M0（09/11/12 不在内）</dd></div>
+      <div><dt>口径</dt><dd>样本内 93 人、主真值 wave3；<b>不是</b>样本外验证；无总分排名</dd></div>
+      <div><dt>门控</dt><dd>S_gate = min(S_r, S_sd*)，阈值 50；第 4 条 placebo 未提供</dd></div>
+      <div><dt>结果</dt><dd>130 行计分卡：模型行全为 False/incomplete/未提供；唯一 True 是人类重测基线</dd></div>
+    </dl>
+    <p class="note">A 臂因非二值选项记"不适用"；08 因缺 raw 记"未提供"（56 行）。来源：<code>13/output/g1_scorecard_insample93.csv</code>、<code>REPORT.md</code>。</p>
+  </div>
+
+  <div class="exp">
+    <div class="head"><span class="num" style="background:var(--blue)">14</span><h3>扩展到全部题目：因预算暂停</h3><span class="badge b-stop">暂停</span></div>
+    <figure><img src="{{IMG:progress14.png}}" alt="各模型批次进度条与 PAUSED 403 印章"></figure>
+    <dl class="specs">
+      <div><dt>范围</dt><dd>同一套仅人口学卡，全部非人口学题（每人约 651/655 单元、16 批）</dd></div>
+      <div><dt>规模</dt><dd>每模型计划 1,488 批；独立 demo_sim 管线（非定价管线）</dd></div>
+      <div><dt>现状</dt><dd>lite 与 3.5-flash 1488/1488；3.8-flash 1262/1488；deepseek-flash 172 批跳过；其余 0</dd></div>
+      <div><dt>暂停原因</dt><dd>2026-11-25 20:03，403 / Windowed budget exceeded；批次已落盘可续跑</dd></div>
+    </dl>
+    <p class="note">仓库内仅有进度快照，无指标结果；批次在原工作树路径。来源：<code>14/output/progress_snapshot.json</code>。</p>
+  </div>
+</section>
+
+<section id="s7">
+  <div class="sec-head"><span class="sec-no">07</span><h2>20 实验总账（已核）</h2></div>
+  <p class="lede">状态与数字以 2026-11-26 本机只读清点为准；"依赖"指代码/数据层面的前置关系。</p>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>编号</th><th>实验</th><th>改的唯一变量</th><th>样本 / 人物卡</th><th>模型</th><th>状态</th><th>已核要点</th><th>依赖</th></tr></thead>
+    <tbody>
+      <tr><td class="n">01</td><td>官方定价基线</td><td>—（默认两选项）</td><td>93 人 · basic-info-v2</td><td>8 模型</td><td><span class="badge b-done">完成</span></td><td>每模型 3,720 条；正式表在 output/</td><td>数据层</td></tr>
+      <tr><td class="n">02</td><td>四项个体指标重评</td><td>评测口径（选项对齐）</td><td>同 01</td><td>同 01</td><td><span class="badge b-off">离线</span></td><td>与 01 同一份表文件</td><td>01 回答</td></tr>
+      <tr><td class="n">03</td><td>免费档复现</td><td>$0→10% 段</td><td>同 01（341 条 $0）</td><td>同 01</td><td><span class="badge b-off">离线</span></td><td>仅 lite +0.184；真人负跃升</td><td>01 回答</td></tr>
+      <tr><td class="n">04</td><td>reasoning 开/关</td><td>reasoning_effort</td><td>同 01</td><td>4 可开关</td><td><span class="badge b-done">完成</span></td><td>3 模型显式 none 返回 400</td><td>新调用</td></tr>
+      <tr><td class="n">05</td><td>单题 vs 批量</td><td>请求粒度</td><td>同 01</td><td>gemini-3.8-flash</td><td><span class="badge b-done">单模型</span></td><td>70.91% vs 68.58%</td><td>新调用</td></tr>
+      <tr><td class="n">06</td><td>A 臂三选一</td><td>选项</td><td>同 01</td><td>7 模型</td><td><span class="badge b-done">完成</span></td><td>arm_A_metrics.csv；排列平衡</td><td>01（prepare）</td></tr>
+      <tr><td class="n">07</td><td>B 臂一期</td><td>题干需求句</td><td>同 01</td><td>7 模型</td><td><span class="badge b-done">完成</span></td><td>21 行 = 7 模型 × 3 状态</td><td>06 triplets</td></tr>
+      <tr><td class="n">08</td><td>B 臂二期</td><td>剂量 N1–N4 / BUD</td><td>同 01</td><td>3 模型</td><td><span class="badge b-part">缺 raw</span></td><td>15 行参数；13 记未提供</td><td>07 对照</td></tr>
+      <tr><td class="n">09</td><td>R 臂参考价</td><td>题干参考价</td><td>同 01</td><td>7 模型</td><td><span class="badge b-done">完成</span></td><td>21 行 params；40 常规价</td><td>新调用</td></tr>
+      <tr><td class="n">10</td><td>双路思考 M0</td><td>skill 自由合并</td><td>同 01</td><td>7 模型</td><td><span class="badge b-part">缺汇总</span></td><td>仿真完成；仓库无汇总表</td><td>新调用</td></tr>
+      <tr><td class="n">11</td><td>查表 T0</td><td>skill 确定性表</td><td>同 01</td><td>deepseek-flash</td><td><span class="badge b-done">T0 完成</span></td><td>T1 取消 / T2 未跑</td><td>dual-path 框架</td></tr>
+      <tr><td class="n">12</td><td>概率臂 P0</td><td>skill 概率表+抽样</td><td>93 / oos100 / 1865 / 1965</td><td>归档仅 deepseek</td><td><span class="badge b-done">主结果</span></td><td>oos1965 为合并视图</td><td>93 人 π 表</td></tr>
+      <tr><td class="n">13</td><td>G1 六套件评分</td><td>元评测（非仿真）</td><td>样本内 93 · wave3</td><td>随套件</td><td><span class="badge b-done">评分完成</span></td><td>无模型通过；无排名</td><td>01/06/07/04/08/10</td></tr>
+      <tr><td class="n">14</td><td>全题模拟</td><td>题目范围</td><td>93 人 × ~651 题</td><td>计划 8</td><td><span class="badge b-stop">暂停</span></td><td>2 完 / 1 85% / 其余 0</td><td>数据层 catalog</td></tr>
+      <tr><td class="n amber">15</td><td>ATUS 叙事原卡</td><td>卡 = 叙事</td><td>50 人 · 叙事卡</td><td>deepseek-v4-pro</td><td><span class="badge b-done">完成</span></td><td>TVD 0.4263（人群份额口径）</td><td>旧代框架</td></tr>
+      <tr><td class="n amber">16</td><td>收入改写</td><td>卡收入分布</td><td>同 15 的 50 id</td><td>deepseek 完 / MiniMax 部分</td><td><span class="badge b-part">部分</span></td><td>0.398461；MiniMax 25/50</td><td>15 卡</td></tr>
+      <tr><td class="n amber">17</td><td>Work path 改写</td><td>卡职业路径</td><td>同 15/16</td><td>deepseek-v4-pro</td><td><span class="badge b-part">22/50</span></td><td>0.409306（部分）</td><td>16 卡</td></tr>
+      <tr><td class="n amber">18</td><td>模板卡（修复前）</td><td>卡 = 模板合成</td><td>50×40 / BDM 50×7</td><td>3 模型</td><td><span class="badge b-part">不完整</span></td><td>0.086 为坏卡分数</td><td>pricing_only</td></tr>
+      <tr><td class="n amber">19</td><td>映射修复后</td><td>修复 QID 映射</td><td>50 人 × 40</td><td>deepseek-v4-pro</td><td><span class="badge b-done">完成</span></td><td>TVD 0.103；indiv 69.4%</td><td>18 方法</td></tr>
+      <tr><td class="n amber">20</td><td>skill 对照</td><td>± skill</td><td>50×87=4350 等</td><td>deepseek-v4-flash</td><td><span class="badge b-part">变体未全</span></td><td>52.8% vs 44.7%；mega 空</td><td>19 卡方法</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="s8">
+  <div class="sec-head"><span class="sec-no">08</span><h2>代码与依赖逻辑（为什么结论可归因）</h2></div>
+  <p class="lede">20 个实验不是 20 份独立代码，而是"两代共享框架 + 配置驱动的单变量矩阵"。</p>
+  <div class="graph">
+  <svg viewBox="0 0 1060 640" xmlns="http://www.w3.org/2000/svg" font-family="Hiragino Sans GB, PingFang SC, sans-serif">
+    <defs>
+      <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#9ca3af"/></marker>
+      <marker id="arb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#2563eb"/></marker>
+      <marker id="arv" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M0,0 L10,5 L0,10 z" fill="#7c3aed"/></marker>
+    </defs>
+    <!-- data layer -->
+    <rect x="20" y="20" width="250" height="70" rx="12" fill="#fef3c7" stroke="#fde68a"/>
+    <text x="145" y="48" text-anchor="middle" font-size="15" font-weight="bold" fill="#d97706">data/ 共享数据层</text>
+    <text x="145" y="72" text-anchor="middle" font-size="12" fill="#6b7280">locks · prepro · outcomes · 卡</text>
+    <!-- 01 -->
+    <rect x="340" y="20" width="150" height="70" rx="12" fill="#2563eb"/>
+    <text x="415" y="48" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">01 基线</text>
+    <text x="415" y="72" text-anchor="middle" font-size="12" fill="#dbeafe">在线 · 8 模型</text>
+    <path d="M270,55 L336,55" stroke="#9ca3af" stroke-width="2.5" marker-end="url(#ar)"/>
+    <!-- offline 02 03 -->
+    <rect x="560" y="14" width="120" height="38" rx="10" fill="#eff6ff" stroke="#dbeafe"/>
+    <text x="620" y="38" text-anchor="middle" font-size="13" fill="#2563eb">02 重评（离线）</text>
+    <rect x="560" y="60" width="120" height="38" rx="10" fill="#eff6ff" stroke="#dbeafe"/>
+    <text x="620" y="84" text-anchor="middle" font-size="13" fill="#2563eb">03 免费档（离线）</text>
+    <path d="M490,40 L556,33" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arb)"/>
+    <path d="M490,70 L556,79" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arb)"/>
+    <!-- independent 04 05 09 -->
+    <rect x="720" y="14" width="150" height="38" rx="10" fill="#fff" stroke="#e2e8f0"/>
+    <text x="795" y="38" text-anchor="middle" font-size="13" fill="#1f2937">04 / 05 调参数</text>
+    <rect x="720" y="60" width="150" height="38" rx="10" fill="#fff" stroke="#e2e8f0"/>
+    <text x="795" y="84" text-anchor="middle" font-size="13" fill="#1f2937">09 参考价</text>
+    <path d="M490,45 C620,10 660,20 716,30" stroke="#9ca3af" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+    <path d="M490,60 C620,90 660,80 716,79" stroke="#9ca3af" stroke-width="2" fill="none" marker-end="url(#ar)"/>
+    <!-- chain 06 07 08 -->
+    <rect x="340" y="140" width="110" height="44" rx="10" fill="#2563eb"/>
+    <text x="395" y="167" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">06 A 臂</text>
+    <rect x="500" y="140" width="110" height="44" rx="10" fill="#2563eb"/>
+    <text x="555" y="167" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">07 B 一期</text>
+    <rect x="660" y="140" width="110" height="44" rx="10" fill="#2563eb"/>
+    <text x="715" y="167" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">08 B 二期</text>
+    <path d="M415,90 L400,136" stroke="#9ca3af" stroke-width="2.5" marker-end="url(#ar)"/>
+    <path d="M450,162 L496,162" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arb)"/>
+    <path d="M610,162 L656,162" stroke="#2563eb" stroke-width="2.5" marker-end="url(#arb)"/>
+    <text x="473" y="150" text-anchor="middle" font-size="11" fill="#6b7280">triplets</text>
+    <text x="633" y="150" text-anchor="middle" font-size="11" fill="#6b7280">对照</text>
+    <!-- chain 10 11 12 -->
+    <rect x="340" y="220" width="110" height="44" rx="10" fill="#059669"/>
+    <text x="395" y="247" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">10 M0</text>
+    <rect x="500" y="220" width="110" height="44" rx="10" fill="#059669"/>
+    <text x="555" y="247" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">11 T0</text>
+    <rect x="660" y="220" width="110" height="44" rx="10" fill="#059669"/>
+    <text x="715" y="247" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">12 P0</text>
+    <path d="M450,242 L496,242" stroke="#059669" stroke-width="2.5" marker-end="url(#ar)"/>
+    <path d="M610,242 L656,242" stroke="#059669" stroke-width="2.5" marker-end="url(#ar)"/>
+    <text x="555" y="285" text-anchor="middle" font-size="11" fill="#6b7280">同一 dual-path 代码，skill 正文演化</text>
+    <!-- 13 -->
+    <rect x="880" y="140" width="160" height="124" rx="12" fill="#ede9fe" stroke="#7c3aed"/>
+    <text x="960" y="170" text-anchor="middle" font-size="15" font-weight="bold" fill="#7c3aed">13 G1 元评测</text>
+    <text x="960" y="194" text-anchor="middle" font-size="11.5" fill="#6b7280">六套件 = 01·06·07</text>
+    <text x="960" y="212" text-anchor="middle" font-size="11.5" fill="#6b7280">·04·08BUD·10M0</text>
+    <text x="960" y="236" text-anchor="middle" font-size="11.5" fill="#dc2626">无模型通过</text>
+    <path d="M770,162 L876,180" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arv)"/>
+    <path d="M770,242 L876,220" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arv)"/>
+    <path d="M870,55 C930,60 950,90 958,136" stroke="#7c3aed" stroke-width="2" stroke-dasharray="5 4" fill="none" marker-end="url(#arv)"/>
+    <!-- 14 -->
+    <rect x="340" y="310" width="200" height="50" rx="12" fill="#fff" stroke="#dc2626" stroke-width="2"/>
+    <text x="440" y="332" text-anchor="middle" font-size="14" font-weight="bold" fill="#dc2626">14 全题（demo_sim）</text>
+    <text x="440" y="350" text-anchor="middle" font-size="11.5" fill="#6b7280">独立管线 · 403 暂停</text>
+    <path d="M145,90 C145,335 240,335 336,335" stroke="#9ca3af" stroke-width="2.5" fill="none" marker-end="url(#ar)"/>
+    <!-- early chains -->
+    <rect x="20" y="420" width="1020" height="200" rx="16" fill="#fffbeb" stroke="#fde68a"/>
+    <text x="40" y="450" font-size="14" font-weight="bold" fill="#d97706">早期（旧代 popbench v0.2.0 快照，与主线 v0.3.0 同源分叉）</text>
+    <rect x="60" y="480" width="120" height="44" rx="10" fill="#f59e0b"/>
+    <text x="120" y="507" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">15 原卡</text>
+    <rect x="230" y="480" width="120" height="44" rx="10" fill="#f59e0b"/>
+    <text x="290" y="507" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">16 改收入</text>
+    <rect x="400" y="480" width="120" height="44" rx="10" fill="#f59e0b"/>
+    <text x="460" y="507" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">17 改职业</text>
+    <path d="M180,502 L226,502" stroke="#d97706" stroke-width="2.5" marker-end="url(#ar)"/>
+    <path d="M350,502 L396,502" stroke="#d97706" stroke-width="2.5" marker-end="url(#ar)"/>
+    <text x="290" y="545" text-anchor="middle" font-size="11.5" fill="#6b7280">卡链式改写 · 金标=人群份额</text>
+    <rect x="600" y="480" width="120" height="44" rx="10" fill="#f59e0b"/>
+    <text x="660" y="507" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">18 模板卡</text>
+    <rect x="770" y="480" width="120" height="44" rx="10" fill="#f59e0b"/>
+    <text x="830" y="507" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">19 修复</text>
+    <rect x="920" y="480" width="100" height="44" rx="10" fill="#f59e0b"/>
+    <text x="970" y="507" text-anchor="middle" font-size="14" font-weight="bold" fill="#fff">20 skill</text>
+    <path d="M720,502 L766,502" stroke="#d97706" stroke-width="2.5" marker-end="url(#ar)"/>
+    <path d="M890,502 L916,502" stroke="#d97706" stroke-width="2.5" marker-end="url(#ar)"/>
+    <text x="830" y="545" text-anchor="middle" font-size="11.5" fill="#6b7280">映射修复 → skill 对照</text>
+    <path d="M520,560 C560,600 700,600 760,560" stroke="#7c3aed" stroke-width="2.5" fill="none" stroke-dasharray="6 4" marker-end="url(#arv)"/>
+    <text x="640" y="600" text-anchor="middle" font-size="12" font-weight="bold" fill="#7c3aed">三条教训 → 主线设计（转折）</text>
+  </svg>
+  </div>
+  <div class="grid2" style="margin-top:16px">
+    <div class="card"><h4>共享代码，配置驱动</h4><p>主线 01–12 的 <code>src/popbench</code>（30 模块）、<code>simxp</code>、<code>cr_api</code> <b>逐字节相同</b>（哈希验证）。所有干预臂实现都在共享包内；各实验的 <code>simulate.py</code> 是 57 行统一薄包装，差异仅在 config 的 <code>arm / reasoning_effort / single_question</code> 等字段。</p></div>
+    <div class="card"><h4>离线链与元评测</h4><p>02/03 离线复用 01 回答；06 prepare 生成 triplets.parquet 供 07/08；13 回收六套件回答做门控评分，不调模型。14 另起 <code>demo_sim</code> 批次管线（断点续跑 + 模型锁）。</p></div>
+    <div class="card"><h4>两代框架同源分叉</h4><p>15–20 无 src/，硬依赖 <code>historical/popbench_snapshot</code>（v0.2.0）；核心指标函数与主线 v0.3.0 算法一致，快照为超集。故跨代比较必须注意口径而非代码差异。</p></div>
+    <div class="card"><h4>可复现性保障</h4><p>锁文件（pid 名单+sha256+source-lock）可入库；<code>verify_locks.py</code> 校验本机数据；persona 用符号链接指向共享 data/，20 个实验读同一份输入。</p></div>
+  </div>
+</section>
+
+<section id="s9">
+  <div class="sec-head"><span class="sec-no green">09</span><h2>结论与边界</h2></div>
+  <p class="lede">四条结论，以及引用数字时必须遵守的边界。</p>
+  <div class="grid2">
+    <div class="card" style="border-left:5px solid var(--amber-b)"><h4 style="color:var(--amber)">卡片质量决定上限</h4><p>真人人口学卡优于编故事；坏卡会伪装成好成绩（18 的 0.086 → 19 的 0.103）。</p></div>
+    <div class="card" style="border-left:5px solid var(--violet)"><h4 style="color:var(--violet)">技巧不是万能药</h4><p>加 skill 准确率反降 8.1 个百分点（20）；批量请求优于逐题（05，单模型验证）。</p></div>
+    <div class="card" style="border-left:5px solid var(--blue)"><h4 style="color:var(--blue)">干预有效 ≠ 像真人</h4><p>改选项/题干/参考价能改变模型行为（06–12），但 G1 门控无模型通过（13）。</p></div>
+    <div class="card" style="border-left:5px solid var(--green)"><h4 style="color:var(--green)">个体级孪生尚未达标</h4><p>下一步：续跑 14、补齐 10 的官方汇总、更多样本外验证。</p></div>
+  </div>
+  <div class="callout bad"><b>不能混比的口径（引用前必读）</b>
+    <ul class="tight">
+      <li>15–17 的 TVD 对照<b>人群份额</b>，主线对照<b>同一人答案</b>——两者不可直接比大小。</li>
+      <li>20 的 manifest accuracy 与后写六指标是<b>两套口径</b>，结论方向甚至相反。</li>
+      <li>oos1865 与 oos1965 <b>不是同一次施测</b>；仓库内 oos1965 是 deepseek 的合并统计视图。</li>
+      <li>部分样本（16-MiniMax 25/50、17 22/50）不能与完整 n=50 直接比。</li>
+      <li>18 的 0.086 是<b>坏卡</b>分数，不代表方法优势。</li>
+    </ul>
+  </div>
+  <div class="callout warn"><b>已知结果缺口（诚实清单）</b>
+    <ul class="tight">
+      <li>10：仿真完成但仓库<b>无官方 M0 汇总表</b>，引用需回原工作树。</li>
+      <li>08：汇总在、<b>raw 回答缺失</b>，无法在本仓库重评（13 记"未提供"）。</li>
+      <li>12：归档仅 deepseek-flash 四套；Gemini 的样本内/oos1965 不在仓库。</li>
+      <li>14：仅进度快照，无指标结果；20：mega 评分为空、部分变体未完成。</li>
+      <li>所有 output/ 均为<b>汇总指标</b>，非逐条回答；微数据按设计不入库。</li>
+    </ul>
+  </div>
+</section>
+
+<footer><div class="wrap">
+  <p>来源：<code>README.md</code> · <code>experience/EXPERIMENTS.md</code> · <code>data/DATA.md</code> · 各实验 <code>output/</code>（2026-11-26 本机只读清点，Asia/Shanghai）。</p>
+  <p>配套幻灯片：<code>数字孪生实验总结-Twin2K.pptx</code> · 本页为其 HTML 扩展版，单文件、图片内嵌、可离线打开。</p>
+</div></footer>
+</div>
+
+<script>
+const links=[...document.querySelectorAll('nav a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+const io=new IntersectionObserver(es=>{
+  es.forEach(e=>{if(e.isIntersecting){
+    links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id));
+  }});
+},{rootMargin:'-40% 0px -55% 0px'});
+secs.forEach(s=>io.observe(s));
+</script>
+</body>
+</html>

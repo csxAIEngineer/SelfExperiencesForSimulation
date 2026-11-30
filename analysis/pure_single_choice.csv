@@ -1,0 +1,363 @@
+﻿QuestionID,BlockName,wave_source,Selector,n_options,binary,csv_column,QuestionText
+QID183,Absolute vs. relative - calculator,wave4_Q_wave1_3_A,SAHR,2,yes,QID183,Imagine that you go to purchase a calculator for $30. The calculator salesperson informs you that the calculator you wish to buy is on sale for $20 at the other branch of the store which is ten minutes away by car. Would you drive to the other store?
+QID184,Absolute vs. relative - jacket,wave4_Q_wave1_3_A,SAHR,2,yes,QID184,Imagine that you go to purchase a jacket for $250. The jacket salesperson informs you that the jacket you wish to buy is on sale for $240 at the other branch of the store which is ten minutes away by car. Would you drive to the other store?
+QID192,Allais Form 1,wave4_Q_wave1_3_A,SAVR,2,yes,QID192,Choose between:
+QID193,Allais Form 2,wave4_Q_wave1_3_A,SAVR,2,yes,QID193,Choose between:
+QID165,Anchoring - African countries high,wave4_Q_wave1_3_A,SAVR,2,yes,QID165,Do you think there are more or fewer than 65 African countries in the United Nations?
+QID163,Anchoring - African countries low,wave4_Q_wave1_3_A,SAVR,2,yes,QID163,Do you think there are more or fewer than 12 African countries in the United Nations?
+QID169,Anchoring - redwood high,wave4_Q_wave1_3_A,SAVR,2,yes,QID169,Is the tallest redwood tree in the world more or less than 1000 feet tall?
+QID167,Anchoring - redwood low,wave4_Q_wave1_3_A,SAVR,2,yes,QID167,Is the tallest redwood tree in the world more or less than 85 feet tall?
+QID217,Cognitive tests,wave1_3_persona_json,SAVR,2,yes,QID217,"You are now going to receive a series of four problems. You must decide whether the stated conclusion follows logically from the premises or not. You must suppose that the premises are all true and limit yourself only to the information contained in these premises. Premise 1: If there is a postal strike, then unemployment will double. Premise 2: There is a postal strike. Conclusion: Unemployment will double. Does the conclusion follow logically from the premises ?"
+QID218,Cognitive tests,wave1_3_persona_json,SAVR,2,yes,QID218,"Premise 1: If the winter is harsh, then there will be a flu epidemic. Premise 2: The winter is harsh. Conclusion: There will be a flu epidemic. Does the conclusion follow logically from the premises ?"
+QID219,Cognitive tests,wave1_3_persona_json,SAVR,2,yes,QID219,"Premise 1: If a car is a Honda, then it is expensive. Premise 2: A car is a Honda. Conclusion: The car is expensive. Does the conclusion follow logically from the premises ?"
+QID220,Cognitive tests,wave1_3_persona_json,SAVR,2,yes,QID220,"Premise 1: If a person eats hamburgers, then they will get cancer. Premise 2: A person eats hamburgers. Conclusion: The person will get cancer. Does the conclusion follow logically from the premises ?"
+QID268,Cognitive tests,wave1_3_persona_json,SAVR,3,no,QID268,"If a glock is not a XAR, you can say:"
+QID269,Cognitive tests,wave1_3_persona_json,SAVR,3,no,QID269,"If a koy is a YOF, you can say:"
+QID270,Cognitive tests,wave1_3_persona_json,SAVR,3,no,QID270,"If a koy is not a YOF, you can say:"
+QID271,Cognitive tests,wave1_3_persona_json,SAVR,2,yes,QID271,Premise 1: All animals love water. Premise 2: Plants do not love water. Conclusion: Plants are not animals. Does the conclusion follow logically from the premises ?
+QID272,Cognitive tests,wave1_3_persona_json,SAVR,2,yes,QID272,Premise 1: All animals with four legs are dangerous. Premise 2: Poodles are not dangerous. Conclusion: Poodles do not have four legs. Does the conclusion follow logically from the premises ?
+QID273,Cognitive tests,wave1_3_persona_json,SAVR,2,yes,QID273,Premise 1: All eastern countries are communist. Premise 2: China is not an eastern country. Conclusion: China is not communist. Does the conclusion follow logically from the premises ?
+QID274,Cognitive tests,wave1_3_persona_json,SAVR,2,yes,QID274,Premise 1: All flowers have petals. Premise 2: Roses have petals. Conclusion: Roses are flowers. Does the conclusion follow logically from the premises ?
+QID275,Cognitive tests,wave1_3_persona_json,SAVR,2,yes,QID275,Premise 1: All mammals swim. Premise 2: Whales are mammals. Conclusion: Whales swim. Does the conclusion follow logically from the premises ?
+QID276,Cognitive tests,wave1_3_persona_json,SAVR,2,yes,QID276,Premise 1: All unemployed people are poor. Premise 2: Rockefeller is not unemployed. Conclusion: Rockefeller is not poor. Does the conclusion follow logically from the premises ?
+QID277,Cognitive tests,wave1_3_persona_json,SAVR,2,yes,QID277,Premise I: All things that have a motor need oil. Premise 2: Bicycles need oil. Conclusion: Bicycles have motors. Does the conclusion follow logically from the premises ?
+QID278,Cognitive tests,wave1_3_persona_json,SAVR,3,no,QID278,"Suppose that it is true that: All the XAR's are YOF's. With this in mind, answer the following questions. If a glock is a XAR, you can say:"
+QID279,Cognitive tests,wave1_3_persona_json,SAVR,2,yes,QID279,You are now going to receive a series of eight problems. You must decide whether the stated conclusion follows logically from the premises or not. You must suppose that the premises are all true and limit yourself only to the information contained in these premises. Premise 1: All things that are smoked are good for the health. Premise 2: Cigarettes are smoked. Conclusion: Cigarettes are good for the health. Does the conclusion follow logically from the premises ?
+QID36,Cognitive tests,wave1_3_persona_json,SAVR,2,yes,QID36,"Do you think that the following statement is true or false? ""A 15-year mortgage typically requires higher monthly payments than a 30-year mortgage, but the total interest paid over the life of the loan will be less."""
+QID37,Cognitive tests,wave1_3_persona_json,SAVR,4,no,QID37,"Imagine that the interest rate on your saving account was 1% per year and inflation was 2% per year. After 1 year, would you be able to buy:"
+QID38,Cognitive tests,wave1_3_persona_json,SAVR,4,no,QID38,"Normally, which asset described below displays the highest fluctuations over time?"
+QID39,Cognitive tests,wave1_3_persona_json,SAVR,2,yes,QID39,"Do you think that the following statement is true or false? ""If you were to invest $1,000 in a stock mutual fund, it would be possible to have less than $1,000 when you withdraw your money."""
+QID40,Cognitive tests,wave1_3_persona_json,SAVR,4,no,QID40,"When an investor spreads their money among different assets, the risk of losing a lot of money:"
+QID41,Cognitive tests,wave1_3_persona_json,SAVR,4,no,QID41,"Considering a long time period (for example 10 or 20 years), which asset described below normally gives the highest return?"
+QID42,Cognitive tests,wave1_3_persona_json,SAVR,2,yes,QID42,"Do you think that the following statement is true or false? ""After age 70 and a half, you have to withdraw at least some money from your 401(k) plan or IRA."""
+QID56,Cognitive tests,wave1_3_persona_json,SAHR,6,no,QID56,"Please indicate which is the best answer to solve the puzzle below. 
+
+Puzzle Grid (3x3 Matrix)
+
+Each cell in a 3x3 matrix contains a circle with an arrow pointing in one of four directions (up, down, left, right) and sometimes includes a diagonal or horizontal/vertical line inside the circle. We'll label the grid as follows:
+
+Top row (Row 1):
+  Cell 1-1: Plain circle with arrow pointing up.
+  Cell 1-2: Plain circle with arrow pointing right.
+  Cell 1-3: Plain circle with arrow pointing down.
+
+Middle row (Row 2):
+  Cell 2-1: Circle with a horizontal line, arrow pointing left.
+  Cell 2-2: Circle with a horizontal line, arrow pointing up.
+  Cell 2-3: Circle with a horizontal line, arrow pointing right.
+
+Bottom row (Row 3):
+  Cell 3-1: Circle with a diagonal line from top-left to bottom-right, arrow pointing down.
+  Cell 3-2: Circle with a diagonal line from top-left to bottom-right, arrow pointing left.
+  Cell 3-3: Missing (marked with a question mark – this is what we are trying to determine).
+
+Answer Choices (Labeled A to F):
+  Each option consists of a circle, possibly with an internal line, and an arrow in a particular direction.
+  A: Circle with horizontal line, arrow pointing up.
+  B: Circle with diagonal line (top-left to bottom-right), arrow pointing left.
+  C: Plain circle, arrow pointing left.
+  D: Circle with diagonal line (top-left to bottom-right), arrow pointing right.
+  E: Circle with diagonal line (top-left to bottom-right), arrow pointing down.
+  F: Plain circle, arrow pointing up-right (diagonal).
+"
+QID57,Cognitive tests,wave1_3_persona_json,SAHR,6,no,QID57,"Please indicate which is the best answer to complete the figure below.
+
+STRUCTURE OF THE IMAGE:
+The image is a 3x3 grid of figures (3 rows, 3 columns), with a six-option answer key (A-F) shown below the grid. The bottom-right cell of the 3x3 grid has a question mark (?) indicating a missing figure that needs to be deduced.
+
+Each figure in the grid consists of a main geometric shape (e.g., circle, square, triangle, etc.) and often one or more smaller shapes (e.g., small circles, squares, or stars) placed beside or inside it. Shapes are typically split into black and white sections, often diagonally or horizontally.
+
+GRID CONTENT:
+First Row (Top Row):
+  First Cell: A tall rectangle divided diagonally from top-left to bottom-right (left half black, right white). A small white circle sits above it.
+  Second Cell: A square divided diagonally from bottom-left to top-right (bottom-left black, top-right white). A small black circle sits to the left of the square.
+  Third Cell: A tall rectangle, identical to the first, with a small white circle below the rectangle.
+
+Second Row (Middle Row):
+  First Cell: A circle split horizontally in half (top half black, bottom half white). A small white star is on the right side.
+  Second Cell: A circle split vertically in half (left half black, right white). A small white star is above it.
+  Third Cell: A circle, again split horizontally (same as first), with the white star now on the left side.
+
+Third Row (Bottom Row):
+  First Cell: A vertical diamond shape split diagonally (top half white, bottom black). A small white square is to the left of the diamond.
+  Second Cell: A right-pointing triangle split diagonally (left half black, right white). A small white square is below the triangle.
+  Third Cell: A question mark (this is the missing figure to be deduced).
+
+ANSWER OPTIONS (A–F):
+  Each option is a figure with a main shape and a small white square positioned around it:
+  A: Diamond shape (top white, bottom black), with square to the left.
+  B: Right-pointing triangle (top black, bottom white), square below.
+  C: Diamond shape (top white, bottom black), square on right.
+  D: Right-pointing triangle (top white, bottom black), square below.
+  E: Diamond shape (top black, bottom white), no small square.
+  F: Right-pointing triangle (top black, bottom white), square on left.
+"
+QID58,Cognitive tests,wave1_3_persona_json,SAHR,6,no,QID58,"Please indicate which is the best answer to complete the puzzle below.
+Puzzle Description:
+
+The puzzle is a 3x3 grid of black and white squares, each containing a distinct symbol or shape. The goal is to determine which symbol best completes the missing square (marked by a question mark ?) in the third column of the third row.
+
+Grid Layout:
+Each cell has a black or white background, and a central shape with a contrasting color (either black or white). Here's the layout of the 3x3 grid, row by row:
+
+Row 1:
+  Cell 1: White circle with a black horizontal rectangle inside (centered).
+  Cell 2: Black background with a white cross shape; inside the cross is a black diamond.
+  Cell 3: White square with a black star in the center.
+
+Row 2:
+  Cell 1: Black background with a white square outline; inside is a black diamond.
+  Cell 2: White background with a black circle containing a white star.
+  Cell 3: White background with a question mark ? indicating the missing piece.
+
+Row 3:
+  Cell 1: Black background with a white cross shape; inside the cross is a black star.
+  Cell 2: White square with a black square inside.
+  Cell 3: Black background with a white diamond.
+
+Answer Choices (Labeled A–F):
+  Each choice is a black or white square with a symbol inside. Here's a breakdown:
+  A: Black background with a white cross; black diamond inside.
+  B: White background with a black cross; white diamond inside.
+  C: Black background with a white square; white star inside.
+  D: White background with a black cross; black square inside.
+  E: Black background with a white cross; black star inside.
+  F: Black circle with a white square inside.
+"
+QID59,Cognitive tests,wave1_3_persona_json,SAHR,8,no,QID59,"All the cubes below have a different image on each side. Select the choice that could represent a rotation of the cube labeled X
+
+Main Cube (X)
+Cube X shows three visible faces, each with a distinct symbol:
+  Top face: A thick black plus sign with round ends on each arm (a sort of ""medical cross"" shape).
+  Front-left face: A Y-shaped structure with three round nodes at the ends of each branch.
+  Front-right face: A vertical line with rounded dots at both ends (like a thick vertical barbell).
+
+Options (A to H)
+Each of the options (A through H) shows a cube with three visible faces, each displaying a symbol. The goal is to determine which of these could be a rotation of Cube X — meaning it shows the same three symbols in any orientation, but without showing any new or different symbols.
+
+Option A
+  Top: Same plus sign as X.
+  Front-left: Same Y-shaped symbol as X.
+  Front-right: An oval with an outline (not seen on X).
+
+Option B
+  Top: A six-armed asterisk or snowflake shape (not seen on X).
+  Front-left: Same vertical barbell symbol as X.
+  Front-right: Oval (not on X).
+
+Option C
+  Top: Six-armed asterisk (not on X).
+  Front-left: Oval (not on X).
+  Front-right: Y-shape (same as on X).
+
+Option D
+  A box saying: ""None of the cubes could be a rotation.""
+
+Option E
+  Top: Six-armed asterisk (not on X).
+  Front-left: Vertical barbell (same as X).
+  Front-right: An X shape with rounded ends (not on X).
+
+Option F
+  Top: Same plus sign as X.
+  Front-left: Vertical barbell (same as X).
+  Front-right: Oval (not on X).
+
+Option G
+  Top: Vertical barbell (same as X).
+  Front-left: Y-shape (same as X).
+  Front-right: X-shape with rounded ends (not on X).
+
+Option H
+  A box saying: ""I do not know the solution.""
+"
+QID60,Cognitive tests,wave1_3_persona_json,SAHR,8,no,QID60,"All the cubes below have a different image on each side. Select the choice that could represent a rotation of the cube labeled X
+
+Description of Cube X:
+Cube X has three visible faces, each with a different image:
+  Top face: a plus-shaped black symbol, with dots at the ends of each arm.
+  Left face: a Y-shaped black symbol with rounded ends.
+  Right face: a vertical bar with dots at both ends (like a dumbbell).
+
+Options:
+Each option (A to H) shows a cube with three visible faces. Only one may be a valid rotation of Cube X. Some options also include:
+  D: A box with the text: ""None of the cubes could be a rotation.""
+  H: A box with the text: ""I do not know the solution.""
+
+Here are the visible faces for each cube:
+Option A:
+  Top: bar with rounded ends (not vertical)
+  Left: Y-shaped figure
+  Right: Asterisk-like starburst symbol
+
+Option B:
+  Top: Y-shaped figure
+  Left: Asterisk/starburst
+  Right: Vertical bar with dots at ends (like Cube X)
+
+Option C:
+  Top: Asterisk/starburst
+  Left: Vertical bar with dots
+  Right: X-shaped figure
+
+Option E:
+  Top: Y-shaped figure
+  Left: Hollow oval ring
+  Right: X-shaped figure
+
+Option F:
+  Top: Asterisk/starburst
+  Left: Vertical bar with dots
+  Right: Hollow oval ring
+
+Option G:
+  Top: Asterisk/starburst
+  Left: Hollow oval ring
+  Right: Y-shaped figure
+"
+QID61,Cognitive tests,wave1_3_persona_json,SAHR,8,no,QID61,"All the cubes below have a different image on each side. Select the choice that could represent a rotation of the cube labeled X
+
+The Task: You are given a cube labeled X and asked to find which one of the other cubes (A–C, E–G) could be a rotation of cube X. This means that the cube has the same symbols on the same faces, just oriented differently.
+
+Cube X Description: Cube X shows three visible faces, each with a different symbol:
+  A face with a plus-sign made of thick black bars, arranged diagonally (like an ""X"").
+  A face with a Y-shaped symbol with thick dots at the ends.
+  A face with a dumbbell-shaped symbol (a short line with dots at both ends).
+
+Answer Choices:
+  Cube A: Shows:
+    The dumbbell.
+    The plus/X symbol.
+    The Y-shape.
+
+  Cube B: Shows:
+    The plus/X symbol.
+    The dumbbell.
+    A thick circle or ring (not on Cube X).
+
+  Cube C: Shows:
+    A different, more complex starburst-like symbol (not on Cube X).
+    The dumbbell.
+    The circle/ring.
+
+  Cube D: States: ""None of the cubes could be a rotation.""
+
+  Cube E: Shows:
+    A complex starburst.
+    The plus/X symbol.
+    The dumbbell.
+
+  Cube F: Shows:
+    A starburst symbol.
+    The Y-shape.
+    The circle/ring.
+
+  Cube G: Shows:
+    The dumbbell.
+    A starburst.
+    The plus/X symbol.
+
+  Cube H: States: ""I do not know the solution."""
+QID63,Cognitive tests,wave1_3_persona_json,SAVR,5,no,QID63,Synonym: Select the word that is most nearly the same in meaning as CONCUR
+QID64,Cognitive tests,wave1_3_persona_json,SAVR,5,no,QID64,Synonym: Select the word that is most nearly the same in meaning as CONFISCATE
+QID65,Cognitive tests,wave1_3_persona_json,SAVR,5,no,QID65,Synonym: Select the word that is most nearly the same in meaning as SOLICIT
+QID66,Cognitive tests,wave1_3_persona_json,SAVR,5,no,QID66,Synonym: Select the word that is most nearly the same in meaning as FURTIVE
+QID67,Cognitive tests,wave1_3_persona_json,SAVR,5,no,QID67,Synonym: Select the word that is most nearly the same in meaning as ASTUTE
+QID68,Cognitive tests,wave1_3_persona_json,SAVR,5,no,QID68,Synonym: Select the word that is most nearly the same in meaning as COVET
+QID69,Cognitive tests,wave1_3_persona_json,SAVR,5,no,QID69,Synonym: Select the word that is most nearly the same in meaning as OSCILLATE
+QID70,Cognitive tests,wave1_3_persona_json,SAVR,5,no,QID70,Synonym: Select the word that is most nearly the same in meaning as INDOLENT
+QID71,Cognitive tests,wave1_3_persona_json,SAVR,5,no,QID71,Synonym: Select the word that is most nearly the same in meaning as DISPARITY
+QID72,Cognitive tests,wave1_3_persona_json,SAVR,5,no,QID72,Synonym: Select the word that is most nearly the same in meaning as INDIGENT
+QID74,Cognitive tests,wave1_3_persona_json,SAVR,5,no,QID74,Antonym: Select the word that is most nearly the opposite in meaning to SATED
+QID75,Cognitive tests,wave1_3_persona_json,SAVR,5,no,QID75,Antonym: Select the word that is most nearly the opposite in meaning to COMPLAISANT
+QID76,Cognitive tests,wave1_3_persona_json,SAVR,5,no,QID76,Antonym: Select the word that is most nearly the opposite in meaning to ALOOF
+QID77,Cognitive tests,wave1_3_persona_json,SAVR,5,no,QID77,Antonym: Select the word that is most nearly the opposite in meaning to ABOMINATE
+QID78,Cognitive tests,wave1_3_persona_json,SAVR,5,no,QID78,Antonym: Select the word that is most nearly the opposite in meaning to VERBOSE
+QID79,Cognitive tests,wave1_3_persona_json,SAVR,5,no,QID79,Antonym: Select the word that is most nearly the opposite in meaning to DEARTH
+QID80,Cognitive tests,wave1_3_persona_json,SAVR,5,no,QID80,Antonym: Select the word that is most nearly the opposite in meaning to SPORADIC
+QID81,Cognitive tests,wave1_3_persona_json,SAVR,5,no,QID81,Antonym: Select the word that is most nearly the opposite in meaning to CORPULENT
+QID82,Cognitive tests,wave1_3_persona_json,SAVR,5,no,QID82,Antonym: Select the word that is most nearly the opposite in meaning to GERMANE
+QID83,Cognitive tests,wave1_3_persona_json,SAVR,5,no,QID83,Antonym: Select the word that is most nearly the opposite in meaning to VACUOUS
+QID157,Disease - gain,wave4_Q_wave1_3_A,SAHR,6,no,QID157,"Imagine that the U.S. is preparing for the outbreak of an unusual disease, which is expected to kill 600 people. Two alternative programs to combat the disease have been proposed. Assume that the exact scientific estimate of the consequences of the programs are as follows: If Program A is adopted, 200 people will be saved. If Program B is adopted, there is 1/3 probability that 600 people will be saved, and 2/3 probability that no people will be saved. Which of the two programs would you favor?"
+QID158,Disease-loss,wave4_Q_wave1_3_A,SAHR,6,no,QID158,"Imagine that the U.S. is preparing for the outbreak of an unusual disease, which is expected to kill 600 people. Two alternative programs to combat the disease have been proposed. Assume that the exact scientific estimate of the consequences of the programs are as follows: If Program A is adopted, 400 people will die. If Program B is adopted, there is 1/3 probability that nobody people will die, and 2/3 probability that 600 people be die. Which of the two programs would you favor?"
+QID117,Economic preferences,wave1_3_persona_json,SAVR,6,no,QID117,"Suppose you were given $5 and had to decide how much of this money to keep for yourself and how much to send to another (anonymous) person. Any amount you send to the other person would then be tripled. That is, if you send $1, this becomes $3. If you send $2, this becomes $6, etc. Then, the other person would have to decide how much of that money to keep and how much to return to you. That is, if you send $1, this would become $3 and the other person would have to decide how much of this $3 to keep for themself and how much to send back to you. In this scenario, how much would keep for yourself and how much would you send to the other person?"
+QID118,Economic preferences,wave1_3_persona_json,SAVR,16,no,QID118,"Suppose now that you are playing this game as the other person, i.e., the receiver. For each amount that you may receive, how much would you keep for yourself and how much would send back to the other person? If the person sends me $5 (which would become $15):"
+QID119,Economic preferences,wave1_3_persona_json,SAVR,13,no,QID119,If the person sends me $4 (which would become $12):
+QID120,Economic preferences,wave1_3_persona_json,SAVR,10,no,QID120,If the person sends me $3 (which would become $9):
+QID121,Economic preferences,wave1_3_persona_json,SAVR,7,no,QID121,If the person sends me $2 (which would become $6):
+QID122,Economic preferences,wave1_3_persona_json,SAVR,4,no,QID122,If the person sends me $1 (which would become $3):
+QID149,Economic preferences,wave1_3_persona_json,SAVR,2,yes,QID149,"Person A was given tickets to lotteries involving the World Series. They won $50 in one lottery and $25 in the other. Person B was given a ticket to a single, larger World Series lottery. They won $75. Who was happier?"
+QID150,Economic preferences,wave1_3_persona_json,SAVR,2,yes,QID150,Person A received a letter from the IRS saying that they made a minor arithmetical mistake on their tax return and owed $100. They received a similar letter the same day from their state income tax authority saying they owed $50. There were no other repercussions from either mistake. Person B received a letter from the IRS saying that they made a minor arithmetical mistake on their tax return and owed $150. There were no other repercussions from either mistake. Who was more upset?
+QID151,Economic preferences,wave1_3_persona_json,SAVR,2,yes,QID151,"Person A bought their first New York State lottery ticket and won $100. Also, in a freak accident, they damaged the rug in their apartment and had to pay the landlord $80. Person B bought their first New York State lottery ticket and won $20. Who was happier?"
+QID152,Economic preferences,wave1_3_persona_json,SAVR,2,yes,QID152,"Person A's car was damaged in a parking lot. They had to spend $200 to repair the damage. The same day the car was damaged, they won $25 in the office football pool. Person B's car was damaged in a parking lot. They had to spend $175 to repair the damage. Who was more upset?"
+QID224,Economic preferences,wave1_3_persona_json,SAVR,6,no,QID224,"Suppose you were given $5 and had to offer to another (anonymous) person a way to split the money. You would propose how much of this money to keep for yourself and how much to send them. Then, the other person would have to decide whether or not to accept your offer. If they accept your offer, you would each receive the amount specified in your offer. If they reject your offer, you would both receive nothing. In this scenario, how much would propose to keep for yourself and how much would you propose to send to the other person?"
+QID225,Economic preferences,wave1_3_persona_json,SAVR,2,yes,QID225,"Suppose now that you are playing this game as the other person, i.e., the receiver. For each offer made by the sender, would you accept or reject the offer? If the person offers to keep $0 for themselves and send me $5:"
+QID226,Economic preferences,wave1_3_persona_json,SAVR,2,yes,QID226,If the person offers to keep $1 for themselves and send me $4:
+QID227,Economic preferences,wave1_3_persona_json,SAVR,2,yes,QID227,If the person offers to keep $2 for themselves and send me $3:
+QID228,Economic preferences,wave1_3_persona_json,SAVR,2,yes,QID228,If the person offers to keep $3 for themselves and send me $2:
+QID229,Economic preferences,wave1_3_persona_json,SAVR,2,yes,QID229,If the person offers to keep $4 for themselves and send me $1:
+QID230,Economic preferences,wave1_3_persona_json,SAVR,2,yes,QID230,If the person offers to keep $5 for themselves and send me $0:
+QID231,Economic preferences,wave1_3_persona_json,SAVR,6,no,QID231,"Suppose you were given $5 and had to split the money between yourself and another (anonymous) person. You and you only would decide how to split the money, the other person would need to accept your offer. In this scenario, how much would keep for yourself and how much would you send to the other person?"
+QID171,Less is More Gamble A,wave4_Q_wave1_3_A,SAHR,5,no,QID171,"Please rate your level of disagreement or agreement with the following statement: ""I would find a game that had a 7/36 chance of winning $9 and a 29/36 chance of winning nothing extremely attractive."""
+QID172,Less is More Gamble B,wave4_Q_wave1_3_A,SAHR,5,no,QID172,"Please rate your level of disagreement or agreement with the following statement: ""I would find a game that had a 7/36 chance of winning $9 and a 29/36 chance of losing $0.05 extremely attractive."""
+QID173,Less is More Gamble C,wave4_Q_wave1_3_A,SAHR,5,no,QID173,"Please rate your level of disagreement or agreement with the following statement: ""I would find a game that had a 7/36 chance of winning $9 and a 29/36 chance of losing $0.25 extremely attractive."""
+QID194,Myside Ford,wave4_Q_wave1_3_A,SAHR,6,no,QID194,"According to a comprehensive study by the U.S. Department of Transportation, Ford Explorers are 8 times more likely than a typical family car to kill occupants of another car in a crash. The Department of Transportation in Germany is considering recommending a ban on the sale of the Ford Explorer in Germany. Do you think that Germany should ban the sale of the Ford Explorer?"
+QID195,Myside German,wave4_Q_wave1_3_A,SAHR,6,no,QID195,"According to a comprehensive study by the U.S. Department of Transportation, a particular German car is 8 times more likely than a typical family car to kill occupants of another car in a crash. The U.S. Department of Transportation is considering recommending a ban on the sale of this German car. Do you think that the U.S. should ban the sale of the German car?"
+QID196,Non-experimental heuristics and biases,wave4_Q_wave1_3_A,SAVR,2,yes,QID196,"Assume that you are presented with two trays of black and white marbles, a large tray that contains 100 marbles and a small tray that contains 10 marbles. The marbles are spread in a single layer in each tray. You must draw out one marble (without peeking, of course) from either tray. If you draw a black marble you win $2. Consider a condition in which the small tray contains 1 black marble and 9 white marbles, and the large tray contains 8 black marbles and 92 white marbles. From which tray would you prefer to select a marble in a real situation?"
+QID291,Non-experimental heuristics and biases,wave4_Q_wave1_3_A,SAVR,4,no,QID291,"Imagine that there will be a deadly flu going around your area next winter. Your doctor says that you have a 10% chance (10 out of 100) of dying from this flu. However, a new flu vaccine has been developed and tested. If taken, the vaccine prevents you from catching the deadly flu. However, there is one serious risk involved with taking this vaccine. The vaccine is made from a somewhat weaker type of flu virus, and there is a 5% (5 out of 100) risk of the vaccine causing you to die from the weaker type of flu. Imagine that this vaccine is completely covered by health insurance. If you had to decide now, which would you choose?"
+QID162,Outcome bias - failure,wave4_Q_wave1_3_A,SAVR,7,no,QID162,"A 55-year-old man had a heart condition. He had to stop working because of chest pain. He enjoyed his work and did not want to stop. His pain also interfered with other things, such as travel and recreation. A type of bypass operation would relieve his pain and increase his life expectancy from age 65 to age 75. However, 2% of the people who have this operation die from the operation itself. His physician decided to go ahead with the operation. The operation did not succeed and the patient died. Evaluate the physician's decision to go ahead with the operation."
+QID161,Outcome bias - success,wave4_Q_wave1_3_A,SAVR,7,no,QID161,"A 55-year-old man had a heart condition. He had to stop working because of chest pain. He enjoyed his work and did not want to stop. His pain also interfered with other things, such as travel and recreation. A type of bypass operation would relieve his pain and increase his life expectancy from age 65 to age 70. However, 8% of the people who have this operation die from the operation itself. His physician decided to go ahead with the operation. The operation succeeded. Evaluate the physician's decision to go ahead with the operation."
+QID148,Personality,wave1_3_persona_json,SAVR,2,yes,QID148,I am purposely trying to lose weight by eating less
+QID31,Personality,wave1_3_persona_json,SAHR,11,no,QID31,Which of the following best describes your spending habits?
+QID32,Personality,wave1_3_persona_json,SAHR,5,no,QID32,"Some people have trouble limiting their spending: they often spend money - for example on clothes, meals, vacations - when they would do better not to. How well does the first description fit you? That is, do you have trouble limiting your spending?"
+QID33,Personality,wave1_3_persona_json,SAHR,5,no,QID33,"Other people have trouble spending money. Perhaps because spending money makes them anxious, they often don't spend money on things they should spend it on. How well does the second description fit you? That is, do you have trouble spending money?"
+QID34,Personality,wave1_3_persona_json,SAHR,5,no,QID34,"Following is a scenario describing the behavior of two shoppers. After reading about each shopper, please answer the question that follows. Mr. A is accompanying a good friend who is on a shopping spree at a local mall. When they enter a large department store, Mr. A sees that the store has a ""one-day-only-sale"" where everything is priced 10-60% off. He realizes that he doesn't need anything, yet can't resist and ends up spending almost $100 on stuff. Mr. B is accompanying a good friend who is on a shopping spree at a local mall. When they enter a large department store, Mr. B sees that the store has a ""one-day-only-sale"" where everything is priced 10-60% off. He figures that he can get great deals on many items that he needs, yet the thought of spending the money keeps him from buying the stuff. In terms of your own behavior, who are you more similar to, Mr. A or Mr. B?"
+QID9_1,Product Preferences - Pricing,wave4_Q_wave1_3_A,SAVR,2,yes,QID9_1,"Please consider the following product category: Dairy Products. Suppose you are in a grocery store, and you see the following product in that category: Land O Lakes Salted Stick Butter, 16 oz, 4 Sticks. The product is priced at: $7.39. Would you or would you not purchase this product?"
+QID9_10,Product Preferences - Pricing,wave4_Q_wave1_3_A,SAVR,2,yes,QID9_10,"Please consider the following product category: Lunchmeat - Sliced - Refrigerated. Suppose you are in a grocery store, and you see the following product in that category: Oscar Mayer Chopped Ham & Water product Deli Lunch Meat, 16 Oz Package. The product is priced at: $0.87. Would you or would you not purchase this product?"
+QID9_11,Product Preferences - Pricing,wave4_Q_wave1_3_A,SAVR,2,yes,QID9_11,"Please consider the following product category: Refrigerated Entrees. Suppose you are in a grocery store, and you see the following product in that category: John Soules Foods Chicken Breast Fajita Strips, Refrigerated, 16oz, 18g Protein per 3oz Serving Size. The product is priced at: $7.18. Would you or would you not purchase this product?"
+QID9_12,Product Preferences - Pricing,wave4_Q_wave1_3_A,SAVR,2,yes,QID9_12,"Please consider the following product category: Beer. Suppose you are in a grocery store, and you see the following product in that category: Stella Artois Lager, 12 Pack, 11.2 fl oz Glass Bottles, 5% ABV, Domestic Beer. The product is priced at: $15.73. Would you or would you not purchase this product?"
+QID9_13,Product Preferences - Pricing,wave4_Q_wave1_3_A,SAVR,2,yes,QID9_13,"Please consider the following product category: Cereal - Ready to Eat. Suppose you are in a grocery store, and you see the following product in that category: Cinnamon Toast Crunch Breakfast Cereal, Crispy Cinnamon Cereal, Family Size, 18.8 oz. The product is priced at: $9.86. Would you or would you not purchase this product?"
+QID9_14,Product Preferences - Pricing,wave4_Q_wave1_3_A,SAVR,2,yes,QID9_14,"Please consider the following product category: Cleaning Supplies. Suppose you are in a grocery store, and you see the following product in that category: ARM & HAMMER Pure Baking Soda, For Baking, Cleaning & Deodorizing, 1 lb Box. The product is priced at: $1.85. Would you or would you not purchase this product?"
+QID9_15,Product Preferences - Pricing,wave4_Q_wave1_3_A,SAVR,2,yes,QID9_15,"Please consider the following product category: Frozen Novelties. Suppose you are in a grocery store, and you see the following product in that category: Pop-Ice Assorted Fruit Freezer Ice Pops, Gluten-Free Snack, 1.5 oz, 80 Count Fruit Pops. The product is priced at: $7.40. Would you or would you not purchase this product?"
+QID9_16,Product Preferences - Pricing,wave4_Q_wave1_3_A,SAVR,2,yes,QID9_16,"Please consider the following product category: Soft Drinks - Carbonated. Suppose you are in a grocery store, and you see the following product in that category: Coca-Cola Soda Pop, 12 fl oz, 12 Pack Cans. The product is priced at: $11.56. Would you or would you not purchase this product?"
+QID9_17,Product Preferences - Pricing,wave4_Q_wave1_3_A,SAVR,2,yes,QID9_17,"Please consider the following product category: Toilet Tissue. Suppose you are in a grocery store, and you see the following product in that category: Angel Soft Toilet Paper, 9 Mega Rolls, Soft and Strong Toilet Tissue. The product is priced at: $0.00. Would you or would you not purchase this product?"
+QID9_18,Product Preferences - Pricing,wave4_Q_wave1_3_A,SAVR,2,yes,QID9_18,"Please consider the following product category: Baby Milk and Milk Flavoring. Suppose you are in a grocery store, and you see the following product in that category: Horizon Organic Shelf-Stable Whole Milk Boxes, 8 oz., 12 Pack. The product is priced at: $19.57. Would you or would you not purchase this product?"
+QID9_19,Product Preferences - Pricing,wave4_Q_wave1_3_A,SAVR,2,yes,QID9_19,"Please consider the following product category: Ground and Whole Bean Coffee. Suppose you are in a grocery store, and you see the following product in that category: Folgers Classic Roast Ground Coffee, Medium Roast, 40.3-Ounce Canister. The product is priced at: $15.89. Would you or would you not purchase this product?"
+QID9_2,Product Preferences - Pricing,wave4_Q_wave1_3_A,SAVR,2,yes,QID9_2,"Please consider the following product category: Pain Remedies - Headache. Suppose you are in a grocery store, and you see the following product in that category: Tylenol Extra Strength Caplets with 500 mg Acetaminophen, 100 Ct. The product is priced at: $2.19. Would you or would you not purchase this product?"
+QID9_20,Product Preferences - Pricing,wave4_Q_wave1_3_A,SAVR,2,yes,QID9_20,"Please consider the following product category: Frozen Foods. Suppose you are in a grocery store, and you see the following product in that category: Great Value All Natural Chicken Wing Sections, 4 lb (Frozen). The product is priced at: $5.19. Would you or would you not purchase this product?"
+QID9_21,Product Preferences - Pricing,wave4_Q_wave1_3_A,SAVR,2,yes,QID9_21,"Please consider the following product category: Yogurt - Refrigerated. Suppose you are in a grocery store, and you see the following product in that category: Chobani Non-Fat Greek Yogurt, Vanilla Blended 32 oz, Plastic. The product is priced at: $0.00. Would you or would you not purchase this product?"
+QID9_22,Product Preferences - Pricing,wave4_Q_wave1_3_A,SAVR,2,yes,QID9_22,"Please consider the following product category: Dairy - Milk - Refrigerated. Suppose you are in a grocery store, and you see the following product in that category: Great Value Milk Whole Vitamin D Gallon. The product is priced at: $5.49. Would you or would you not purchase this product?"
+QID9_23,Product Preferences - Pricing,wave4_Q_wave1_3_A,SAVR,2,yes,QID9_23,"Please consider the following product category: Soft Drinks - Low Calorie. Suppose you are in a grocery store, and you see the following product in that category: Coca-Cola Zero Sugar Soda Pop, 16.9 fl oz, 6 Pack Cans. The product is priced at: $9.32. Would you or would you not purchase this product?"
+QID9_24,Product Preferences - Pricing,wave4_Q_wave1_3_A,SAVR,2,yes,QID9_24,"Please consider the following product category: Paper Towels. Suppose you are in a grocery store, and you see the following product in that category: Bounty Select-a-Size Paper Towels, 12 Double Rolls, White. The product is priced at: $8.87. Would you or would you not purchase this product?"
+QID9_25,Product Preferences - Pricing,wave4_Q_wave1_3_A,SAVR,2,yes,QID9_25,"Please consider the following product category: Candy - Non-Chocolate. Suppose you are in a grocery store, and you see the following product in that category: HARIBO Goldbears Original Gummy Bears, 28.8oz Stand Up Bag. The product is priced at: $12.96. Would you or would you not purchase this product?"
+QID9_26,Product Preferences - Pricing,wave4_Q_wave1_3_A,SAVR,2,yes,QID9_26,"Please consider the following product category: Bakery - Fresh Cakes. Suppose you are in a grocery store, and you see the following product in that category: Little Debbie Zebra Cakes, 13 oz. The product is priced at: $5.36. Would you or would you not purchase this product?"
+QID9_27,Product Preferences - Pricing,wave4_Q_wave1_3_A,SAVR,2,yes,QID9_27,"Please consider the following product category: Fruit Drinks. Suppose you are in a grocery store, and you see the following product in that category: Kool Aid Jammers Variety Pack with Tropical Punch, Grape & Cherry Kids Drink 0% Juice Box Pouches, 30 Ct Box, 6 fl oz Pouches. The product is priced at: $8.72. Would you or would you not purchase this product?"
+QID9_28,Product Preferences - Pricing,wave4_Q_wave1_3_A,SAVR,2,yes,QID9_28,"Please consider the following product category: Snacks - Tortilla Chips. Suppose you are in a grocery store, and you see the following product in that category: Doritos Nacho Cheese Tortilla Snack Chips, Party Size, 14.5 oz Bag. The product is priced at: $11.88. Would you or would you not purchase this product?"
+QID9_29,Product Preferences - Pricing,wave4_Q_wave1_3_A,SAVR,2,yes,QID9_29,"Please consider the following product category: Refrigerated Bacon. Suppose you are in a grocery store, and you see the following product in that category: Oscar Mayer Fully Cooked Original Bacon, 2.52 oz Box. The product is priced at: $4.27. Would you or would you not purchase this product?"
+QID9_3,Product Preferences - Pricing,wave4_Q_wave1_3_A,SAVR,2,yes,QID9_3,"Please consider the following product category: Cat Food - Wet Type. Suppose you are in a grocery store, and you see the following product in that category: Purina Fancy Feast Chicken Feast Classic Grain Free Wet Cat Food Pate - 3 oz. Can. The product is priced at: $1.58. Would you or would you not purchase this product?"
+QID9_30,Product Preferences - Pricing,wave4_Q_wave1_3_A,SAVR,2,yes,QID9_30,"Please consider the following product category: Soup. Suppose you are in a grocery store, and you see the following product in that category: Maruchan Ramen Noodle Chicken Flavor Soup, 3 Oz, 12 Count Shelf Stable Package. The product is priced at: $17.95. Would you or would you not purchase this product?"
+QID9_31,Product Preferences - Pricing,wave4_Q_wave1_3_A,SAVR,2,yes,QID9_31,"Please consider the following product category: Light Beer (Low Calorie/Alcohol). Suppose you are in a grocery store, and you see the following product in that category: Bud Light Beer, 24 Pack, 12 fl oz Aluminum Cans, 4.2% ABV, Domestic Lager. The product is priced at: $16.78. Would you or would you not purchase this product?"
+QID9_32,Product Preferences - Pricing,wave4_Q_wave1_3_A,SAVR,2,yes,QID9_32,"Please consider the following product category: Candy - Chocolate. Suppose you are in a grocery store, and you see the following product in that category: Hershey's Milk Chocolate Candy, Bars 1.55 oz, 6 Count. The product is priced at: $11.66. Would you or would you not purchase this product?"
+QID9_33,Product Preferences - Pricing,wave4_Q_wave1_3_A,SAVR,2,yes,QID9_33,"Please consider the following product category: Batteries. Suppose you are in a grocery store, and you see the following product in that category: Duracell Coppertop AA Battery, Long Lasting Double A Batteries, 16 Pack. The product is priced at: $25.55. Would you or would you not purchase this product?"
+QID9_34,Product Preferences - Pricing,wave4_Q_wave1_3_A,SAVR,2,yes,QID9_34,"Please consider the following product category: Fresh Eggs. Suppose you are in a grocery store, and you see the following product in that category: Eggland's Best Classic Extra Large White Eggs, 12 count. The product is priced at: $3.82. Would you or would you not purchase this product?"
+QID9_35,Product Preferences - Pricing,wave4_Q_wave1_3_A,SAVR,2,yes,QID9_35,"Please consider the following product category: Fruit Juice. Suppose you are in a grocery store, and you see the following product in that category: Capri Sun Variety Pack with Fruit Punch, Strawberry Kiwi & Pacific Cooler Juice Box Pouches, 30 ct Box, 6 fl oz Pouches. The product is priced at: $11.32. Would you or would you not purchase this product?"
+QID9_36,Product Preferences - Pricing,wave4_Q_wave1_3_A,SAVR,2,yes,QID9_36,"Please consider the following product category: Cold Remedies - Adult. Suppose you are in a grocery store, and you see the following product in that category: Equate Value Size Honey Lemon Cough Drops with Menthol, 160 Count. The product is priced at: $7.49. Would you or would you not purchase this product?"
+QID9_37,Product Preferences - Pricing,wave4_Q_wave1_3_A,SAVR,2,yes,QID9_37,"Please consider the following product category: Cookies. Suppose you are in a grocery store, and you see the following product in that category: Little Debbie Oatmeal Creme Pies, 12 ct, 16.2 oz. The product is priced at: $3.75. Would you or would you not purchase this product?"
+QID9_38,Product Preferences - Pricing,wave4_Q_wave1_3_A,SAVR,2,yes,QID9_38,"Please consider the following product category: Frankfurters - Refrigerated. Suppose you are in a grocery store, and you see the following product in that category: Oscar Mayer Classic Uncured Beef Franks Hot Dogs, 10 ct Pack. The product is priced at: $5.52. Would you or would you not purchase this product?"
+QID9_39,Product Preferences - Pricing,wave4_Q_wave1_3_A,SAVR,2,yes,QID9_39,"Please consider the following product category: Ice Cream. Suppose you are in a grocery store, and you see the following product in that category: Haagen Dazs Coffee Ice Cream, Gluten Free, Kosher, 14.0 oz. The product is priced at: $3.34. Would you or would you not purchase this product?"
+QID9_4,Product Preferences - Pricing,wave4_Q_wave1_3_A,SAVR,2,yes,QID9_4,"Please consider the following product category: Frozen Italian Entrees. Suppose you are in a grocery store, and you see the following product in that category: Smart Ones Three Cheese Ziti Marinara Frozen Meal, 9 Oz Box. The product is priced at: $2.26. Would you or would you not purchase this product?"
+QID9_40,Product Preferences - Pricing,wave4_Q_wave1_3_A,SAVR,2,yes,QID9_40,"Please consider the following product category: Detergents - Heavy Duty - Liquid. Suppose you are in a grocery store, and you see the following product in that category: Purex Liquid Laundry Detergent Plus OXI, Stain Defense Technology, 128 Fluid Ounces, 85 Wash Loads. The product is priced at: $5.98. Would you or would you not purchase this product?"
+QID9_5,Product Preferences - Pricing,wave4_Q_wave1_3_A,SAVR,2,yes,QID9_5,"Please consider the following product category: Refrigerated Deli Meats. Suppose you are in a grocery store, and you see the following product in that category: Goya Cooked Ham 16 oz. The product is priced at: $53.98. Would you or would you not purchase this product?"
+QID9_6,Product Preferences - Pricing,wave4_Q_wave1_3_A,SAVR,2,yes,QID9_6,"Please consider the following product category: Snacks - Potato Chips. Suppose you are in a grocery store, and you see the following product in that category: Lay's Classic Potato Snack Chips, Party Size, 13 oz Bag. The product is priced at: $7.62. Would you or would you not purchase this product?"
+QID9_7,Product Preferences - Pricing,wave4_Q_wave1_3_A,SAVR,2,yes,QID9_7,"Please consider the following product category: Bottled Water. Suppose you are in a grocery store, and you see the following product in that category: OZARKA Brand 100% Natural Spring Water, 16.9-ounce plastic bottles (Pack of 35). The product is priced at: $11.98. Would you or would you not purchase this product?"
+QID9_8,Product Preferences - Pricing,wave4_Q_wave1_3_A,SAVR,2,yes,QID9_8,"Please consider the following product category: Pet Supplies - Dog Food. Suppose you are in a grocery store, and you see the following product in that category: Purina Dog Chow Complete, Dry Dog Food for Adult Dogs High Protein, Real Chicken, 44 lb Bag. The product is priced at: $11.67. Would you or would you not purchase this product?"
+QID9_9,Product Preferences - Pricing,wave4_Q_wave1_3_A,SAVR,2,yes,QID9_9,"Please consider the following product category: Fresh Fruit. Suppose you are in a grocery store, and you see the following product in that category: Fresh Raspberries, 12 oz Container. The product is priced at: $0.95. Would you or would you not purchase this product?"
+QID174,Proportion dominance 1A,wave4_Q_wave1_3_A,SAHR,5,no,QID174,"Imagine that highway safety experts have determined that a substantial number of people are at risk of dying in a type of automobile fire. A requirement that every car have a built-in fire extinguisher (estimated cost, $300) would save the 150 people who would otherwise die every year in this type of automobile fire. Rate the following statement about yourself: I would be supportive of this requirement."
+QID175,Proportion dominance 1B,wave4_Q_wave1_3_A,SAHR,5,no,QID175,"Imagine that highway safety experts have determined that a substantial number of people are at risk of dying in a type of automobile fire. A requirement that every car have a built-in fire extinguisher (estimated cost, $300) would save 98% of the 150 people who would otherwise die every year in this type of automobile fire. Rate the following statement about yourself: I would be supportive of this requirement."
+QID176,Proportion dominance 1C,wave4_Q_wave1_3_A,SAHR,5,no,QID176,"Imagine that highway safety experts have determined that a substantial number of people are at risk of dying in a type of automobile fire. A requirement that every car have a built-in fire extinguisher (estimated cost, $300) would save 95% of the 150 people who would otherwise die every year in this type of automobile fire. Rate the following statement about yourself: I would be supportive of this requirement."
+QID177,Proportion dominance 2A,wave4_Q_wave1_3_A,SAHR,6,no,QID177,"You have recently graduated from university, obtained a good job, and are buying a new car. A newly designed seatbelt has just become available that would save the lives of the 500 drivers a year who are involved in a type of head-on-collision. (Approximately half of these fatalities involve drivers who were not at fault.) The newly designed seatbelt is not yet standard on most car models. However, it is available as a $500 option for the car model that you are ordering. How likely is it that you would order your new car with this optional seatbelt?"
+QID178,Proportion dominance 2B,wave4_Q_wave1_3_A,SAHR,6,no,QID178,"You have recently graduated from university, obtained a good job, and are buying a new car. A newly designed seatbelt has just become available that would save the lives of 98% of the 500 drivers a year who are involved in a type of head-on-collision. (Approximately half of these fatalities involve drivers who were not at fault.) The newly designed seatbelt is not yet standard on most car models. However, it is available as a $500 option for the car model that you are ordering. How likely is it that you would order your new car with this optional seatbelt?"
+QID179,Proportion dominance 2C,wave4_Q_wave1_3_A,SAHR,6,no,QID179,"You have recently graduated from university, obtained a good job, and are buying a new car. A newly designed seatbelt has just become available that would save the lives of 95% of the 500 drivers a year who are involved in a type of head-on-collision. (Approximately half of these fatalities involve drivers who were not at fault.) The newly designed seatbelt is not yet standard on most car models. However, it is available as a $500 option for the car model that you are ordering. How likely is it that you would order your new car with this optional seatbelt?"
+QID191,WTA/WTP Thaler - WTP noncertainty,wave4_Q_wave1_3_A,SAVR,10,no,QID191,"Imagine that when you went to the movies last week, you were inadvertently exposed to a rare and fatal virus. The possibility of actually contracting the disease is 4 in 1,000, but once you have the illness there is no known cure. On the other hand, you can, readily and now, be given an injection that reduces the possibility of contracting the disease to 3 in 1,000. Unfortunately, these injections are only available in very small quantities and are sold to the highest bidder. What is the highest price you would be prepared to pay for such an injection?"
+QID190,WTA/WTP Thaler problem - WTA certainty,wave4_Q_wave1_3_A,SAVR,10,no,QID190,"Imagine that a group of research scientists in the School of Medicine are running a laboratory experiment on a vaccine for a rare and fatal virus. The possibility of actually contracting the disease from the vaccine is 1 in 1,000, but once you have the disease there is no known cure. The scientists are seeking volunteers to test the vaccine on. What is the lowest amount that you would have to be paid before you would take part in this experiment?"
+QID189,WTA/WTP Thaler problem - WTP certainty,wave4_Q_wave1_3_A,SAVR,10,no,QID189,"Imagine that when you went to the movies last week, you were inadvertently exposed to a rare and fatal virus. The possibility of actually contracting the disease is 1 in 1,000, but once you have the illness there is no known cure. On the other hand, you can, readily and now, be given an injection that stops the development of the illness. Unfortunately, these injections are only available in very small quantities and are sold to the highest bidder. What is the highest price you would be prepared to pay for such an injection? [You can get a long-term, low-interest loan if needed.]:"
