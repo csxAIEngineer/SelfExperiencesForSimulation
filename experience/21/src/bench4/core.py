@@ -110,6 +110,10 @@ def load_catalog():
     entries = json.loads(CATALOG.read_text(encoding="utf-8"))
     items = {}   # item_id -> dict(cls, column, options, span, qid)
     for e in entries:
+        # demographics live in the persona card (basic-info-v2) -> evaluating them
+        # would measure copying, not simulation; exclude from all classes & anchors
+        if str(e.get("BlockName") or "").strip() == "Demographics":
+            continue
         qid = e["QuestionID"]
         typ = e["QuestionType"]
         sel = (e.get("Settings") or {}).get("Selector")
