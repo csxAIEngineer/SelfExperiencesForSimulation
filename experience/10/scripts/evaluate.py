@@ -293,8 +293,16 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--anchors", default=str(DEFAULT_ANCHORS), help="G1 anchors json (default: 13/output/anchors)")
     parser.add_argument("--anchors-wave", choices=["wave3", "wave4"], default="wave4",
                         help="truth wave of outcomes.jsonl (default wave4)")
+    parser.add_argument("--baseline-reports", default=str(ROOT.parent / "01/outputs/evaluate/experience01"),
+                        help="01 report dir for score-space delta (skill vs default)")
     args = parser.parse_args(argv)
     config = json.loads(Path(args.config).read_text(encoding="utf-8"))
+    base_bench = {}
+    bdir = Path(args.baseline_reports)
+    if bdir.is_dir():
+        for f in sorted(bdir.glob("report__*.json")):
+            r = json.loads(f.read_text(encoding="utf-8"))
+            base_bench[r["model"]] = r.get("benchmark") or {}
     if args.responses_dir:
         config["responses_dir"] = args.responses_dir
     models = _resolve_models(config, args.model)
@@ -307,6 +315,7 @@ def main(argv: list[str] | None = None) -> int:
     curves_by_model: dict[str, list] = {}
     human_curve: list = []
     csv_rows: list[dict] = []
+    score_rows: list[dict] = []
     for model in models:
         cfg = dict(config)
         cfg["model"] = model
@@ -372,17 +381,34 @@ def main(argv: list[str] | None = None) -> int:
                     for r in curves[side]:
                         csv_rows.append({"series": model if side == "model" else "human", **r})
         if multi:
-            ds = report["datasets"].get("twin2k_500", {})
-            pp = ds.get("pricing_person") or {}
-            micro = (pp.get("individual_accuracy_micro") or {}).get("value")
+            # 10 以 benchmark 四分数为主输出，并给 vs 01 的分数空间差（skill 是否提升）
             b = report.get("benchmark") or {}
-            print(f"{model}: indiv_acc_micro={micro} |Δμ|={b.get('dmu_abs_aggregate_tvd')} "
-                  f"r_person={b.get('r_person')} sd_ratio={b.get('sd_ratio')}")
-            if b.get("S_gate") is not None:
-                print(f"    S_pos={b['S_pos']:.2f} S_r={b['S_r']:.2f} S_sd={b['S_sd']:.2f} "
-                      f"S_gate={b['S_gate']:.2f} pass(1-3)={b['g1_criteria_1_3_pass']}")
+            bb = base_bench.get(model.replace("__dual-path", ""), {})
+            dg = (b.get("S_gate") - bb.get("S_gate")) if (
+                b.get("S_gate") is not None and bb.get("S_gate") is not None) else None
+            verdict = "n/a" if dg is None else ("提升" if dg > 1 else ("下降" if dg < -1 else "持平"))
+            score_rows.append({"model": model, "S_pos": b.get("S_pos"), "S_r": b.get("S_r"),
+                               "S_sd": b.get("S_sd"), "S_gate": b.get("S_gate"),
+                               "pass_1_3": b.get("g1_criteria_1_3_pass"),
+                               "S_gate_01": bb.get("S_gate"), "delta_gate": dg, "verdict": verdict})
+            fmt = lambda v: f"{v:6.2f}" if isinstance(v, (int, float)) else "   n/a"
+            print(f"{model:36s} S_pos={fmt(b.get('S_pos'))} S_r={fmt(b.get('S_r'))} "
+                  f"S_sd={fmt(b.get('S_sd'))} S_gate={fmt(b.get('S_gate'))} "
+                  f"pass={b.get('g1_criteria_1_3_pass')} | 01gate={fmt(bb.get('S_gate'))} "
+                  f"Δ={fmt(dg)} {verdict}")
         else:
             print(json.dumps(report, ensure_ascii=False, indent=2))
+    if score_rows:
+        import csv as _csv
+        sp = ROOT / "outputs/evaluate/experience10/benchmark_scores.csv"
+        sp.parent.mkdir(parents=True, exist_ok=True)
+        with sp.open("w", newline="", encoding="utf-8") as f:
+            w = _csv.DictWriter(f, fieldnames=list(score_rows[0]))
+            w.writeheader()
+            w.writerows(score_rows)
+        up = sum(1 for r in score_rows if r["verdict"] == "提升")
+        dn = sum(1 for r in score_rows if r["verdict"] == "下降")
+        print(f"benchmark scores: {sp} | vs 01: 提升 {up} / 下降 {dn} / 持平或n/a {len(score_rows) - up - dn}")
     if args.curve and curves_by_model:
         import csv as _csv
         csv_path = ROOT / "output" / "demand_by_tier.csv"

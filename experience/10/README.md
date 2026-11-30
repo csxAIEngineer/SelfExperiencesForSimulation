@@ -53,3 +53,17 @@ skill 正文在本实验 `config/skills/` 与 `src/popbench/simulate/dual_path.p
 - 配置：`config/` 下 dual-path 相关 json（工作树内）
 - 运行脚本：`scripts/run_dual_path_all.sh`
 - 设计文稿：`/Users/shaneson/WorkBuddy/2026-11-06-15-39-01/26_需求价格双路思考_skill.md`
+
+**evaluate 口径（2026-11-30 改）**：以 **benchmark 四分数（S_pos/S_r/S_sd/S_gate）为主输出**，并给 vs 01 默认臂的分数空间差（`--baseline-reports` 默认读 01 报告），判 skill 是否提升（|Δgate|>1 记提升/下降）。产出 `outputs/evaluate/experience10/benchmark_scores.csv`。**本文件故意偏离 01 通用 evaluate，勿同步覆盖**。核验：7 模型 S_gate 与 13 计分卡 suite 6 · wave4 逐一致。
+
+| 模型 | S_pos | S_r | S_sd | S_gate | 01 gate | Δgate | 判定 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| gemini-3.8-flash | 70.96 | 41.38 | 56.84 | 41.38 | 45.74 | −4.36 | 下降 |
+| claude-opus-5-5 | 71.51 | 41.35 | 58.29 | 41.35 | 46.42 | −5.06 | 下降 |
+| gemini-3.5-flash | 48.25 | 41.28 | 58.34 | 41.28 | 51.34 | −10.06 | 下降 |
+| gemini-3.5-flash-lite | 41.78 | 17.08 | 58.87 | 17.08 | 33.05 | −15.97 | 下降 |
+| deepseek-v4-flash | 60.22 | 28.18 | 66.42 | 28.18 | 37.84 | −9.66 | 下降 |
+| MiniMax-M3.1-Flash | 34.60 | 31.01 | 73.55 | 31.01 | 29.23 | +1.78 | 提升 |
+| deepseek-flash | 54.16 | 12.15 | 47.74 | 12.15 | 22.92 | −10.77 | 下降 |
+
+结论：M0 自由合并 skill **6/7 模型门控分下降**（lite −15.97 最重），无人过 50 线；"分两路想再自由合并"不是保真解药，合并步需约束 → 催生 11（T0 查表）/12（P0 概率表）。
