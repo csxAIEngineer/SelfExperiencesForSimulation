@@ -13,7 +13,8 @@ KNOWN = ["01:gemini-3.8-flash", "01:claude-opus-5-5", "01:gemini-3.5-flash",
          "01:gemini-3.5-flash-lite", "01:gpt-5.6-sol", "01:deepseek-v4-flash",
          "01:MiniMax-M3.1-Flash", "01:deepseek-flash",
          "10:gemini-3.8-flash__dual-path", "10:deepseek-flash__dual-path",
-         "11:deepseek-flash__dual-path-T0", "12:deepseek-flash__dual-path-P0"]
+         "11:deepseek-flash__dual-path-T0", "12:deepseek-flash__dual-path-P0",
+         "14:gemini-3.5-flash-lite", "14:gemini-3.5-flash"]  # 14:deepseek-flash excluded (651 rows partial)
 
 
 def main(argv=None):
