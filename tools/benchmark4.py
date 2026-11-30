@@ -299,6 +299,7 @@ def compute(items, gold, model, pids, cls, ref=None):
           "spearman": _spearman_safe(scal_m, scal_h) if n >= 3 else None}
     # D3 per-item
     tvds, top1s = [], []
+    shares_m = {}
     for c in cols:
         gv = [gold[(p, c)] for p in pids if (p, c) in gold and (p, c) in model]
         mv = [model[(p, c)] for p in pids if (p, c) in gold and (p, c) in model]
@@ -326,6 +327,7 @@ def compute(items, gold, model, pids, cls, ref=None):
                 gv = [code_purchase(v, BOOK) if code_purchase(v, BOOK) is not None else 2 for v in gv]
                 mv = [code_purchase(v, BOOK) if code_purchase(v, BOOK) is not None else 2 for v in mv]
             pg, pm = _shares(gv), _shares(mv)
+            shares_m[c] = pm
             tvds.append(_tvd(pg, pm))
             top1s.append(1 if (max(pg, key=pg.get) if pg else None) == (max(pm, key=pm.get) if pm else None) else 0)
     d3 = {"mean_tvd": float(np.mean(tvds)) if tvds else None,
@@ -341,7 +343,8 @@ def compute(items, gold, model, pids, cls, ref=None):
     else:
         d4 = {"sd_ratio": None, "ks": None, "energy_over_human_sd": None}
     return {"D1": d1, "D2": d2, "D3": d3, "D4": d4,
-            "_scalars": (scal_m, scal_h), "_pairs": pairs, "_cols": cols}
+            "_scalars": (scal_m, scal_h), "_pairs": pairs, "_cols": cols,
+            "_shares": shares_m}
 
 
 def _yes_label(items, cols):
@@ -353,36 +356,44 @@ def _yes_label(items, cols):
     return labels or {items[cols[0]]["options"][0]}
 
 
-def noise_floor(items, gold, pids, cls, B=1000, seed=42):
-    """Noise floor via random item-split halves: human half-A acts as "model", half-B as human.
-
-    D2 -> split-half reliability of the person scalar (CI_low = anchor);
-    D3/D4 -> sampling noise of distribution/structure distances (CI_high = anchor).
-    """
+def noise_floor(items, gold, pids, cls, B=200, seed=42):
+    """Noise floor: item-split halves -> D2 split-half reliability; person-split halves -> D3/D4 sampling noise."""
     rng = np.random.default_rng(seed)
     cols = [c for c, m in items.items() if m["cls"] == cls]
     cols = [c for c in cols if any((p, c) in gold for p in pids)]
     rs, tvds, kss = [], [], []
+    pids = list(pids)
     for _ in range(B):
         perm = rng.permutation(len(cols))
-        ca = [cols[i] for i in perm[: len(cols) // 2]]
-        cb = [cols[i] for i in perm[len(cols) // 2:]]
-        ga = {k: v for k, v in gold.items() if k[1] in set(ca)}
-        gb = {k: v for k, v in gold.items() if k[1] in set(cb)}
-        res = compute(items, gb, ga, pids, cls)
-        if res is None:
-            continue
-        if res["D2"]["pearson"] is not None:
-            rs.append(res["D2"]["pearson"])
-        if res["D3"]["mean_tvd"] is not None:
-            tvds.append(res["D3"]["mean_tvd"])
-        if res["D4"]["ks"] is not None:
-            kss.append(res["D4"]["ks"])
+        ca = set(cols[i] for i in perm[: len(cols) // 2])
+        cb = set(cols[i] for i in perm[len(cols) // 2:])
+        ga = {k: v for k, v in gold.items() if k[1] in ca}
+        gb = {k: v for k, v in gold.items() if k[1] in cb}
+        ra = compute(items, ga, ga, pids, cls)
+        rb = compute(items, gb, gb, pids, cls)
+        if ra and rb and ra["_scalars"][0] and rb["_scalars"][0]:
+            rr = _pearson(ra["_scalars"][1], rb["_scalars"][1])
+            if rr is not None:
+                rs.append(rr)
+        pp = rng.permutation(len(pids))
+        pa = [pids[i] for i in pp[: len(pids) // 2]]
+        pb = [pids[i] for i in pp[len(pids) // 2:]]
+        gpa = {k: v for k, v in gold.items() if k[0] in set(pa)}
+        gpb = {k: v for k, v in gold.items() if k[0] in set(pb)}
+        sa = compute(items, gpa, gpa, pa, cls)
+        sb = compute(items, gpb, gpb, pb, cls)
+        if sa and sb and sa["_shares"] and sb["_shares"]:
+            tv = [_tvd(sa["_shares"][c], sb["_shares"][c])
+                  for c in sa["_shares"] if c in sb["_shares"]]
+            if tv:
+                tvds.append(float(np.mean(tv)))
+            if sa["_scalars"][0] and sb["_scalars"][0]:
+                kss.append(_ks(sa["_scalars"][1], sb["_scalars"][1]))
     def ci(a):
         if not a:
             return None, None
         return float(np.percentile(a, 2.5)), float(np.percentile(a, 97.5))
-    return {"B": B, "seed": seed, "method": "item-split-half",
+    return {"B": B, "seed": seed, "method": "item-split(D2)+person-split(D3/D4)",
             "D2_r_ci": ci(rs), "D3_tvd_ci": ci(tvds), "D4_ks_ci": ci(kss)}
 
 
@@ -406,6 +417,8 @@ def retest_anchor(items, gold13, gold4, pids, B=1000, seed=42):
             if code is not None:
                 M4[pidx[p], cidx[c]] = code
     both = ~np.isnan(M13) & ~np.isnan(M4)
+    keep = both.sum(axis=0) >= 0.9 * P
+    M13, M4, both = M13[:, keep], M4[:, keep], both[:, keep]
     acc = float(np.mean(M13[both] == M4[both])) if both.any() else None
     rows = both.all(axis=1)
     r13 = np.nanmean(np.where(both, M13, np.nan), axis=1)
