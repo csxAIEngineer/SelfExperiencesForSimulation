@@ -300,7 +300,7 @@ def main(argv: list[str] | None = None) -> int:
     base_bench = {}
     bdir = Path(args.baseline_reports)
     if bdir.is_dir():
-        for f in sorted(bdir.glob("report__*.json")):
+        for f in sorted(bdir.glob("report*.json")):
             r = json.loads(f.read_text(encoding="utf-8"))
             base_bench[r["model"]] = r.get("benchmark") or {}
     if args.responses_dir:

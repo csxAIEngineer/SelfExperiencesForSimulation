@@ -63,3 +63,13 @@ python3 simulate.py --arm dual-path-table-P0-oos100   # 代码要求全名，REA
 - 报告：`tmp-request-example/dual-path-P0-reports/`、`dual-path-P0-oos100-reports/`、`dual-path-P0-oos1865-reports/`、`dual-path-P0-oos1965-reports/`，以及按模型拆开的 `dual-path-P0-gemini-*-reports`
 - Skill：`skills/需求价格双路思考-查表-P0.md`
 - 分析表：WorkBuddy `_analysis/p0_*`、`p0_oos100_*`、`p0_wave4_*`
+
+**evaluate 口径（2026-11-30 改）**：以 benchmark 四分数为主输出，并给 vs T0(11)/M0(10)/01 的 gate 差（`--t0-reports/--m0-reports/--baseline-reports`）；oos 臂 G1 不适用（cohort≠93）只给 r/SD/|Δμ|。产出 `outputs/evaluate/experience12/benchmark_scores.csv`。**故意偏离通用 evaluate，勿同步覆盖**。
+
+| 模型 (insample P0) | S_pos | S_r | S_sd | S_gate | Δvs T0 | Δvs M0 | Δvs 01 |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| deepseek-flash | 95.66 | 24.40 | 63.26 | 24.40 | −3.02 | +12.25 | +1.48 |
+| gemini-3.5-flash | 99.79 | 27.89 | 56.57 | 27.89 | n/a | −13.39 | −23.45 |
+| gemini-3.8-flash | 86.85 | 26.02 | 54.66 | 26.02 | n/a | −15.37 | −19.73 |
+
+P0 把 S_pos推到 86.9–99.8（分布水平近满分），但 S_r 24–28 → 三模型 gate 全 <50；对 deepseek 略优于默认/T0 之下、对 gemini 反而低于默认（默认 gemini-3.5 gate 51.34 本就最高）→ **概率表修水平不修个体，且效果模型依赖**。oos 个体 r 0.08–0.16 进一步衰减。

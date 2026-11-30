@@ -304,7 +304,7 @@ def main(argv: list[str] | None = None) -> int:
     for key, dirpath in (("base", args.baseline_reports), ("m0", args.m0_reports)):
         bdir = Path(dirpath)
         if bdir.is_dir():
-            for f in sorted(bdir.glob("report__*.json")):
+            for f in sorted(bdir.glob("report*.json")):
                 r = json.loads(f.read_text(encoding="utf-8"))
                 base_bench[(key, r["model"])] = r.get("benchmark") or {}
     if args.responses_dir:
