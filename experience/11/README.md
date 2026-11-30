@@ -57,3 +57,13 @@ T0 完成；T1 取消（部分缓存仍在，不要当成完整结果，也不�
 - T1 缓存：`.../outputs/simulate/cache/deepseek-flash__dual-path-T1/`（22 个文件）
 - T1 日志：`.../outputs/simulate/dual-path-T1-logs/`
 - Skill：`skills/需求价格双路思考-查表.md`、`...-查表-T1.md`、`...-查表-T2.md` 及对应 `*-source.md`、`tmp-request-example/t1-impl/`、`t2-impl/`
+
+**evaluate 口径（2026-11-30 改）**：以 benchmark 四分数为主输出（单模型也如此），并给 vs M0(10) 与 vs 01 的 gate 差（`--m0-reports` / `--baseline-reports`）；`--json` 可另 dump 完整报告。产出 `outputs/evaluate/experience11/benchmark_scores.csv`。**故意偏离通用 evaluate，勿同步覆盖**。
+
+| 臂 | S_pos | S_r | S_sd | S_gate | pass(1–3) |
+| --- | --- | --- | --- | --- | --- |
+| T0 (11) | 42.88 | 27.42 | 62.86 | 27.42 | False |
+| M0 (10) | 54.16 | 12.15 | 47.74 | 12.15 | False |
+| 默认 (01) | 33.07 | 22.92 | 58.81 | 22.92 | False |
+
+T0−M0 = **+15.27**、T0−01 = **+4.50** → 查表约束在门控分上优于自由合并与默认，但三者均 <50 未过门；T0 的 S_pos 低于 M0（中价过买是表自身偏差），提升主要来自 S_r（12.15→27.42）。
