@@ -71,7 +71,7 @@ n = 该题型完整个案数；n<4 不报 r。
   - D2：r(重抽样人类标量, 全量人类标量) 的分布 → CI_low 为锚（完美模拟器≈人类重抽样，r 因抽样噪声 <1）；
   - D3/D4：distance(重抽样人类, 全量人类) 的分布 → CI_high 为锚（模型距离 ≤ CI_high = 与人类抽样噪声不可区分）；
   - D1：人类自比恒为 1，**无信息** → N/O 的 D1 不设锚，只描述。
-- 锚点缓存：`output/benchmark4_anchors.json`（含 seed、B、题型、CI），可复算。
+- 锚点缓存：`outputs/benchmark4/anchors.json`（含 seed、B、题型、CI；运行时产物，gitignore），可复算。
 
 ### 5.2 门控（关键维）
 
@@ -100,7 +100,7 @@ n = 该题型完整个案数；n<4 不报 r。
 1. 输入：responses 镜像 + outcomes + question_catalog（题型判定）+ sample；
 2. 按题型切支持集 → 计算 D1–D4（公式见 §1–4）；
 3. 锚点：B 读 G1 锚点；N/O 现算噪声底（B=1000, seed 42）并缓存；
-4. 输出：`outputs/benchmark4/profile__<storage>.json` + 汇总 csv + 锚点 json；
+4. 输出：`outputs/benchmark4/profile__<storage>.json` + `summary.csv` + `anchors.json`（实现位于仓库根 `tools/benchmark4.py`，跨实验评测器；各实验 evaluate 保留旧口径并行）；
 5. 自检：B 的 D2 r / D3 tvd / D4 sd 与 person.py / matched 块逐一致（≤1e-9）；
 6. 验证集：01（8 模型）、10/11/12（skill 链）先跑 B；14 的 raw 到位后跑 N/O。
 
