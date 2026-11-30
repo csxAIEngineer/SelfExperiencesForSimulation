@@ -1,0 +1,8 @@
+{
+  "storages": null,
+  "all_known": true,
+  "bootstrap": 200,
+  "seed": 42,
+  "selfcheck": true,
+  "out": "outputs/benchmark4"
+}

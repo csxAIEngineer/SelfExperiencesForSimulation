@@ -80,6 +80,12 @@ benchmark（[13](experience/13/README.md) 的 G1）门控 **S_gate = min(S_r, S_
 | [19 映射修复后](experience/19/README.md) | 修好 QID 人口学映射后再跑同一方法；deepseek-v4-pro，Twin-2K 50 人、2000 题 | 已完成 | mean TVD **0.103**，Top-1 0.600，个体准确率 0.694，Fisher z 相关约 0.404，Glass Δ 约 0.202，SD 比约 1.006 |
 | [20 skill 对照](experience/20/README.md) | `atus_expanded` vs `atus_expanded_skill`；deepseek-v4-flash。主实验 twin2k_500 为 **4350** 题（不是纯 QID9 的 2000 题），另有 BDM 与 mega | 主目录已结束（mega 评分为空）。部分变体未完成，不能当主结果的完整替代 | 两套口径不要混用。manifest 的 accuracy：twin2k_500 为 0.52796 vs 0.44729（skill 减基线为 −0.0807）。后写六指标中，twin2k_500 的 mean TVD 为 0.32124 vs 0.22090。本机可能还没有 `data/twin2k_500/subjects.jsonl` 等缓存 |
 
+## 评测基础设施 21
+
+| 实验 | 测了什么 | 状态 | 已核要点 |
+| --- | --- | --- | --- |
+| [21 四维 benchmark](experience/21/README.md) | 配对精度 / 跨人相关 / 分布保真 / 结构保真；按题型换估计量；关键维门控 | B 类 12 存储已完成（2026-12-01）；N/O 锚点已就绪、model 侧待 14 raw | gate 全 False（D1 0.59–0.71 < 人类重测 0.833）；自检 12/12 ≤1e-16；设计见 [benchmark_design.md](benchmark_design.md) |
+
 ## 分组结论摘要（PPT 内容拆分）
 
 **01–03 基线与免费档**：八模型个体准确率 0.59–0.71、跨人 r 0.19–0.42、SD 比 0.55–0.79（全 <1 = 个体差异被压缩）；S_pos 30–78 但 S_gate 全 <50。免费档模型普遍过买（0.90–0.97 vs 真人 0.81），仅 lite 确认 $0→首正价上行（+0.184），真人对应跃升为负。
@@ -116,6 +122,7 @@ benchmark（[13](experience/13/README.md) 的 G1）门控 **S_gate = min(S_r, S_
 | [tools/stage_outputs.py](tools/stage_outputs.py) | 把镜像符号链接进运行时 `outputs/simulate/`，传递 triplets（06→07/08/09） | 标准库 |
 | [tools/build_release.py](tools/build_release.py) | 生成版本化 A 层 zip + manifest + DATA_RELEASES 表 | 标准库 |
 | `experience/NN/scripts/evaluate.py` | 离线评测。**分歧图**：01–06/08/09 通用版（保真+G1+曲线）；07 分需求档位版；10/11/12 benchmark 分数主输出+跨臂差 | venv（pyarrow/numpy） |
+| [experience/21](experience/21/README.md)（`src/bench4`） | 四维 benchmark（配对/跨人/分布/结构）+ 锚点 + 关键维门控 | venv（numpy） |
 | [experience/07/scripts/mine_e7.py](experience/07/scripts/mine_e7.py) | 挖掘 e7：效应形状/填充句感知/免费档理性/与 01 偏差相关 | venv |
 | [experience/07/scripts/plot_need_curves.py](experience/07/scripts/plot_need_curves.py) | 需求状态×价格曲线（产品等权、常规价轴） | Pillow |
 | [experience/08/scripts/plot_dose.py](experience/08/scripts/plot_dose.py) | 剂量-反应图（归档汇总级） | Pillow |

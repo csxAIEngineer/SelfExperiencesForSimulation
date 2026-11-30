@@ -1,7 +1,7 @@
 # Twin-2K 四维 Benchmark 设计（v0.1 草案）
 
 状态：设计稿（2026-12-01）。决策已定：D4 基础版；门控 = 关键维（D1+D2）；先文档后实现。
-实现载体：`tools/benchmark4.py`（待建）。本文档定义公式、表示、锚点与门控；与现行 G1 的迁移见 §6。
+实现载体：`experience/21/`（`src/bench4/{core,anchors,cli}.py` + `scripts/evaluate.py` + `simulation/evaluate.py` 薄包装，与其他实验同构；2026-12-01 由 `tools/benchmark4.py` 原型移入）。本文档定义公式、表示、锚点与门控；与现行 G1 的迁移见 §6。
 
 ## 0. 范围与题型适用矩阵
 
@@ -101,7 +101,7 @@ n = 该题型完整个案数；n<4 不报 r。
 1. 输入：responses 镜像 + outcomes + question_catalog（题型判定）+ sample；
 2. 按题型切支持集 → 计算 D1–D4（公式见 §1–4）；
 3. 锚点：B 读 G1 锚点；N/O 现算噪声底（B=1000, seed 42）并缓存；
-4. 输出：`outputs/benchmark4/profile__<storage>.json` + `summary.csv` + `anchors.json`（实现位于仓库根 `tools/benchmark4.py`，跨实验评测器；各实验 evaluate 保留旧口径并行）；
+4. 输出：`experience/21/outputs/benchmark4/profile__<exp>__<storage>.json` + `summary.csv` + `anchors.json`（已核汇总入库于 `experience/21/output/`；各实验 evaluate 保留旧口径并行）；
 5. 自检：B 的 D2 r / D3 tvd / D4 sd 与 person.py / matched 块逐一致（≤1e-9）；
 6. 验证集：01（8 模型）、10/11/12（skill 链）先跑 B；14 的 raw 到位后跑 N/O。
 

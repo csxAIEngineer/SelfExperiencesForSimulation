@@ -9,8 +9,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-import benchmark4 as b4
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+import bench4 as b4
 
 
 def _mk(cls, n_person=30, n_item=10, seed=0):

@@ -53,3 +53,9 @@
 - **`runs/cr-deepseek-v4-flash-income100/`**：仅有样本和空的 `runs: []`，manifest 为 n_people=30，没有 atus_expanded 仿真输出，故不收录。即使以后出现，`full_persona` / `persona_summary` / `demographics_only` / `bdm_survey_persona` 也不作为合成卡实验入库。
 - **`runs/atus-qid9-deepseek-n50/`**：atus_expanded 试跑，paused 6/50，不是 15 的 50 张叙事卡，不编号。
 - **Twin-2K `persona_text` / `persona_summary` 原文方法**，以及 `data/atus_qid9/atus_qid9_subjects.jsonl`（约 8382 人数据包）：不是合成卡实验，不编号。
+
+## 评测基础设施 21
+
+| 编号 | 一句话目的 | 样本 / 人物卡 | 模型 | 完成状态 | 关键结果（仅录仓库已核数字） | 原路径 |
+| --- | --- | --- | --- | --- | --- | --- |
+| [21](21/README.md) | 四维 benchmark（D1 配对 / D2 跨人 / D3 分布 / D4 结构），按题型换估计量，关键维门控 | 锁定 93 人；被评存储来自 01/10/11/12 | 不施测新模型 | B 类 12 存储完成（2026-12-01）；N/O 锚点就绪、model 侧待 14 | gate 全 False；B 锚 D1 acc 0.833 [0.812,0.854]、D2 r 0.824 [0.717,0.899]；自检 12/12 ≤1e-16 | `experience/21/outputs/benchmark4/`；设计 `benchmark_design.md` |

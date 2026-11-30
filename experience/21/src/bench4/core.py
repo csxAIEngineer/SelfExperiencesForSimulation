@@ -22,7 +22,6 @@ Needs numpy. Gold labels read from wave label CSVs (local controlled data, not c
 """
 from __future__ import annotations
 
-import argparse
 import csv
 import json
 import math
@@ -33,22 +32,18 @@ from pathlib import Path
 import numpy as np
 
 
-ROOT = Path(__file__).resolve().parents[1]
-DATA = ROOT / "data"
+ROOT = Path(__file__).resolve().parents[2]
+REPO = ROOT.parent.parent
+DATA = REPO / "data"
 CATALOG = DATA / "twin2k/question_catalog_and_human_response_csv/question_catalog.json"
 W13 = DATA / "twin2k/question_catalog_and_human_response_csv/wave1_3_response_label.csv"
 W4 = DATA / "twin2k/question_catalog_and_human_response_csv/wave4_response_label.csv"
 SAMPLE = DATA / "prepro/twin2k_500/sample.json"
 OUT = ROOT / "outputs/benchmark4"
 
-sys.path.insert(0, str(ROOT / "experience/01/src"))
+sys.path.insert(0, str(ROOT / "src"))
 from popbench.evaluate.options import code_purchase, YES_OPTION, NO_OPTION  # noqa: E402
 BOOK = {NO_OPTION: 0, YES_OPTION: 1}
-KNOWN = ["01:gemini-3.8-flash", "01:claude-opus-5-5", "01:gemini-3.5-flash",
-         "01:gemini-3.5-flash-lite", "01:gpt-5.6-sol", "01:deepseek-v4-flash",
-         "01:MiniMax-M3.1-Flash", "01:deepseek-flash",
-         "10:gemini-3.8-flash__dual-path", "10:deepseek-flash__dual-path",
-         "11:deepseek-flash__dual-path-T0", "12:deepseek-flash__dual-path-P0"]
 
 
 def _fisher_ci(r, n, z=1.959963985):
@@ -157,9 +152,9 @@ def load_gold(items):
 
 
 def load_model(exp, storage, items):
-    path = ROOT / f"experience/{exp}/output/responses/{storage}/twin2k_500/responses.jsonl"
+    path = REPO / f"experience/{exp}/output/responses/{storage}/twin2k_500/responses.jsonl"
     if not path.is_file():
-        path = ROOT / f"experience/{exp}/output/responses/{storage}/responses.jsonl"
+        path = REPO / f"experience/{exp}/output/responses/{storage}/responses.jsonl"
     if not path.is_file():
         return {}
     model = {}
@@ -356,210 +351,3 @@ def _yes_label(items, cols):
     return labels or {items[cols[0]]["options"][0]}
 
 
-def noise_floor(items, gold, pids, cls, B=200, seed=42):
-    """Noise floor: item-split halves -> D2 split-half reliability; person-split halves -> D3/D4 sampling noise."""
-    rng = np.random.default_rng(seed)
-    cols = [c for c, m in items.items() if m["cls"] == cls]
-    cols = [c for c in cols if any((p, c) in gold for p in pids)]
-    rs, tvds, kss = [], [], []
-    pids = list(pids)
-    for _ in range(B):
-        perm = rng.permutation(len(cols))
-        ca = set(cols[i] for i in perm[: len(cols) // 2])
-        cb = set(cols[i] for i in perm[len(cols) // 2:])
-        ga = {k: v for k, v in gold.items() if k[1] in ca}
-        gb = {k: v for k, v in gold.items() if k[1] in cb}
-        ra = compute(items, ga, ga, pids, cls)
-        rb = compute(items, gb, gb, pids, cls)
-        if ra and rb and ra["_scalars"][0] and rb["_scalars"][0]:
-            rr = _pearson(ra["_scalars"][1], rb["_scalars"][1])
-            if rr is not None:
-                rs.append(rr)
-        pp = rng.permutation(len(pids))
-        pa = [pids[i] for i in pp[: len(pids) // 2]]
-        pb = [pids[i] for i in pp[len(pids) // 2:]]
-        gpa = {k: v for k, v in gold.items() if k[0] in set(pa)}
-        gpb = {k: v for k, v in gold.items() if k[0] in set(pb)}
-        sa = compute(items, gpa, gpa, pa, cls)
-        sb = compute(items, gpb, gpb, pb, cls)
-        if sa and sb and sa["_shares"] and sb["_shares"]:
-            tv = [_tvd(sa["_shares"][c], sb["_shares"][c])
-                  for c in sa["_shares"] if c in sb["_shares"]]
-            if tv:
-                tvds.append(float(np.mean(tv)))
-            if sa["_scalars"][0] and sb["_scalars"][0]:
-                kss.append(_ks(sa["_scalars"][1], sb["_scalars"][1]))
-    def ci(a):
-        if not a:
-            return None, None
-        return float(np.percentile(a, 2.5)), float(np.percentile(a, 97.5))
-    return {"B": B, "seed": seed, "method": "item-split(D2)+person-split(D3/D4)",
-            "D2_r_ci": ci(rs), "D3_tvd_ci": ci(tvds), "D4_ks_ci": ci(kss)}
-
-
-def retest_anchor(items, gold13, gold4, pids, B=1000, seed=42):
-    """Human retest anchor (wave1_3 vs wave4) on binary items; vectorized bootstrap."""
-    cols = [c for c, m in items.items() if m["cls"] == "B"]
-    cols = [c for c in cols if any((p, c) in gold13 and (p, c) in gold4 for p in pids)]
-    P, C = len(pids), len(cols)
-    pidx = {p: i for i, p in enumerate(pids)}
-    cidx = {c: j for j, c in enumerate(cols)}
-    M13 = np.full((P, C), np.nan)
-    M4 = np.full((P, C), np.nan)
-    for (p, c), v in gold13.items():
-        if c in cidx and p in pidx:
-            code = code_purchase(v, BOOK)
-            if code is not None:
-                M13[pidx[p], cidx[c]] = code
-    for (p, c), v in gold4.items():
-        if c in cidx and p in pidx:
-            code = code_purchase(v, BOOK)
-            if code is not None:
-                M4[pidx[p], cidx[c]] = code
-    both = ~np.isnan(M13) & ~np.isnan(M4)
-    keep = both.sum(axis=0) >= 0.9 * P
-    M13, M4, both = M13[:, keep], M4[:, keep], both[:, keep]
-    acc = float(np.mean(M13[both] == M4[both])) if both.any() else None
-    rows = both.all(axis=1)
-    r13 = np.nanmean(np.where(both, M13, np.nan), axis=1)
-    r4 = np.nanmean(np.where(both, M4, np.nan), axis=1)
-    r = _pearson(r4[rows], r13[rows])
-    rng = np.random.default_rng(seed)
-    accs, rs = [], []
-    for _ in range(B):
-        s = rng.integers(0, P, P)
-        b = both[s]
-        if b.any():
-            accs.append(float(np.mean(M13[s][b] == M4[s][b])))
-        rw = rows[s]
-        if rw.sum() >= 4:
-            rr = _pearson(r4[s][rw], r13[s][rw])
-            if rr is not None:
-                rs.append(rr)
-    def ci(a):
-        return (float(np.percentile(a, 2.5)), float(np.percentile(a, 97.5))) if a else None
-    return {"D1_acc": acc, "D1_acc_ci": ci(accs), "D2_r": r, "D2_r_ci": ci(rs),
-            "B": B, "seed": seed, "method": "human-retest-wave13-vs-wave4"}
-
-
-def gate(res, anchor, cls):
-    if res is None:
-        return {"pass": None, "reason": "no model data"}
-    d1p = d2p = None
-    if cls == "B" and anchor.get("D1_acc_ci"):
-        d1p = res["D1"]["micro"] >= anchor["D1_acc_ci"][0]
-    if anchor.get("D2_r_ci"):
-        d2p = (res["D2"]["pearson"] is not None
-               and res["D2"]["pearson"] >= anchor["D2_r_ci"][0]
-               and (res["D2"]["ci_low"] or 0) > 0)
-    if d1p is None:
-        return {"pass": d2p, "d1": "N/A(no anchor)", "d2": d2p}
-    return {"pass": bool(d1p and d2p), "d1": d1p, "d2": d2p}
-
-
-def main():
-    ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--storages", nargs="*", default=None, help="exp:storage pairs")
-    ap.add_argument("--all-known", action="store_true")
-    ap.add_argument("--bootstrap", type=int, default=1000)
-    ap.add_argument("--selfcheck", action="store_true")
-    ap.add_argument("--reanchor", action="store_true")
-    ap.add_argument("--out", default=str(OUT))
-    args = ap.parse_args()
-    storages = args.storages or (KNOWN if args.all_known else KNOWN[:1])
-    items = load_catalog()
-    gold = load_gold(items)
-    pids = json.loads(SAMPLE.read_text(encoding="utf-8"))["subject_ids"]
-    out = Path(args.out)
-    out.mkdir(parents=True, exist_ok=True)
-    # anchors
-    apath = out / "anchors.json"
-    if apath.is_file() and not args.reanchor:
-        anchors = json.loads(apath.read_text(encoding="utf-8"))
-    else:
-        anchors = {}
-    if "B" not in anchors:
-        g13 = {}
-        with W13.open(newline="", encoding="utf-8") as f:
-            for row in csv.DictReader(f):
-                for c, v in row.items():
-                    if c in items and v and str(v).strip():
-                        g13[(str(row["pid"]), c)] = str(v).strip()
-        g4 = {}
-        with W4.open(newline="", encoding="utf-8") as f:
-            for row in csv.DictReader(f):
-                for c, v in row.items():
-                    if c in items and v and str(v).strip():
-                        g4[(str(row["pid"]), c)] = str(v).strip()
-        anchors["B"] = retest_anchor(items, g13, g4, pids)
-    for cls in ("N", "O"):
-        if cls not in anchors:
-            anchors[cls] = noise_floor(items, gold, pids, cls, B=args.bootstrap)
-    apath.write_text(json.dumps(anchors, ensure_ascii=False, indent=1), encoding="utf-8")
-    rows = []
-    for spec in storages:
-        exp, storage = spec.split(":", 1)
-        model = load_model(exp, storage, items)
-        prof = {"exp": exp, "storage": storage}
-        for cls in ("B", "N", "O"):
-            res = compute(items, gold, model, pids, cls)
-            if res is None:
-                prof[cls] = None
-                continue
-            scal = res.pop("_scalars")
-            res.pop("_pairs")
-            res.pop("_cols")
-            res["gate"] = gate(res, anchors.get(cls, {}), cls)
-            prof[cls] = res
-        (out / f"profile__{exp}__{storage}.json").write_text(
-            json.dumps(prof, ensure_ascii=False, indent=1), encoding="utf-8")
-        b = prof.get("B")
-        if b:
-            rows.append({"exp": exp, "storage": storage,
-                         "D1_micro": b["D1"]["micro"], "D2_r": b["D2"]["pearson"],
-                         "D3_tvd": b["D3"]["mean_tvd"], "D3_top1": b["D3"]["mean_top1"],
-                         "D4_sd": b["D4"]["sd_ratio"], "D4_ks": b["D4"]["ks"],
-                         "gate": b["gate"]["pass"]})
-            print(f"{exp}:{storage:36s} D1={b['D1']['micro']:.4f} D2r={b['D2']['pearson']:.4f} "
-                  f"D3tvd={b['D3']['mean_tvd']:.4f} D4sd={b['D4']['sd_ratio']:.3f} "
-                  f"gate={b['gate']['pass']}")
-        else:
-            print(f"{exp}:{storage:36s} B: no model data")
-    if rows:
-        with (out / "summary.csv").open("w", newline="", encoding="utf-8") as f:
-            w = csv.DictWriter(f, fieldnames=list(rows[0]))
-            w.writeheader()
-            w.writerows(rows)
-    if args.selfcheck:
-        sys.path.insert(0, str(ROOT / "experience/01/src"))
-        from popbench.evaluate.person import score_pricing_persons
-        outcomes = [json.loads(l) for l in
-                    (DATA / "prepro/outcomes/twin2k_500/outcomes.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
-        for spec in storages:
-            exp, storage = spec.split(":", 1)
-            path = ROOT / f"experience/{exp}/output/responses/{storage}/twin2k_500/responses.jsonl"
-            if not path.is_file():
-                continue
-            resp = [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()]
-            for r in resp:
-                if isinstance(r.get("buy"), int):
-                    r["answer"] = YES_OPTION if r["buy"] == 1 else NO_OPTION
-            pp = score_pricing_persons(resp, outcomes)
-            prof = json.loads((out / f"profile__{exp}__{storage}.json").read_text(encoding="utf-8"))
-            b = prof.get("B")
-            if not b or not pp:
-                continue
-            pr = (pp.get("cross_person_pearson") or {}).get("value")
-            ps = (pp.get("sd_ratio") or {}).get("value")
-            if pr is None or ps is None or b["D2"]["pearson"] is None:
-                print(f"selfcheck {exp}:{storage} skip (None)")
-                continue
-            dr = abs(b["D2"]["pearson"] - pr)
-            ds = abs(b["D4"]["sd_ratio"] - ps)
-            print(f"selfcheck {exp}:{storage} dR={dr:.2e} dSD={ds:.2e} "
-                  f"{'OK' if dr < 1e-9 and ds < 1e-9 else 'DIFF'}")
-    print("out:", out)
-
-
-if __name__ == "__main__":
-    main()
