@@ -1,0 +1,2626 @@
+{
+ "exp": "14",
+ "storage": "gemini-3.5-flash",
+ "B": {
+  "D1": {
+   "micro": 0.5386617669575869,
+   "macro": 0.5383079432376491,
+   "n_pairs": 6531,
+   "n_persons": 93
+  },
+  "D2": {
+   "pearson": null,
+   "ci_low": null,
+   "ci_high": null,
+   "n": 0,
+   "spearman": null
+  },
+  "D3": {
+   "mean_tvd": 0.10740392812866635,
+   "mean_top1": 0.7333333333333333,
+   "n_items": 75
+  },
+  "D4": {
+   "sd_ratio": null,
+   "ks": null,
+   "energy_over_human_sd": null
+  },
+  "_shares": {
+   "QID279": {
+    "1": 1.0
+   },
+   "QID271": {
+    "1": 1.0
+   },
+   "QID272": {
+    "1": 1.0
+   },
+   "QID273": {
+    "0": 1.0
+   },
+   "QID274": {
+    "0": 1.0
+   },
+   "QID275": {
+    "1": 1.0
+   },
+   "QID276": {
+    "0": 1.0
+   },
+   "QID277": {
+    "0": 1.0
+   },
+   "QID225": {
+    "2": 1.0
+   },
+   "QID226": {
+    "2": 1.0
+   },
+   "QID227": {
+    "2": 1.0
+   },
+   "QID228": {
+    "2": 1.0
+   },
+   "QID229": {
+    "2": 1.0
+   },
+   "QID230": {
+    "2": 1.0
+   },
+   "QID149": {
+    "2": 1.0
+   },
+   "QID150": {
+    "2": 1.0
+   },
+   "QID151": {
+    "2": 1.0
+   },
+   "QID152": {
+    "2": 1.0
+   },
+   "QID36": {
+    "2": 1.0
+   },
+   "QID39": {
+    "2": 1.0
+   },
+   "QID42": {
+    "2": 1.0
+   },
+   "QID217": {
+    "1": 1.0
+   },
+   "QID218": {
+    "1": 1.0
+   },
+   "QID219": {
+    "1": 1.0
+   },
+   "QID220": {
+    "1": 1.0
+   },
+   "QID148": {
+    "0": 1.0
+   },
+   "QID165": {
+    "2": 1.0
+   },
+   "QID169": {
+    "2": 1.0
+   },
+   "QID184": {
+    "0": 1.0
+   },
+   "QID192": {
+    "2": 1.0
+   },
+   "QID196": {
+    "2": 1.0
+   },
+   "QID9_1": {
+    "1": 0.4318181818181818,
+    "0": 0.5681818181818182
+   },
+   "QID9_2": {
+    "1": 0.5168539325842697,
+    "0": 0.48314606741573035
+   },
+   "QID9_3": {
+    "0": 0.5730337078651685,
+    "1": 0.42696629213483145
+   },
+   "QID9_4": {
+    "0": 0.4044943820224719,
+    "1": 0.5955056179775281
+   },
+   "QID9_5": {
+    "1": 0.4943820224719101,
+    "0": 0.5056179775280899
+   },
+   "QID9_6": {
+    "1": 0.5393258426966292,
+    "0": 0.4606741573033708
+   },
+   "QID9_7": {
+    "0": 0.4606741573033708,
+    "1": 0.5393258426966292
+   },
+   "QID9_8": {
+    "0": 0.39325842696629215,
+    "1": 0.6067415730337079
+   },
+   "QID9_9": {
+    "1": 0.5,
+    "0": 0.5
+   },
+   "QID9_10": {
+    "0": 0.33707865168539325,
+    "1": 0.6629213483146067
+   },
+   "QID9_11": {
+    "1": 0.5280898876404494,
+    "0": 0.47191011235955055
+   },
+   "QID9_12": {
+    "0": 0.5909090909090909,
+    "1": 0.4090909090909091
+   },
+   "QID9_13": {
+    "0": 0.5111111111111111,
+    "1": 0.4888888888888889
+   },
+   "QID9_14": {
+    "1": 0.5222222222222223,
+    "0": 0.4777777777777778
+   },
+   "QID9_15": {
+    "1": 0.47191011235955055,
+    "0": 0.5280898876404494
+   },
+   "QID9_16": {
+    "1": 0.5444444444444444,
+    "0": 0.45555555555555555
+   },
+   "QID9_17": {
+    "1": 0.6021505376344086,
+    "0": 0.3978494623655914
+   },
+   "QID9_18": {
+    "0": 0.5053763440860215,
+    "1": 0.4946236559139785
+   },
+   "QID9_19": {
+    "0": 0.5376344086021505,
+    "1": 0.46236559139784944
+   },
+   "QID9_20": {
+    "0": 0.5161290322580645,
+    "1": 0.4838709677419355
+   },
+   "QID9_21": {
+    "1": 0.5483870967741935,
+    "0": 0.45161290322580644
+   },
+   "QID9_22": {
+    "1": 0.4838709677419355,
+    "0": 0.5161290322580645
+   },
+   "QID9_23": {
+    "0": 0.5483870967741935,
+    "1": 0.45161290322580644
+   },
+   "QID9_24": {
+    "1": 0.5268817204301075,
+    "0": 0.4731182795698925
+   },
+   "QID9_25": {
+    "0": 0.5161290322580645,
+    "1": 0.4838709677419355
+   },
+   "QID9_26": {
+    "0": 0.4782608695652174,
+    "1": 0.5217391304347826
+   },
+   "QID9_27": {
+    "0": 0.5268817204301075,
+    "1": 0.4731182795698925
+   },
+   "QID9_28": {
+    "1": 0.43478260869565216,
+    "0": 0.5652173913043478
+   },
+   "QID9_29": {
+    "0": 0.5483870967741935,
+    "1": 0.45161290322580644
+   },
+   "QID9_30": {
+    "0": 0.5161290322580645,
+    "1": 0.4838709677419355
+   },
+   "QID9_31": {
+    "1": 0.5384615384615384,
+    "0": 0.46153846153846156
+   },
+   "QID9_32": {
+    "0": 0.44086021505376344,
+    "1": 0.5591397849462365
+   },
+   "QID9_33": {
+    "1": 0.5384615384615384,
+    "0": 0.46153846153846156
+   },
+   "QID9_34": {
+    "0": 0.532608695652174,
+    "1": 0.4673913043478261
+   },
+   "QID9_35": {
+    "0": 0.46236559139784944,
+    "1": 0.5376344086021505
+   },
+   "QID9_36": {
+    "1": 0.44086021505376344,
+    "0": 0.5591397849462365
+   },
+   "QID9_37": {
+    "1": 0.5483870967741935,
+    "0": 0.45161290322580644
+   },
+   "QID9_38": {
+    "1": 0.4946236559139785,
+    "0": 0.5053763440860215
+   },
+   "QID9_39": {
+    "0": 0.6021505376344086,
+    "1": 0.3978494623655914
+   },
+   "QID9_40": {
+    "0": 0.44086021505376344,
+    "1": 0.5591397849462365
+   },
+   "QID163": {
+    "2": 1.0
+   },
+   "QID167": {
+    "2": 1.0
+   },
+   "QID183": {
+    "1": 0.8409090909090909,
+    "0": 0.1590909090909091
+   },
+   "QID193": {
+    "2": 1.0
+   }
+  },
+  "gate": {
+   "pass": false,
+   "d1": false,
+   "d2": false
+  }
+ },
+ "N": {
+  "D1": {
+   "micro": 0.5329292929292929,
+   "macro": 0.5327569695612551,
+   "n_pairs": 4950,
+   "n_persons": 93
+  },
+  "D2": {
+   "pearson": 0.8943071780132366,
+   "ci_low": 0.844436456164698,
+   "ci_high": 0.9288073910345042,
+   "n": 93,
+   "spearman": 0.8888747886285459
+  },
+  "D3": {
+   "mean_tvd": 0.38165919026574735,
+   "mean_top1": 0.7538461538461538,
+   "n_items": 65
+  },
+  "D4": {
+   "sd_ratio": 0.8944306595377913,
+   "ks": 0.20430107526881724,
+   "energy_over_human_sd": 0.10256307935859776
+  },
+  "_shares": {
+   "QID56": {
+    "A": 0.16853932584269662,
+    "D": 0.8314606741573034
+   },
+   "QID57": {
+    "C": 1.0
+   },
+   "QID58": {
+    "D": 0.8314606741573034,
+    "A": 0.16853932584269662
+   },
+   "QID59": {
+    "F": 0.29213483146067415,
+    "D": 0.6292134831460674,
+    "G": 0.07865168539325842
+   },
+   "QID60": {
+    "G": 0.10975609756097561,
+    "E": 0.012195121951219513,
+    "D": 0.6219512195121951,
+    "A": 0.14634146341463414,
+    "F": 0.036585365853658534,
+    "B": 0.06097560975609756,
+    "C": 0.012195121951219513
+   },
+   "QID61": {
+    "A": 0.9887640449438202,
+    "E": 0.011235955056179775
+   },
+   "QID63": {
+    "acquiesce": 1.0
+   },
+   "QID64": {
+    "appropriate": 1.0
+   },
+   "QID65": {
+    "beseech": 1.0
+   },
+   "QID66": {
+    "stealthy": 1.0
+   },
+   "QID67": {
+    "sagacious": 1.0
+   },
+   "QID68": {
+    "crave": 1.0
+   },
+   "QID69": {
+    "vacilate": 1.0
+   },
+   "QID70": {
+    "slothful": 1.0
+   },
+   "QID71": {
+    "incongruity": 1.0
+   },
+   "QID72": {
+    "destitute": 1.0
+   },
+   "QID74": {
+    "famished": 1.0
+   },
+   "QID75": {
+    "recalcitrant": 1.0
+   },
+   "QID76": {
+    "gregarious": 1.0
+   },
+   "QID77": {
+    "adore": 1.0
+   },
+   "QID78": {
+    "taciturn": 1.0
+   },
+   "QID79": {
+    "abundance": 1.0
+   },
+   "QID81": {
+    "emaciated": 1.0
+   },
+   "QID82": {
+    "irrelevant": 1.0
+   },
+   "QID83": {
+    "profound": 1.0
+   },
+   "QID80": {
+    "incessant": 1.0
+   },
+   "QID278": {
+    "that it is certain that the glock is a YOF": 1.0
+   },
+   "QID268": {
+    "that it is not certain whether the glock is a YOF or not": 1.0
+   },
+   "QID269": {
+    "that it is not certain whether the koy is a XAR or not": 1.0
+   },
+   "QID270": {
+    "that it is certain that the koy is not a XAR": 1.0
+   },
+   "QID224": {
+    "$3 for myself, $2 to the other person.": 0.989247311827957,
+    "$2 for myself, $3 to the other person.": 0.010752688172043012
+   },
+   "QID37": {
+    "Less than today with the money in this account": 1.0
+   },
+   "QID38": {
+    "Stocks": 1.0
+   },
+   "QID40": {
+    "Decreases": 1.0
+   },
+   "QID41": {
+    "Stocks": 1.0
+   },
+   "QID117": {
+    "I would keep $2 for myself and send $3 to the other person.": 0.5161290322580645,
+    "I would keep $0 for myself and send $5 to the other person.": 0.07526881720430108,
+    "I would keep $3 for myself and send $2 to the other person.": 0.40860215053763443
+   },
+   "QID118": {
+    "I would keep $7 for myself and send $8 to the other person.": 0.43010752688172044,
+    "I would keep $5 for myself and send $10 to the other person.": 0.03225806451612903,
+    "I would keep $8 for myself and send $7 to the other person.": 0.44086021505376344,
+    "I would keep $10 for myself and send $5 to the other person.": 0.08602150537634409,
+    "I would keep $9 for myself and send $6 to the other person.": 0.010752688172043012
+   },
+   "QID119": {
+    "I would keep $6 for myself and send $6 to the other person.": 0.8279569892473119,
+    "I would keep $4 for myself and send $8 to the other person.": 0.021505376344086023,
+    "I would keep $7 for myself and send $5 to the other person.": 0.06451612903225806,
+    "I would keep $8 for myself and send $4 to the other person.": 0.08602150537634409
+   },
+   "QID120": {
+    "I would keep $5 for myself and send $4 to the other person.": 0.7311827956989247,
+    "I would keep $3 for myself and send $6 to the other person.": 0.021505376344086023,
+    "I would keep $6 for myself and send $3 to the other person.": 0.0967741935483871,
+    "I would keep $4 for myself and send $5 to the other person.": 0.15053763440860216
+   },
+   "QID121": {
+    "I would keep $3 for myself and send $3 to the other person.": 0.6304347826086957,
+    "I would keep $4 for myself and send $2 to the other person.": 0.33695652173913043,
+    "I would keep $2 for myself and send $4 to the other person.": 0.021739130434782608,
+    "I would keep $5 for myself and send $1 to the other person.": 0.010869565217391304
+   },
+   "QID122": {
+    "I would keep $2 for myself and send $1 to the other person.": 0.7849462365591398,
+    "I would keep $1 for myself and send $2 to the other person.": 0.16129032258064516,
+    "I would keep $3 for myself and send $0 to the other person.": 0.053763440860215055
+   },
+   "QID31": {
+    "About the same or neither 6": 0.5714285714285714,
+    "4": 0.32967032967032966,
+    "3": 0.08791208791208792,
+    "5": 0.01098901098901099
+   },
+   "QID32": {
+    "Rarely": 0.7472527472527473,
+    "Sometimes": 0.25274725274725274
+   },
+   "QID33": {
+    "Sometimes": 0.5274725274725275,
+    "Rarely": 0.4725274725274725
+   },
+   "QID34": {
+    "About the same or neither 3": 0.5384615384615384,
+    "4": 0.43956043956043955,
+    "2": 0.02197802197802198
+   },
+   "QID231": {
+    "$3 for myself, $2 to the other person.": 0.956989247311828,
+    "$2 for myself, $3 to the other person.": 0.021505376344086023,
+    "$5 for myself, $0 to the other person.": 0.021505376344086023
+   },
+   "QID158": {
+    "I favor program B": 0.9803921568627451,
+    "I slightly favor program B": 0.0196078431372549
+   },
+   "QID161": {
+    "Correct, all things considered": 0.9761904761904762,
+    "Correct, but the opposite would be reasonable too": 0.023809523809523808
+   },
+   "QID171": {
+    "Disagree strongly": 0.7857142857142857,
+    "Disagree a little": 0.21428571428571427
+   },
+   "QID174": {
+    "Agree a little": 0.42857142857142855,
+    "Agree strongly": 0.32142857142857145,
+    "Neither agree nor disagree": 0.07142857142857142,
+    "Disagree a little": 0.17857142857142858
+   },
+   "QID177": {
+    "likely": 0.6428571428571429,
+    "somewhat likely": 0.25,
+    "very likely": 0.10714285714285714
+   },
+   "QID191": {
+    "$1,000": 0.8275862068965517,
+    "$100": 0.1724137931034483
+   },
+   "QID195": {
+    "yes": 0.08163265306122448,
+    "probably yes": 0.5102040816326531,
+    "probably no": 0.30612244897959184,
+    "no": 0.10204081632653061
+   },
+   "QID291": {
+    "I would definitely take the vaccine. I would thus accept the 5% chance of dying from the weaker flu in the vaccine.": 0.5416666666666666,
+    "I would probably take the vaccine. I would thus accept the 5% chance of dying from the weaker flu in the vaccine": 0.4444444444444444,
+    "I would probably not take the vaccine. I would thus accept the 10% chance of dying from this flu.": 0.013888888888888888
+   },
+   "QID162": {
+    "Correct, all things considered": 0.9607843137254902,
+    "Correct, but the opposite would be reasonable too": 0.0196078431372549,
+    "Clearly correct, an excellent decision": 0.0196078431372549
+   },
+   "QID190": {
+    "$100,000": 0.05555555555555555,
+    "$5,000,000 or more": 0.9444444444444444
+   },
+   "QID194": {
+    "probably yes": 0.6363636363636364,
+    "probably no": 0.29545454545454547,
+    "definitely no": 0.045454545454545456,
+    "no": 0.022727272727272728
+   },
+   "QID157": {
+    "I favor program A": 1.0
+   },
+   "QID172": {
+    "Agree strongly": 0.96875,
+    "Agree a little": 0.03125
+   },
+   "QID175": {
+    "Agree a little": 0.59375,
+    "Agree strongly": 0.1875,
+    "Disagree strongly": 0.1875,
+    "Disagree a little": 0.03125
+   },
+   "QID178": {
+    "likely": 0.5625,
+    "very likely": 0.34375,
+    "somewhat likely": 0.09375
+   },
+   "QID173": {
+    "Agree strongly": 0.45454545454545453,
+    "Agree a little": 0.5454545454545454
+   },
+   "QID176": {
+    "Agree a little": 0.3939393939393939,
+    "Disagree a little": 0.3939393939393939,
+    "Agree strongly": 0.12121212121212122,
+    "Disagree strongly": 0.09090909090909091
+   },
+   "QID179": {
+    "likely": 0.6060606060606061,
+    "very likely": 0.18181818181818182,
+    "somewhat likely": 0.15151515151515152,
+    "somewhat unlikely": 0.06060606060606061
+   },
+   "QID189": {
+    "$10,000": 1.0
+   }
+  },
+  "gate": {
+   "pass": true,
+   "d1": "N/A(no anchor)",
+   "d2": true
+  }
+ },
+ "O": {
+  "D1": {
+   "micro": 0.5031540424712284,
+   "macro": 0.5033389704235941,
+   "n_pairs": 41534,
+   "n_persons": 93,
+   "one_minus_mae_over_span": 0.8277908113391984,
+   "tol1_micro": 0.8272740405450956
+  },
+  "D2": {
+   "pearson": 0.1263951733914149,
+   "ci_low": -0.07935634631622379,
+   "ci_high": 0.3218173754222535,
+   "n": 93,
+   "spearman": 0.08722834399914604
+  },
+  "D3": {
+   "mean_tvd": 0.30559463426839817,
+   "mean_top1": 0.6869565217391305,
+   "n_items": 460
+  },
+  "D4": {
+   "sd_ratio": 0.32091512526234206,
+   "ks": 0.3655913978494624,
+   "energy_over_human_sd": 0.25426125758106044
+  },
+  "_shares": {
+   "QID25_1": {
+    "Disagree a little": 0.26881720430107525,
+    "Agree a little": 0.6236559139784946,
+    "Neither agree nor disagree": 0.10752688172043011
+   },
+   "QID25_2": {
+    "Disagree a little": 0.989247311827957,
+    "Neither agree nor disagree": 0.010752688172043012
+   },
+   "QID25_3": {
+    "Agree strongly": 0.7741935483870968,
+    "Agree a little": 0.22580645161290322
+   },
+   "QID25_4": {
+    "Disagree a little": 0.4838709677419355,
+    "Agree a little": 0.17204301075268819,
+    "Disagree strongly": 0.3010752688172043,
+    "Neither agree nor disagree": 0.043010752688172046
+   },
+   "QID25_5": {
+    "Agree strongly": 0.24731182795698925,
+    "Agree a little": 0.7204301075268817,
+    "Neither agree nor disagree": 0.03225806451612903
+   },
+   "QID25_6": {
+    "Agree a little": 0.40860215053763443,
+    "Disagree a little": 0.45161290322580644,
+    "Neither agree nor disagree": 0.13978494623655913
+   },
+   "QID25_7": {
+    "Agree a little": 0.3225806451612903,
+    "Agree strongly": 0.6774193548387096
+   },
+   "QID25_8": {
+    "Disagree a little": 0.6451612903225806,
+    "Disagree strongly": 0.3333333333333333,
+    "Agree a little": 0.021505376344086023
+   },
+   "QID25_9": {
+    "Agree a little": 0.6559139784946236,
+    "Disagree a little": 0.15053763440860216,
+    "Agree strongly": 0.17204301075268819,
+    "Neither agree nor disagree": 0.021505376344086023
+   },
+   "QID25_10": {
+    "Agree strongly": 0.6559139784946236,
+    "Agree a little": 0.34408602150537637
+   },
+   "QID25_11": {
+    "Neither agree nor disagree": 0.22580645161290322,
+    "Agree a little": 0.6989247311827957,
+    "Disagree a little": 0.07526881720430108
+   },
+   "QID25_12": {
+    "Disagree strongly": 1.0
+   },
+   "QID25_13": {
+    "Agree strongly": 0.946236559139785,
+    "Agree a little": 0.053763440860215055
+   },
+   "QID25_14": {
+    "Disagree a little": 0.7204301075268817,
+    "Agree a little": 0.27956989247311825
+   },
+   "QID25_15": {
+    "Agree strongly": 0.26881720430107525,
+    "Agree a little": 0.6129032258064516,
+    "Neither agree nor disagree": 0.11827956989247312
+   },
+   "QID25_16": {
+    "Agree a little": 0.7204301075268817,
+    "Disagree a little": 0.053763440860215055,
+    "Neither agree nor disagree": 0.22580645161290322
+   },
+   "QID25_17": {
+    "Agree a little": 0.6129032258064516,
+    "Agree strongly": 0.3870967741935484
+   },
+   "QID25_18": {
+    "Disagree a little": 0.6559139784946236,
+    "Neither agree nor disagree": 0.010752688172043012,
+    "Agree a little": 0.06451612903225806,
+    "Disagree strongly": 0.26881720430107525
+   },
+   "QID25_19": {
+    "Disagree a little": 0.5053763440860215,
+    "Agree a little": 0.40860215053763443,
+    "Agree strongly": 0.043010752688172046,
+    "Neither agree nor disagree": 0.021505376344086023,
+    "Disagree strongly": 0.021505376344086023
+   },
+   "QID25_20": {
+    "Agree strongly": 0.3978494623655914,
+    "Agree a little": 0.5483870967741935,
+    "Neither agree nor disagree": 0.043010752688172046,
+    "Disagree a little": 0.010752688172043012
+   },
+   "QID25_21": {
+    "Agree a little": 0.40860215053763443,
+    "Disagree a little": 0.4838709677419355,
+    "Neither agree nor disagree": 0.10752688172043011
+   },
+   "QID25_22": {
+    "Agree a little": 0.7849462365591398,
+    "Agree strongly": 0.20430107526881722,
+    "Neither agree nor disagree": 0.010752688172043012
+   },
+   "QID25_23": {
+    "Disagree strongly": 0.6021505376344086,
+    "Disagree a little": 0.3763440860215054,
+    "Agree a little": 0.021505376344086023
+   },
+   "QID25_24": {
+    "Agree a little": 0.4946236559139785,
+    "Disagree a little": 0.12903225806451613,
+    "Agree strongly": 0.34408602150537637,
+    "Neither agree nor disagree": 0.03225806451612903
+   },
+   "QID25_25": {
+    "Agree strongly": 0.16129032258064516,
+    "Agree a little": 0.7634408602150538,
+    "Neither agree nor disagree": 0.06451612903225806,
+    "Disagree a little": 0.010752688172043012
+   },
+   "QID25_26": {
+    "Agree a little": 0.6989247311827957,
+    "Disagree a little": 0.08602150537634409,
+    "Neither agree nor disagree": 0.1827956989247312,
+    "Agree strongly": 0.03225806451612903
+   },
+   "QID25_27": {
+    "Disagree a little": 0.3655913978494624,
+    "Disagree strongly": 0.6236559139784946,
+    "Neither agree nor disagree": 0.010752688172043012
+   },
+   "QID25_28": {
+    "Agree strongly": 0.7634408602150538,
+    "Agree a little": 0.23655913978494625
+   },
+   "QID25_29": {
+    "Disagree a little": 0.6666666666666666,
+    "Agree a little": 0.21505376344086022,
+    "Agree strongly": 0.021505376344086023,
+    "Disagree strongly": 0.0967741935483871
+   },
+   "QID25_30": {
+    "Agree strongly": 0.3978494623655914,
+    "Agree a little": 0.3655913978494624,
+    "Disagree a little": 0.06451612903225806,
+    "Neither agree nor disagree": 0.17204301075268819
+   },
+   "QID25_31": {
+    "Agree a little": 0.41935483870967744,
+    "Disagree a little": 0.5591397849462365,
+    "Disagree strongly": 0.010752688172043012,
+    "Neither agree nor disagree": 0.010752688172043012
+   },
+   "QID25_32": {
+    "Agree strongly": 0.956989247311828,
+    "Agree a little": 0.043010752688172046
+   },
+   "QID25_33": {
+    "Agree strongly": 0.6989247311827957,
+    "Agree a little": 0.3010752688172043
+   },
+   "QID25_34": {
+    "Agree a little": 0.5698924731182796,
+    "Disagree a little": 0.12903225806451613,
+    "Agree strongly": 0.26881720430107525,
+    "Neither agree nor disagree": 0.03225806451612903
+   },
+   "QID25_35": {
+    "Disagree strongly": 0.13978494623655913,
+    "Disagree a little": 0.5053763440860215,
+    "Neither agree nor disagree": 0.13978494623655913,
+    "Agree a little": 0.21505376344086022
+   },
+   "QID25_36": {
+    "Disagree a little": 0.23655913978494625,
+    "Agree a little": 0.6451612903225806,
+    "Neither agree nor disagree": 0.10752688172043011,
+    "Agree strongly": 0.010752688172043012
+   },
+   "QID25_37": {
+    "Disagree strongly": 0.9032258064516129,
+    "Disagree a little": 0.0967741935483871
+   },
+   "QID25_38": {
+    "Agree strongly": 0.6989247311827957,
+    "Agree a little": 0.3010752688172043
+   },
+   "QID25_39": {
+    "Disagree a little": 0.4838709677419355,
+    "Agree a little": 0.17204301075268819,
+    "Disagree strongly": 0.3225806451612903,
+    "Agree strongly": 0.021505376344086023
+   },
+   "QID25_40": {
+    "Agree strongly": 0.5913978494623656,
+    "Agree a little": 0.3870967741935484,
+    "Neither agree nor disagree": 0.021505376344086023
+   },
+   "QID25_41": {
+    "Disagree strongly": 0.3978494623655914,
+    "Disagree a little": 0.3548387096774194,
+    "Agree a little": 0.22580645161290322,
+    "Neither agree nor disagree": 0.021505376344086023
+   },
+   "QID25_42": {
+    "Agree strongly": 0.946236559139785,
+    "Agree a little": 0.053763440860215055
+   },
+   "QID25_43": {
+    "Disagree a little": 0.6344086021505376,
+    "Agree a little": 0.13978494623655913,
+    "Disagree strongly": 0.1827956989247312,
+    "Neither agree nor disagree": 0.043010752688172046
+   },
+   "QID25_44": {
+    "Agree strongly": 0.15053763440860216,
+    "Agree a little": 0.4838709677419355,
+    "Neither agree nor disagree": 0.1827956989247312,
+    "Disagree a little": 0.17204301075268819,
+    "Disagree strongly": 0.010752688172043012
+   },
+   "QID26_1": {
+    "Agree a little": 0.5483870967741935,
+    "Agree strongly": 0.24731182795698925,
+    "Disagree a little": 0.10752688172043011,
+    "Neither agree nor disagree": 0.0967741935483871
+   },
+   "QID26_2": {
+    "Agree strongly": 0.4838709677419355,
+    "Agree a little": 0.5053763440860215,
+    "Neither agree nor disagree": 0.010752688172043012
+   },
+   "QID26_3": {
+    "Disagree strongly": 0.5376344086021505,
+    "Disagree a little": 0.45161290322580644,
+    "Agree a little": 0.010752688172043012
+   },
+   "QID26_4": {
+    "Disagree strongly": 0.43010752688172044,
+    "Disagree a little": 0.45161290322580644,
+    "Neither agree nor disagree": 0.043010752688172046,
+    "Agree a little": 0.07526881720430108
+   },
+   "QID26_5": {
+    "Disagree strongly": 0.4838709677419355,
+    "Disagree a little": 0.4946236559139785,
+    "Agree a little": 0.010752688172043012,
+    "Neither agree nor disagree": 0.010752688172043012
+   },
+   "QID26_6": {
+    "Agree a little": 0.4731182795698925,
+    "Neither agree nor disagree": 0.3548387096774194,
+    "Agree strongly": 0.10752688172043011,
+    "Disagree a little": 0.06451612903225806
+   },
+   "QID26_7": {
+    "Disagree a little": 0.4946236559139785,
+    "Neither agree nor disagree": 0.021505376344086023,
+    "Disagree strongly": 0.1827956989247312,
+    "Agree a little": 0.3010752688172043
+   },
+   "QID26_8": {
+    "Disagree a little": 0.3870967741935484,
+    "Agree a little": 0.40860215053763443,
+    "Neither agree nor disagree": 0.20430107526881722
+   },
+   "QID26_9": {
+    "Disagree a little": 0.4731182795698925,
+    "Agree a little": 0.5161290322580645,
+    "Neither agree nor disagree": 0.010752688172043012
+   },
+   "QID26_10": {
+    "Agree a little": 0.6344086021505376,
+    "Agree strongly": 0.21505376344086022,
+    "Neither agree nor disagree": 0.13978494623655913,
+    "Disagree a little": 0.010752688172043012
+   },
+   "QID26_11": {
+    "Agree strongly": 0.5483870967741935,
+    "Agree a little": 0.44086021505376344,
+    "Neither agree nor disagree": 0.010752688172043012
+   },
+   "QID26_12": {
+    "Disagree strongly": 0.4731182795698925,
+    "Disagree a little": 0.46236559139784944,
+    "Agree a little": 0.043010752688172046,
+    "Neither agree nor disagree": 0.021505376344086023
+   },
+   "QID26_13": {
+    "Agree a little": 0.5161290322580645,
+    "Neither agree nor disagree": 0.3548387096774194,
+    "Disagree a little": 0.12903225806451613
+   },
+   "QID26_14": {
+    "Agree strongly": 0.43478260869565216,
+    "Agree a little": 0.41304347826086957,
+    "Neither agree nor disagree": 0.14130434782608695,
+    "Disagree a little": 0.010869565217391304
+   },
+   "QID26_15": {
+    "Agree strongly": 0.42391304347826086,
+    "Agree a little": 0.391304347826087,
+    "Neither agree nor disagree": 0.15217391304347827,
+    "Disagree a little": 0.03260869565217391
+   },
+   "QID26_16": {
+    "Disagree a little": 0.3763440860215054,
+    "Neither agree nor disagree": 0.07526881720430108,
+    "Agree a little": 0.40860215053763443,
+    "Disagree strongly": 0.13978494623655913
+   },
+   "QID26_17": {
+    "Disagree strongly": 0.41935483870967744,
+    "Disagree a little": 0.34408602150537637,
+    "Agree a little": 0.23655913978494625
+   },
+   "QID26_18": {
+    "Agree strongly": 0.3655913978494624,
+    "Agree a little": 0.5268817204301075,
+    "Neither agree nor disagree": 0.08602150537634409,
+    "Disagree a little": 0.021505376344086023
+   },
+   "QID29_1": {
+    "3": 0.26881720430107525,
+    "4": 0.3763440860215054,
+    "Quite Important to me 5": 0.20430107526881722,
+    "6": 0.07526881720430108,
+    "7": 0.053763440860215055,
+    "2": 0.021505376344086023
+   },
+   "QID29_2": {
+    "Quite Important to me 5": 0.40860215053763443,
+    "6": 0.3225806451612903,
+    "7": 0.10752688172043011,
+    "4": 0.16129032258064516
+   },
+   "QID29_3": {
+    "7": 0.4731182795698925,
+    "8": 0.3655913978494624,
+    "Highly Important to me 9": 0.053763440860215055,
+    "Quite Important to me 5": 0.03225806451612903,
+    "6": 0.07526881720430108
+   },
+   "QID29_4": {
+    "4": 0.46236559139784944,
+    "6": 0.10752688172043011,
+    "3": 0.1935483870967742,
+    "Quite Important to me 5": 0.22580645161290322,
+    "7": 0.010752688172043012
+   },
+   "QID29_5": {
+    "8": 0.7634408602150538,
+    "Highly Important to me 9": 0.17204301075268819,
+    "7": 0.06451612903225806
+   },
+   "QID29_6": {
+    "7": 0.6989247311827957,
+    "8": 0.23655913978494625,
+    "6": 0.06451612903225806
+   },
+   "QID29_7": {
+    "7": 0.6021505376344086,
+    "8": 0.24731182795698925,
+    "6": 0.0967741935483871,
+    "Quite Important to me 5": 0.03225806451612903,
+    "4": 0.010752688172043012,
+    "Highly Important to me 9": 0.010752688172043012
+   },
+   "QID29_8": {
+    "6": 0.4891304347826087,
+    "7": 0.22826086956521738,
+    "4": 0.06521739130434782,
+    "Quite Important to me 5": 0.16304347826086957,
+    "8": 0.05434782608695652
+   },
+   "QID29_9": {
+    "8": 0.5108695652173914,
+    "7": 0.2391304347826087,
+    "Highly Important to me 9": 0.09782608695652174,
+    "6": 0.10869565217391304,
+    "4": 0.021739130434782608,
+    "Quite Important to me 5": 0.021739130434782608
+   },
+   "QID29_10": {
+    "Quite Important to me 5": 0.2903225806451613,
+    "7": 0.0967741935483871,
+    "6": 0.3333333333333333,
+    "3": 0.11827956989247312,
+    "4": 0.12903225806451613,
+    "8": 0.03225806451612903
+   },
+   "QID29_11": {
+    "7": 0.11827956989247312,
+    "8": 0.6344086021505376,
+    "Highly Important to me 9": 0.24731182795698925
+   },
+   "QID29_12": {
+    "6": 0.27956989247311825,
+    "7": 0.3763440860215054,
+    "8": 0.3225806451612903,
+    "Highly Important to me 9": 0.010752688172043012,
+    "Quite Important to me 5": 0.010752688172043012
+   },
+   "QID29_13": {
+    "2": 0.5698924731182796,
+    "3": 0.17204301075268819,
+    "Not Important to me 1": 0.24731182795698925,
+    "4": 0.010752688172043012
+   },
+   "QID29_14": {
+    "8": 0.5161290322580645,
+    "7": 0.3870967741935484,
+    "Quite Important to me 5": 0.021505376344086023,
+    "Highly Important to me 9": 0.03225806451612903,
+    "6": 0.043010752688172046
+   },
+   "QID29_15": {
+    "4": 0.3010752688172043,
+    "Quite Important to me 5": 0.1935483870967742,
+    "6": 0.07526881720430108,
+    "3": 0.34408602150537637,
+    "2": 0.03225806451612903,
+    "7": 0.053763440860215055
+   },
+   "QID29_16": {
+    "Highly Important to me 9": 0.7741935483870968,
+    "8": 0.22580645161290322
+   },
+   "QID29_17": {
+    "Highly Important to me 9": 0.5483870967741935,
+    "8": 0.3333333333333333,
+    "7": 0.07526881720430108,
+    "Quite Important to me 5": 0.021505376344086023,
+    "6": 0.021505376344086023
+   },
+   "QID29_18": {
+    "2": 0.23655913978494625,
+    "3": 0.5053763440860215,
+    "4": 0.1935483870967742,
+    "Quite Important to me 5": 0.06451612903225806
+   },
+   "QID29_19": {
+    "8": 0.7608695652173914,
+    "7": 0.21739130434782608,
+    "Highly Important to me 9": 0.010869565217391304,
+    "6": 0.010869565217391304
+   },
+   "QID29_20": {
+    "8": 0.4891304347826087,
+    "7": 0.391304347826087,
+    "6": 0.06521739130434782,
+    "Quite Important to me 5": 0.010869565217391304,
+    "Highly Important to me 9": 0.043478260869565216
+   },
+   "QID29_21": {
+    "Highly Important to me 9": 0.4946236559139785,
+    "7": 0.10752688172043011,
+    "6": 0.08602150537634409,
+    "Quite Important to me 5": 0.15053763440860216,
+    "8": 0.15053763440860216,
+    "4": 0.010752688172043012
+   },
+   "QID29_22": {
+    "3": 0.4946236559139785,
+    "2": 0.27956989247311825,
+    "4": 0.1935483870967742,
+    "Quite Important to me 5": 0.03225806451612903
+   },
+   "QID29_23": {
+    "3": 0.16304347826086957,
+    "4": 0.15217391304347827,
+    "2": 0.09782608695652174,
+    "6": 0.10869565217391304,
+    "8": 0.1956521739130435,
+    "7": 0.08695652173913043,
+    "Highly Important to me 9": 0.043478260869565216,
+    "Quite Important to me 5": 0.15217391304347827
+   },
+   "QID29_24": {
+    "2": 0.5888888888888889,
+    "Not Important to me 1": 0.23333333333333334,
+    "3": 0.13333333333333333,
+    "Quite Important to me 5": 0.011111111111111112,
+    "4": 0.03333333333333333
+   },
+   "QID35_1": {
+    "Agree a little": 0.8387096774193549,
+    "Agree strongly": 0.0967741935483871,
+    "Neither agree nor disagree": 0.06451612903225806
+   },
+   "QID35_2": {
+    "Agree a little": 0.6559139784946236,
+    "Neither agree nor disagree": 0.3010752688172043,
+    "Disagree a little": 0.043010752688172046
+   },
+   "QID35_3": {
+    "Agree strongly": 0.26881720430107525,
+    "Agree a little": 0.6881720430107527,
+    "Neither agree nor disagree": 0.043010752688172046
+   },
+   "QID35_4": {
+    "Agree a little": 0.8279569892473119,
+    "Agree strongly": 0.0967741935483871,
+    "Neither agree nor disagree": 0.06451612903225806,
+    "Disagree a little": 0.010752688172043012
+   },
+   "QID35_5": {
+    "Agree a little": 0.3333333333333333,
+    "Neither agree nor disagree": 0.5376344086021505,
+    "Disagree a little": 0.12903225806451613
+   },
+   "QID35_6": {
+    "Agree strongly": 0.5806451612903226,
+    "Agree a little": 0.41935483870967744
+   },
+   "QID35_7": {
+    "Agree a little": 0.053763440860215055,
+    "Disagree a little": 0.6559139784946236,
+    "Neither agree nor disagree": 0.2903225806451613
+   },
+   "QID35_8": {
+    "Agree a little": 0.44086021505376344,
+    "Neither agree nor disagree": 0.44086021505376344,
+    "Disagree a little": 0.11827956989247312
+   },
+   "QID35_9": {
+    "Agree strongly": 0.44086021505376344,
+    "Agree a little": 0.5591397849462365
+   },
+   "QID35_10": {
+    "Agree a little": 0.5053763440860215,
+    "Neither agree nor disagree": 0.46236559139784944,
+    "Disagree a little": 0.03225806451612903
+   },
+   "QID35_11": {
+    "Agree strongly": 0.46236559139784944,
+    "Agree a little": 0.5376344086021505
+   },
+   "QID35_12": {
+    "Agree strongly": 0.1827956989247312,
+    "Agree a little": 0.7311827956989247,
+    "Neither agree nor disagree": 0.08602150537634409
+   },
+   "QID232_1": {
+    "Disagree strongly": 0.7096774193548387,
+    "Disagree a little": 0.2903225806451613
+   },
+   "QID232_2": {
+    "Agree a little": 0.8602150537634409,
+    "Agree strongly": 0.0967741935483871,
+    "Neither agree nor disagree": 0.021505376344086023,
+    "Disagree a little": 0.021505376344086023
+   },
+   "QID232_3": {
+    "Agree strongly": 0.989247311827957,
+    "Agree a little": 0.010752688172043012
+   },
+   "QID232_4": {
+    "Agree a little": 0.7096774193548387,
+    "Disagree a little": 0.22580645161290322,
+    "Neither agree nor disagree": 0.053763440860215055,
+    "Disagree strongly": 0.010752688172043012
+   },
+   "QID232_5": {
+    "Agree a little": 0.7634408602150538,
+    "Agree strongly": 0.043010752688172046,
+    "Disagree a little": 0.13978494623655913,
+    "Neither agree nor disagree": 0.053763440860215055
+   },
+   "QID232_6": {
+    "Disagree strongly": 0.4838709677419355,
+    "Disagree a little": 0.5161290322580645
+   },
+   "QID232_7": {
+    "Disagree strongly": 0.7311827956989247,
+    "Disagree a little": 0.26881720430107525
+   },
+   "QID232_8": {
+    "Disagree strongly": 0.956989247311828,
+    "Disagree a little": 0.043010752688172046
+   },
+   "QID232_9": {
+    "Agree strongly": 0.8602150537634409,
+    "Agree a little": 0.13978494623655913
+   },
+   "QID232_10": {
+    "Agree strongly": 0.3763440860215054,
+    "Agree a little": 0.6236559139784946
+   },
+   "QID232_11": {
+    "Agree strongly": 0.34408602150537637,
+    "Agree a little": 0.5913978494623656,
+    "Disagree a little": 0.043010752688172046,
+    "Neither agree nor disagree": 0.021505376344086023
+   },
+   "QID232_12": {
+    "Agree strongly": 0.1827956989247312,
+    "Agree a little": 0.8172043010752689
+   },
+   "QID232_13": {
+    "Disagree strongly": 0.3010752688172043,
+    "Disagree a little": 0.6989247311827957
+   },
+   "QID232_14": {
+    "Agree strongly": 0.967741935483871,
+    "Agree a little": 0.03225806451612903
+   },
+   "QID232_15": {
+    "Agree a little": 0.7311827956989247,
+    "Neither agree nor disagree": 0.08602150537634409,
+    "Disagree a little": 0.1827956989247312
+   },
+   "QID232_16": {
+    "Agree strongly": 0.46236559139784944,
+    "Agree a little": 0.5376344086021505
+   },
+   "QID232_17": {
+    "Agree a little": 0.7419354838709677,
+    "Agree strongly": 0.043010752688172046,
+    "Disagree a little": 0.15053763440860216,
+    "Neither agree nor disagree": 0.06451612903225806
+   },
+   "QID232_18": {
+    "Disagree strongly": 0.956989247311828,
+    "Disagree a little": 0.043010752688172046
+   },
+   "QID232_19": {
+    "Disagree strongly": 0.7526881720430108,
+    "Disagree a little": 0.24731182795698925
+   },
+   "QID232_20": {
+    "Disagree strongly": 0.989247311827957,
+    "Disagree a little": 0.010752688172043012
+   },
+   "QID235_1": {
+    "Agree strongly": 0.5376344086021505,
+    "Agree a little": 0.3978494623655914,
+    "Neither agree nor disagree": 0.043010752688172046,
+    "Disagree a little": 0.021505376344086023
+   },
+   "QID235_2": {
+    "Agree strongly": 0.34408602150537637,
+    "Agree a little": 0.41935483870967744,
+    "Neither agree nor disagree": 0.16129032258064516,
+    "Disagree a little": 0.07526881720430108
+   },
+   "QID235_3": {
+    "Agree strongly": 0.3118279569892473,
+    "Agree a little": 0.41935483870967744,
+    "Neither agree nor disagree": 0.15053763440860216,
+    "Disagree a little": 0.11827956989247312
+   },
+   "QID235_4": {
+    "Agree strongly": 0.7311827956989247,
+    "Agree a little": 0.26881720430107525
+   },
+   "QID235_5": {
+    "Agree strongly": 0.3225806451612903,
+    "Agree a little": 0.5591397849462365,
+    "Neither agree nor disagree": 0.11827956989247312
+   },
+   "QID235_6": {
+    "Agree strongly": 0.34408602150537637,
+    "Agree a little": 0.3978494623655914,
+    "Neither agree nor disagree": 0.0967741935483871,
+    "Disagree a little": 0.16129032258064516
+   },
+   "QID27_1": {
+    "FALSE": 0.46236559139784944,
+    "TRUE": 0.5376344086021505
+   },
+   "QID27_2": {
+    "TRUE": 0.956989247311828,
+    "FALSE": 0.043010752688172046
+   },
+   "QID27_3": {
+    "TRUE": 0.9247311827956989,
+    "FALSE": 0.07526881720430108
+   },
+   "QID27_4": {
+    "TRUE": 0.7741935483870968,
+    "FALSE": 0.22580645161290322
+   },
+   "QID27_5": {
+    "FALSE": 0.8924731182795699,
+    "TRUE": 0.10752688172043011
+   },
+   "QID27_6": {
+    "TRUE": 0.6021505376344086,
+    "FALSE": 0.3978494623655914
+   },
+   "QID27_7": {
+    "FALSE": 0.5698924731182796,
+    "TRUE": 0.43010752688172044
+   },
+   "QID27_8": {
+    "TRUE": 0.5913978494623656,
+    "FALSE": 0.40860215053763443
+   },
+   "QID27_9": {
+    "FALSE": 0.7096774193548387,
+    "TRUE": 0.2903225806451613
+   },
+   "QID27_10": {
+    "FALSE": 0.989247311827957,
+    "TRUE": 0.010752688172043012
+   },
+   "QID27_11": {
+    "TRUE": 0.8387096774193549,
+    "FALSE": 0.16129032258064516
+   },
+   "QID27_12": {
+    "TRUE": 0.946236559139785,
+    "FALSE": 0.053763440860215055
+   },
+   "QID27_13": {
+    "FALSE": 0.978494623655914,
+    "TRUE": 0.021505376344086023
+   },
+   "QID30_1": {
+    "7": 0.6021505376344086,
+    "6": 0.12903225806451613,
+    "8": 0.26881720430107525
+   },
+   "QID30_2": {
+    "8": 0.3870967741935484,
+    "7": 0.5161290322580645,
+    "6": 0.0967741935483871
+   },
+   "QID30_3": {
+    "7": 0.41935483870967744,
+    "6": 0.46236559139784944,
+    "Neither inaccurate nor accurate 5": 0.0967741935483871,
+    "8": 0.021505376344086023
+   },
+   "QID30_4": {
+    "8": 0.6989247311827957,
+    "7": 0.2903225806451613,
+    "6": 0.010752688172043012
+   },
+   "QID30_5": {
+    "3": 0.5698924731182796,
+    "4": 0.10752688172043011,
+    "2": 0.3225806451612903
+   },
+   "QID30_6": {
+    "2": 0.7311827956989247,
+    "3": 0.26881720430107525
+   },
+   "QID30_7": {
+    "2": 0.46236559139784944,
+    "3": 0.4946236559139785,
+    "4": 0.043010752688172046
+   },
+   "QID30_8": {
+    "2": 0.7204301075268817,
+    "3": 0.26881720430107525,
+    "4": 0.010752688172043012
+   },
+   "QID125_1": {
+    "Not at all 0": 0.989247311827957,
+    "1": 0.010752688172043012
+   },
+   "QID125_2": {
+    "1": 0.17204301075268819,
+    "Not at all 0": 0.8279569892473119
+   },
+   "QID125_3": {
+    "Not at all 0": 1.0
+   },
+   "QID125_4": {
+    "1": 0.8602150537634409,
+    "2": 0.010752688172043012,
+    "Not at all 0": 0.12903225806451613
+   },
+   "QID125_5": {
+    "Not at all 0": 0.5869565217391305,
+    "1": 0.40217391304347827,
+    "2": 0.010869565217391304
+   },
+   "QID125_6": {
+    "Not at all 0": 1.0
+   },
+   "QID125_7": {
+    "Not at all 0": 1.0
+   },
+   "QID125_8": {
+    "Not at all 0": 0.989247311827957,
+    "1": 0.010752688172043012
+   },
+   "QID125_9": {
+    "1": 0.8602150537634409,
+    "2": 0.010752688172043012,
+    "Not at all 0": 0.12903225806451613
+   },
+   "QID125_10": {
+    "Not at all 0": 1.0
+   },
+   "QID125_11": {
+    "Not at all 0": 1.0
+   },
+   "QID125_12": {
+    "Not at all 0": 0.989247311827957,
+    "1": 0.010752688172043012
+   },
+   "QID125_13": {
+    "Not at all 0": 0.989247311827957,
+    "1": 0.010752688172043012
+   },
+   "QID125_14": {
+    "Not at all 0": 1.0
+   },
+   "QID125_15": {
+    "Not at all 0": 1.0
+   },
+   "QID125_16": {
+    "Not at all 0": 0.989247311827957,
+    "1": 0.010752688172043012
+   },
+   "QID125_17": {
+    "1": 0.7956989247311828,
+    "Not at all 0": 0.20430107526881722
+   },
+   "QID125_18": {
+    "Not at all 0": 1.0
+   },
+   "QID125_19": {
+    "1": 0.11827956989247312,
+    "Not at all 0": 0.8817204301075269
+   },
+   "QID125_20": {
+    "Not at all 0": 0.978494623655914,
+    "1": 0.021505376344086023
+   },
+   "QID125_21": {
+    "Not at all 0": 0.8387096774193549,
+    "1": 0.16129032258064516
+   },
+   "QID233_1": {
+    "Agree strongy": 0.5164835164835165,
+    "Agree a little": 0.4835164835164835
+   },
+   "QID233_2": {
+    "Agree strongy": 0.4175824175824176,
+    "Agree a little": 0.5824175824175825
+   },
+   "QID233_3": {
+    "Agree strongy": 0.5824175824175825,
+    "Agree a little": 0.4175824175824176
+   },
+   "QID233_4": {
+    "Agree strongy": 0.7912087912087912,
+    "Agree a little": 0.2087912087912088
+   },
+   "QID233_5": {
+    "Agree a little": 0.5714285714285714,
+    "Neither agree nor disagree": 0.37362637362637363,
+    "Agree strongy": 0.054945054945054944
+   },
+   "QID233_6": {
+    "Disagree strongly": 0.6153846153846154,
+    "Disagree a little": 0.34065934065934067,
+    "Agree a little": 0.03296703296703297,
+    "Neither agree nor disagree": 0.01098901098901099
+   },
+   "QID233_7": {
+    "Neither agree nor disagree": 0.45054945054945056,
+    "Disagree a little": 0.21978021978021978,
+    "Agree a little": 0.23076923076923078,
+    "Agree strongy": 0.0989010989010989
+   },
+   "QID233_8": {
+    "Disagree a little": 0.6263736263736264,
+    "Disagree strongly": 0.34065934065934067,
+    "Agree a little": 0.02197802197802198,
+    "Neither agree nor disagree": 0.01098901098901099
+   },
+   "QID233_9": {
+    "Agree a little": 0.6593406593406593,
+    "Agree strongy": 0.32967032967032966,
+    "Neither agree nor disagree": 0.01098901098901099
+   },
+   "QID233_10": {
+    "Agree a little": 0.23076923076923078,
+    "Agree strongy": 0.7692307692307693
+   },
+   "QID233_11": {
+    "Agree a little": 0.8681318681318682,
+    "Agree strongy": 0.054945054945054944,
+    "Neither agree nor disagree": 0.07692307692307693
+   },
+   "QID233_12": {
+    "Agree strongy": 0.9010989010989011,
+    "Agree a little": 0.0989010989010989
+   },
+   "QID233_13": {
+    "Neither agree nor disagree": 0.2857142857142857,
+    "Agree a little": 0.32967032967032966,
+    "Agree strongy": 0.38461538461538464
+   },
+   "QID233_14": {
+    "Agree a little": 0.3076923076923077,
+    "Agree strongy": 0.6813186813186813,
+    "Neither agree nor disagree": 0.01098901098901099
+   },
+   "QID233_15": {
+    "Disagree a little": 0.12087912087912088,
+    "Agree a little": 0.3516483516483517,
+    "Neither agree nor disagree": 0.15384615384615385,
+    "Agree strongy": 0.37362637362637363
+   },
+   "QID233_16": {
+    "Agree a little": 0.9340659340659341,
+    "Agree strongy": 0.01098901098901099,
+    "Neither agree nor disagree": 0.054945054945054944
+   },
+   "QID84_4": {
+    "1": 1.0
+   },
+   "QID84_5": {
+    "1": 1.0
+   },
+   "QID84_6": {
+    "1": 1.0
+   },
+   "QID84_7": {
+    "1": 1.0
+   },
+   "QID84_8": {
+    "1": 1.0
+   },
+   "QID84_9": {
+    "1": 0.9354838709677419,
+    "2": 0.06451612903225806
+   },
+   "QID84_10": {
+    "1": 0.3870967741935484,
+    "2": 0.6129032258064516
+   },
+   "QID84_11": {
+    "2": 1.0
+   },
+   "QID84_12": {
+    "2": 1.0
+   },
+   "QID244_4": {
+    "1": 1.0
+   },
+   "QID244_5": {
+    "1": 1.0
+   },
+   "QID244_6": {
+    "1": 1.0
+   },
+   "QID244_7": {
+    "1": 1.0
+   },
+   "QID244_8": {
+    "1": 1.0
+   },
+   "QID244_9": {
+    "1": 0.946236559139785,
+    "2": 0.053763440860215055
+   },
+   "QID244_10": {
+    "1": 0.8064516129032258,
+    "2": 0.1935483870967742
+   },
+   "QID244_11": {
+    "1": 0.3870967741935484,
+    "2": 0.6129032258064516
+   },
+   "QID244_12": {
+    "2": 1.0
+   },
+   "QID244_13": {
+    "2": 1.0
+   },
+   "QID245_4": {
+    "1": 1.0
+   },
+   "QID245_5": {
+    "1": 1.0
+   },
+   "QID245_6": {
+    "1": 1.0
+   },
+   "QID245_7": {
+    "1": 1.0
+   },
+   "QID245_8": {
+    "1": 0.978494623655914,
+    "2": 0.021505376344086023
+   },
+   "QID245_9": {
+    "1": 0.8709677419354839,
+    "2": 0.12903225806451613
+   },
+   "QID245_10": {
+    "2": 0.2903225806451613,
+    "1": 0.7096774193548387
+   },
+   "QID245_11": {
+    "2": 0.7741935483870968,
+    "1": 0.22580645161290322
+   },
+   "QID245_12": {
+    "2": 0.956989247311828,
+    "1": 0.043010752688172046
+   },
+   "QID245_13": {
+    "2": 1.0
+   },
+   "QID245_14": {
+    "2": 1.0
+   },
+   "QID246_4": {
+    "1": 1.0
+   },
+   "QID246_5": {
+    "1": 1.0
+   },
+   "QID246_6": {
+    "1": 1.0
+   },
+   "QID246_7": {
+    "1": 0.9354838709677419,
+    "2": 0.06451612903225806
+   },
+   "QID246_8": {
+    "1": 0.8172043010752689,
+    "2": 0.1827956989247312
+   },
+   "QID246_9": {
+    "2": 0.6451612903225806,
+    "1": 0.3548387096774194
+   },
+   "QID246_10": {
+    "2": 0.946236559139785,
+    "1": 0.053763440860215055
+   },
+   "QID246_11": {
+    "2": 1.0
+   },
+   "QID246_12": {
+    "2": 1.0
+   },
+   "QID247_4": {
+    "1": 1.0
+   },
+   "QID247_5": {
+    "1": 1.0
+   },
+   "QID247_6": {
+    "1": 1.0
+   },
+   "QID247_7": {
+    "1": 0.956989247311828,
+    "2": 0.043010752688172046
+   },
+   "QID247_8": {
+    "1": 0.7956989247311828,
+    "2": 0.20430107526881722
+   },
+   "QID247_9": {
+    "1": 0.45161290322580644,
+    "2": 0.5483870967741935
+   },
+   "QID247_10": {
+    "2": 0.7419354838709677,
+    "1": 0.25806451612903225
+   },
+   "QID247_11": {
+    "2": 0.967741935483871,
+    "1": 0.03225806451612903
+   },
+   "QID247_12": {
+    "2": 1.0
+   },
+   "QID247_13": {
+    "2": 1.0
+   },
+   "QID248_4": {
+    "1": 1.0
+   },
+   "QID248_5": {
+    "1": 1.0
+   },
+   "QID248_6": {
+    "1": 0.989247311827957,
+    "2": 0.010752688172043012
+   },
+   "QID248_7": {
+    "1": 0.8387096774193549,
+    "2": 0.16129032258064516
+   },
+   "QID248_8": {
+    "2": 0.3118279569892473,
+    "1": 0.6881720430107527
+   },
+   "QID248_9": {
+    "2": 0.6881720430107527,
+    "1": 0.3118279569892473
+   },
+   "QID248_10": {
+    "2": 0.8279569892473119,
+    "1": 0.17204301075268819
+   },
+   "QID248_11": {
+    "2": 0.978494623655914,
+    "1": 0.021505376344086023
+   },
+   "QID248_12": {
+    "2": 0.989247311827957,
+    "1": 0.010752688172043012
+   },
+   "QID248_13": {
+    "2": 1.0
+   },
+   "QID248_14": {
+    "2": 1.0
+   },
+   "QID250_1": {
+    "1": 1.0
+   },
+   "QID250_2": {
+    "1": 1.0
+   },
+   "QID250_3": {
+    "1": 1.0
+   },
+   "QID250_4": {
+    "1": 1.0
+   },
+   "QID250_5": {
+    "1": 1.0
+   },
+   "QID250_6": {
+    "1": 1.0
+   },
+   "QID250_7": {
+    "1": 0.956989247311828,
+    "2": 0.043010752688172046
+   },
+   "QID250_8": {
+    "2": 0.946236559139785,
+    "1": 0.053763440860215055
+   },
+   "QID250_9": {
+    "2": 1.0
+   },
+   "QID250_10": {
+    "2": 1.0
+   },
+   "QID250_11": {
+    "2": 1.0
+   },
+   "QID250_12": {
+    "2": 1.0
+   },
+   "QID250_13": {
+    "2": 1.0
+   },
+   "QID250_14": {
+    "2": 1.0
+   },
+   "QID251_1": {
+    "1": 1.0
+   },
+   "QID251_2": {
+    "1": 1.0
+   },
+   "QID251_3": {
+    "1": 1.0
+   },
+   "QID251_4": {
+    "1": 1.0
+   },
+   "QID251_5": {
+    "1": 1.0
+   },
+   "QID251_6": {
+    "1": 0.978494623655914,
+    "2": 0.021505376344086023
+   },
+   "QID251_7": {
+    "1": 0.6774193548387096,
+    "2": 0.3225806451612903
+   },
+   "QID251_8": {
+    "2": 0.978494623655914,
+    "1": 0.021505376344086023
+   },
+   "QID251_9": {
+    "2": 0.978494623655914,
+    "1": 0.021505376344086023
+   },
+   "QID251_10": {
+    "2": 1.0
+   },
+   "QID251_11": {
+    "2": 1.0
+   },
+   "QID251_12": {
+    "2": 1.0
+   },
+   "QID251_13": {
+    "2": 1.0
+   },
+   "QID251_14": {
+    "2": 1.0
+   },
+   "QID252_1": {
+    "1": 1.0
+   },
+   "QID252_2": {
+    "1": 1.0
+   },
+   "QID252_3": {
+    "1": 1.0
+   },
+   "QID252_4": {
+    "1": 0.978494623655914,
+    "2": 0.021505376344086023
+   },
+   "QID252_5": {
+    "1": 0.9247311827956989,
+    "2": 0.07526881720430108
+   },
+   "QID252_6": {
+    "2": 0.5913978494623656,
+    "1": 0.40860215053763443
+   },
+   "QID252_7": {
+    "2": 0.978494623655914,
+    "1": 0.021505376344086023
+   },
+   "QID252_8": {
+    "2": 1.0
+   },
+   "QID252_9": {
+    "2": 1.0
+   },
+   "QID252_10": {
+    "2": 1.0
+   },
+   "QID252_11": {
+    "2": 1.0
+   },
+   "QID252_12": {
+    "2": 1.0
+   },
+   "QID252_13": {
+    "2": 1.0
+   },
+   "QID252_14": {
+    "2": 1.0
+   },
+   "QID276_1": {
+    "1": 1.0
+   },
+   "QID276_2": {
+    "1": 1.0
+   },
+   "QID276_3": {
+    "1": 1.0
+   },
+   "QID276_4": {
+    "1": 1.0
+   },
+   "QID276_5": {
+    "1": 1.0
+   },
+   "QID276_6": {
+    "1": 1.0
+   },
+   "QID276_7": {
+    "1": 1.0
+   },
+   "QID276_8": {
+    "2": 0.06451612903225806,
+    "1": 0.9354838709677419
+   },
+   "QID276_9": {
+    "2": 0.11827956989247312,
+    "1": 0.8817204301075269
+   },
+   "QID276_10": {
+    "2": 0.7204301075268817,
+    "1": 0.27956989247311825
+   },
+   "QID276_11": {
+    "2": 0.956989247311828,
+    "1": 0.043010752688172046
+   },
+   "QID276_12": {
+    "2": 1.0
+   },
+   "QID276_13": {
+    "2": 1.0
+   },
+   "QID276_14": {
+    "2": 1.0
+   },
+   "QID277_1": {
+    "1": 1.0
+   },
+   "QID277_2": {
+    "1": 1.0
+   },
+   "QID277_3": {
+    "1": 1.0
+   },
+   "QID277_4": {
+    "1": 1.0
+   },
+   "QID277_5": {
+    "1": 1.0
+   },
+   "QID277_6": {
+    "1": 1.0
+   },
+   "QID277_7": {
+    "1": 1.0
+   },
+   "QID277_8": {
+    "2": 0.06451612903225806,
+    "1": 0.9354838709677419
+   },
+   "QID277_9": {
+    "2": 0.11827956989247312,
+    "1": 0.8817204301075269
+   },
+   "QID277_10": {
+    "2": 0.7204301075268817,
+    "1": 0.27956989247311825
+   },
+   "QID277_11": {
+    "2": 0.9247311827956989,
+    "1": 0.07526881720430108
+   },
+   "QID277_12": {
+    "2": 0.989247311827957,
+    "1": 0.010752688172043012
+   },
+   "QID277_13": {
+    "2": 1.0
+   },
+   "QID277_14": {
+    "2": 1.0
+   },
+   "QID278_1": {
+    "1": 1.0
+   },
+   "QID278_2": {
+    "1": 1.0
+   },
+   "QID278_3": {
+    "1": 1.0
+   },
+   "QID278_4": {
+    "1": 1.0
+   },
+   "QID278_5": {
+    "1": 1.0
+   },
+   "QID278_6": {
+    "1": 0.978494623655914,
+    "2": 0.021505376344086023
+   },
+   "QID278_7": {
+    "2": 0.043010752688172046,
+    "1": 0.956989247311828
+   },
+   "QID278_8": {
+    "2": 0.08602150537634409,
+    "1": 0.9139784946236559
+   },
+   "QID278_9": {
+    "2": 0.11827956989247312,
+    "1": 0.8817204301075269
+   },
+   "QID278_10": {
+    "2": 0.7204301075268817,
+    "1": 0.27956989247311825
+   },
+   "QID278_11": {
+    "2": 0.9247311827956989,
+    "1": 0.07526881720430108
+   },
+   "QID278_12": {
+    "2": 0.989247311827957,
+    "1": 0.010752688172043012
+   },
+   "QID278_13": {
+    "2": 1.0
+   },
+   "QID278_14": {
+    "2": 1.0
+   },
+   "QID279_1": {
+    "2": 1.0
+   },
+   "QID279_2": {
+    "2": 1.0
+   },
+   "QID279_3": {
+    "2": 0.9354838709677419,
+    "1": 0.06451612903225806
+   },
+   "QID279_4": {
+    "2": 0.9354838709677419,
+    "1": 0.06451612903225806
+   },
+   "QID279_5": {
+    "2": 0.9354838709677419,
+    "1": 0.06451612903225806
+   },
+   "QID279_6": {
+    "2": 0.8387096774193549,
+    "1": 0.16129032258064516
+   },
+   "QID279_7": {
+    "2": 0.7419354838709677,
+    "1": 0.25806451612903225
+   },
+   "QID279_8": {
+    "2": 0.6021505376344086,
+    "1": 0.3978494623655914
+   },
+   "QID279_9": {
+    "1": 0.7634408602150538,
+    "2": 0.23655913978494625
+   },
+   "QID279_10": {
+    "1": 0.978494623655914,
+    "2": 0.021505376344086023
+   },
+   "QID279_11": {
+    "1": 1.0
+   },
+   "QID279_12": {
+    "1": 1.0
+   },
+   "QID279_13": {
+    "1": 1.0
+   },
+   "QID279_14": {
+    "1": 1.0
+   },
+   "QID28_1": {
+    "Definitely true": 0.07692307692307693,
+    "Probably true": 0.6813186813186813,
+    "True": 0.24175824175824176
+   },
+   "QID28_2": {
+    "Probably true": 0.8241758241758241,
+    "Probably not true": 0.02197802197802198,
+    "True": 0.13186813186813187,
+    "Neither true nor untrue": 0.02197802197802198
+   },
+   "QID28_3": {
+    "True": 0.6813186813186813,
+    "Probably true": 0.12087912087912088,
+    "Definitely true": 0.1978021978021978
+   },
+   "QID28_4": {
+    "True": 0.32967032967032966,
+    "Probably true": 0.6703296703296703
+   },
+   "QID28_5": {
+    "Probably not true": 0.8901098901098901,
+    "Not true": 0.08791208791208792,
+    "Neither true nor untrue": 0.01098901098901099,
+    "Definitely untrue": 0.01098901098901099
+   },
+   "QID28_6": {
+    "True": 0.17582417582417584,
+    "Probably true": 0.7142857142857143,
+    "Neither true nor untrue": 0.10989010989010989
+   },
+   "QID28_7": {
+    "True": 0.8571428571428571,
+    "Definitely true": 0.06593406593406594,
+    "Probably true": 0.07692307692307693
+   },
+   "QID28_8": {
+    "Probably true": 0.967032967032967,
+    "True": 0.02197802197802198,
+    "Neither true nor untrue": 0.01098901098901099
+   },
+   "QID28_9": {
+    "Probably true": 0.6813186813186813,
+    "Neither true nor untrue": 0.2087912087912088,
+    "Probably not true": 0.10989010989010989
+   },
+   "QID28_10": {
+    "Probably not true": 0.03333333333333333,
+    "True": 0.08888888888888889,
+    "Probably true": 0.8777777777777778
+   },
+   "QID234_1": {
+    "Neither agree nor disagree": 0.34408602150537637,
+    "Agree a little": 0.20430107526881722,
+    "Disagree a little": 0.3333333333333333,
+    "Disagree strongly": 0.11827956989247312
+   },
+   "QID234_2": {
+    "Agree a little": 0.6666666666666666,
+    "Neither agree nor disagree": 0.17204301075268819,
+    "Agree strongly": 0.03225806451612903,
+    "Disagree a little": 0.12903225806451613
+   },
+   "QID234_3": {
+    "Disagree a little": 0.5268817204301075,
+    "Neither agree nor disagree": 0.3010752688172043,
+    "Agree a little": 0.03225806451612903,
+    "Disagree strongly": 0.13978494623655913
+   },
+   "QID234_4": {
+    "Agree a little": 0.4838709677419355,
+    "Neither agree nor disagree": 0.3763440860215054,
+    "Disagree a little": 0.12903225806451613,
+    "Disagree strongly": 0.010752688172043012
+   },
+   "QID234_5": {
+    "Disagree a little": 0.5591397849462365,
+    "Neither agree nor disagree": 0.16129032258064516,
+    "Agree a little": 0.043010752688172046,
+    "Disagree strongly": 0.23655913978494625
+   },
+   "QID234_6": {
+    "Disagree a little": 0.3763440860215054,
+    "Disagree strongly": 0.5913978494623656,
+    "Neither agree nor disagree": 0.03225806451612903
+   },
+   "QID234_7": {
+    "Disagree a little": 0.41935483870967744,
+    "Disagree strongly": 0.5483870967741935,
+    "Neither agree nor disagree": 0.03225806451612903
+   },
+   "QID234_12": {
+    "Disagree a little": 0.5376344086021505,
+    "Neither agree nor disagree": 0.11827956989247312,
+    "Disagree strongly": 0.3225806451612903,
+    "Agree a little": 0.021505376344086023
+   },
+   "QID234_8": {
+    "Disagree a little": 0.6559139784946236,
+    "Disagree strongly": 0.34408602150537637
+   },
+   "QID234_9": {
+    "Disagree a little": 0.6774193548387096,
+    "Disagree strongly": 0.3225806451612903
+   },
+   "QID234_10": {
+    "Disagree a little": 0.6774193548387096,
+    "Disagree strongly": 0.3225806451612903
+   },
+   "QID234_11": {
+    "Disagree a little": 0.6774193548387096,
+    "Disagree strongly": 0.3225806451612903
+   },
+   "QID236_1": {
+    "Generally true": 0.9354838709677419,
+    "Somewhat true, but with exceptions": 0.06451612903225806
+   },
+   "QID236_2": {
+    "Generally true": 0.7311827956989247,
+    "Somewhat true, but with exceptions": 0.26881720430107525
+   },
+   "QID236_3": {
+    "Somewhat true, but with exceptions": 0.9139784946236559,
+    "Generally true": 0.07526881720430108,
+    "Somewhat false, but with exceptions": 0.010752688172043012
+   },
+   "QID236_4": {
+    "Somewhat false, but with exceptions": 0.8387096774193549,
+    "Generally false": 0.15053763440860216,
+    "Somewhat true, but with exceptions": 0.010752688172043012
+   },
+   "QID236_5": {
+    "Generally true": 0.4946236559139785,
+    "Somewhat true, but with exceptions": 0.5053763440860215
+   },
+   "QID236_6": {
+    "Somewhat false, but with exceptions": 0.8279569892473119,
+    "Generally false": 0.12903225806451613,
+    "Somewhat true, but with exceptions": 0.043010752688172046
+   },
+   "QID236_7": {
+    "Generally true": 0.7956989247311828,
+    "Somewhat true, but with exceptions": 0.20430107526881722
+   },
+   "QID236_8": {
+    "Generally true": 0.7419354838709677,
+    "Somewhat true, but with exceptions": 0.25806451612903225
+   },
+   "QID236_9": {
+    "Generally true": 0.5161290322580645,
+    "Somewhat true, but with exceptions": 0.4838709677419355
+   },
+   "QID236_10": {
+    "Generally true": 0.8494623655913979,
+    "Somewhat true, but with exceptions": 0.15053763440860216
+   },
+   "QID236_11": {
+    "Generally true": 0.946236559139785,
+    "Somewhat true, but with exceptions": 0.053763440860215055
+   },
+   "QID236_12": {
+    "Generally true": 0.946236559139785,
+    "Somewhat true, but with exceptions": 0.053763440860215055
+   },
+   "QID236_13": {
+    "Somewhat true, but with exceptions": 0.978494623655914,
+    "Generally true": 0.021505376344086023
+   },
+   "QID237_1": {
+    "Disagree a little": 0.5978260869565217,
+    "Agree a little": 0.13043478260869565,
+    "Disagree strongly": 0.2608695652173913,
+    "Neither agree nor disagree": 0.010869565217391304
+   },
+   "QID237_2": {
+    "Disagree a little": 0.5652173913043478,
+    "Agree a little": 0.13043478260869565,
+    "Disagree strongly": 0.30434782608695654
+   },
+   "QID237_3": {
+    "Disagree strongly": 0.2717391304347826,
+    "Disagree a little": 0.5,
+    "Agree a little": 0.21739130434782608,
+    "Agree strongly": 0.010869565217391304
+   },
+   "QID237_4": {
+    "Disagree a little": 0.5543478260869565,
+    "Agree a little": 0.31521739130434784,
+    "Disagree strongly": 0.09782608695652174,
+    "Neither agree nor disagree": 0.03260869565217391
+   },
+   "QID237_5": {
+    "Disagree strongly": 0.4673913043478261,
+    "Disagree a little": 0.4891304347826087,
+    "Neither agree nor disagree": 0.03260869565217391,
+    "Agree a little": 0.010869565217391304
+   },
+   "QID237_6": {
+    "Agree a little": 0.6630434782608695,
+    "Disagree a little": 0.09782608695652174,
+    "Agree strongly": 0.20652173913043478,
+    "Neither agree nor disagree": 0.03260869565217391
+   },
+   "QID237_7": {
+    "Disagree a little": 0.5652173913043478,
+    "Agree a little": 0.29347826086956524,
+    "Neither agree nor disagree": 0.06521739130434782,
+    "Disagree strongly": 0.07608695652173914
+   },
+   "QID237_8": {
+    "Disagree strongly": 0.7282608695652174,
+    "Disagree a little": 0.25,
+    "Neither agree nor disagree": 0.010869565217391304,
+    "Agree a little": 0.010869565217391304
+   },
+   "QID237_9": {
+    "Disagree strongly": 0.5434782608695652,
+    "Disagree a little": 0.43478260869565216,
+    "Agree a little": 0.021739130434782608
+   },
+   "QID237_10": {
+    "Disagree a little": 0.6956521739130435,
+    "Neither agree nor disagree": 0.22826086956521738,
+    "Agree a little": 0.07608695652173914
+   },
+   "QID237_11": {
+    "Agree strongly": 0.6630434782608695,
+    "Agree a little": 0.33695652173913043
+   },
+   "QID237_12": {
+    "Disagree strongly": 0.34782608695652173,
+    "Disagree a little": 0.5,
+    "Agree a little": 0.15217391304347827
+   },
+   "QID238_1": {
+    "Disagree a little": 0.29347826086956524,
+    "Agree a little": 0.5652173913043478,
+    "Neither agree nor disagree": 0.021739130434782608,
+    "Agree strongly": 0.11956521739130435
+   },
+   "QID238_2": {
+    "Disagree strongly": 0.20652173913043478,
+    "Disagree a little": 0.2717391304347826,
+    "Neither agree nor disagree": 0.20652173913043478,
+    "Agree a little": 0.29347826086956524,
+    "Agree strongly": 0.021739130434782608
+   },
+   "QID238_3": {
+    "Disagree a little": 0.043478260869565216,
+    "Agree a little": 0.532608695652174,
+    "Neither agree nor disagree": 0.13043478260869565,
+    "Agree strongly": 0.29347826086956524
+   },
+   "QID238_4": {
+    "Disagree a little": 0.05434782608695652,
+    "Agree a little": 0.8913043478260869,
+    "Neither agree nor disagree": 0.03260869565217391,
+    "Agree strongly": 0.021739130434782608
+   },
+   "QID238_5": {
+    "Disagree strongly": 0.31521739130434784,
+    "Disagree a little": 0.42391304347826086,
+    "Agree a little": 0.05434782608695652,
+    "Neither agree nor disagree": 0.20652173913043478
+   },
+   "QID238_6": {
+    "Disagree a little": 0.22826086956521738,
+    "Agree a little": 0.5978260869565217,
+    "Agree strongly": 0.14130434782608695,
+    "Neither agree nor disagree": 0.03260869565217391
+   },
+   "QID238_7": {
+    "Agree a little": 0.44565217391304346,
+    "Agree strongly": 0.5543478260869565
+   },
+   "QID238_8": {
+    "Disagree a little": 0.06521739130434782,
+    "Agree a little": 0.8369565217391305,
+    "Neither agree nor disagree": 0.043478260869565216,
+    "Agree strongly": 0.05434782608695652
+   },
+   "QID238_9": {
+    "Disagree strongly": 0.06521739130434782,
+    "Disagree a little": 0.6195652173913043,
+    "Neither agree nor disagree": 0.08695652173913043,
+    "Agree a little": 0.22826086956521738
+   },
+   "QID238_10": {
+    "Disagree strongly": 0.08695652173913043,
+    "Disagree a little": 0.6847826086956522,
+    "Agree a little": 0.17391304347826086,
+    "Neither agree nor disagree": 0.05434782608695652
+   },
+   "QID238_11": {
+    "Disagree strongly": 0.14130434782608695,
+    "Disagree a little": 0.3804347826086957,
+    "Neither agree nor disagree": 0.15217391304347827,
+    "Agree a little": 0.30434782608695654,
+    "Agree strongly": 0.021739130434782608
+   },
+   "QID238_12": {
+    "Disagree a little": 0.13043478260869565,
+    "Agree a little": 0.532608695652174,
+    "Agree strongly": 0.29347826086956524,
+    "Neither agree nor disagree": 0.043478260869565216
+   },
+   "QID238_21": {
+    "Disagree a little": 0.14130434782608695,
+    "Agree a little": 0.532608695652174,
+    "Agree strongly": 0.29347826086956524,
+    "Neither agree nor disagree": 0.03260869565217391
+   },
+   "QID238_22": {
+    "Disagree strongly": 0.30434782608695654,
+    "Disagree a little": 0.5543478260869565,
+    "Neither agree nor disagree": 0.03260869565217391,
+    "Agree a little": 0.10869565217391304
+   },
+   "QID238_23": {
+    "Disagree a little": 0.29347826086956524,
+    "Agree a little": 0.5543478260869565,
+    "Neither agree nor disagree": 0.021739130434782608,
+    "Agree strongly": 0.13043478260869565
+   },
+   "QID239_1": {
+    "Disagree a little": 0.2391304347826087,
+    "Agree a little": 0.7391304347826086,
+    "Disagree strongly": 0.021739130434782608
+   },
+   "QID239_2": {
+    "Disagree a little": 0.2826086956521739,
+    "Agree strongly": 0.17391304347826086,
+    "Agree a little": 0.40217391304347827,
+    "Neither agree nor disagree": 0.05434782608695652,
+    "Disagree strongly": 0.08695652173913043
+   },
+   "QID239_3": {
+    "Agree a little": 0.7934782608695652,
+    "Disagree a little": 0.15217391304347827,
+    "Neither agree nor disagree": 0.05434782608695652
+   },
+   "QID239_4": {
+    "Agree a little": 0.6956521739130435,
+    "Disagree a little": 0.2826086956521739,
+    "Neither agree nor disagree": 0.021739130434782608
+   },
+   "QID239_5": {
+    "Agree a little": 0.5760869565217391,
+    "Agree strongly": 0.42391304347826086
+   },
+   "QID239_6": {
+    "Disagree a little": 0.33695652173913043,
+    "Neither agree nor disagree": 0.21739130434782608,
+    "Agree a little": 0.42391304347826086,
+    "Agree strongly": 0.021739130434782608
+   },
+   "QID287_1": {
+    "Strongly support": 0.4838709677419355,
+    "Somewhat support": 0.23655913978494625,
+    "Strongly oppose": 0.22580645161290322,
+    "Neither oppose nor support": 0.043010752688172046,
+    "Somewhat oppose": 0.010752688172043012
+   },
+   "QID287_2": {
+    "Strongly support": 0.43010752688172044,
+    "Somewhat support": 0.3118279569892473,
+    "Somewhat oppose": 0.11827956989247312,
+    "Strongly oppose": 0.11827956989247312,
+    "Neither oppose nor support": 0.021505376344086023
+   },
+   "QID287_3": {
+    "Strongly support": 0.4946236559139785,
+    "Somewhat support": 0.26881720430107525,
+    "Strongly oppose": 0.15053763440860216,
+    "Somewhat oppose": 0.08602150537634409
+   },
+   "QID287_4": {
+    "Strongly support": 0.43010752688172044,
+    "Somewhat support": 0.20430107526881722,
+    "Somewhat oppose": 0.053763440860215055,
+    "Neither oppose nor support": 0.07526881720430108,
+    "Strongly oppose": 0.23655913978494625
+   },
+   "QID287_5": {
+    "Strongly support": 0.5483870967741935,
+    "Somewhat support": 0.21505376344086022,
+    "Somewhat oppose": 0.15053763440860216,
+    "Strongly oppose": 0.08602150537634409
+   },
+   "QID287_6": {
+    "Strongly support": 0.4838709677419355,
+    "Somewhat support": 0.26881720430107525,
+    "Strongly oppose": 0.13978494623655913,
+    "Somewhat oppose": 0.0967741935483871,
+    "Neither oppose nor support": 0.010752688172043012
+   },
+   "QID287_7": {
+    "Strongly support": 0.6129032258064516,
+    "Somewhat support": 0.16129032258064516,
+    "Somewhat oppose": 0.16129032258064516,
+    "Strongly oppose": 0.021505376344086023,
+    "Neither oppose nor support": 0.043010752688172046
+   },
+   "QID287_10": {
+    "Strongly support": 0.5376344086021505,
+    "Somewhat support": 0.22580645161290322,
+    "Strongly oppose": 0.16129032258064516,
+    "Somewhat oppose": 0.07526881720430108
+   },
+   "QID287_11": {
+    "Strongly oppose": 0.41935483870967744,
+    "Somewhat oppose": 0.16129032258064516,
+    "Somewhat support": 0.12903225806451613,
+    "Neither oppose nor support": 0.10752688172043011,
+    "Strongly support": 0.1827956989247312
+   },
+   "QID287_12": {
+    "Strongly oppose": 0.45161290322580644,
+    "Somewhat oppose": 0.1935483870967742,
+    "Neither oppose nor support": 0.13978494623655913,
+    "Somewhat support": 0.20430107526881722,
+    "Strongly support": 0.010752688172043012
+   },
+   "QID160_1": {
+    "Somewhat probable": 0.8695652173913043,
+    "Moderately probable": 0.13043478260869565
+   },
+   "QID160_2": {
+    "Moderately probable": 0.8913043478260869,
+    "Somewhat probable": 0.08695652173913043,
+    "Very probable": 0.021739130434782608
+   },
+   "QID160_3": {
+    "Somewhat probable": 0.9565217391304348,
+    "Moderately probable": 0.021739130434782608,
+    "Very improbable": 0.021739130434782608
+   },
+   "QID203_1": {
+    "red": 1.0
+   },
+   "QID203_2": {
+    "red": 1.0
+   },
+   "QID203_3": {
+    "red": 1.0
+   },
+   "QID203_4": {
+    "red": 1.0
+   },
+   "QID203_5": {
+    "red": 1.0
+   },
+   "QID203_6": {
+    "red": 1.0
+   },
+   "QID288_1": {
+    "extremely beneficial": 0.4946236559139785,
+    "very beneficial": 0.4946236559139785,
+    "moderately beneficial": 0.010752688172043012
+   },
+   "QID288_2": {
+    "slightly beneficial": 0.5591397849462365,
+    "neutral": 0.26881720430107525,
+    "moderately beneficial": 0.10752688172043011,
+    "not at all beneficial": 0.043010752688172046,
+    "low benefit": 0.021505376344086023
+   },
+   "QID288_3": {
+    "very beneficial": 0.043010752688172046,
+    "moderately beneficial": 0.8924731182795699,
+    "neutral": 0.053763440860215055,
+    "slightly beneficial": 0.010752688172043012
+   },
+   "QID288_4": {
+    "moderately beneficial": 0.7419354838709677,
+    "slightly beneficial": 0.21505376344086022,
+    "very beneficial": 0.021505376344086023,
+    "low benefit": 0.021505376344086023
+   },
+   "QID289_1": {
+    "slightly risky": 0.5591397849462365,
+    "low risk": 0.44086021505376344
+   },
+   "QID289_2": {
+    "very risky": 0.11827956989247312,
+    "moderately risky": 0.8494623655913979,
+    "extremely risky": 0.03225806451612903
+   },
+   "QID289_3": {
+    "moderately risky": 0.3978494623655914,
+    "very risky": 0.6021505376344086
+   },
+   "QID289_4": {
+    "moderately risky": 0.45161290322580644,
+    "very risky": 0.5483870967741935
+   },
+   "QID198_1": {
+    "1": 1.0
+   },
+   "QID198_2": {
+    "1": 1.0
+   },
+   "QID198_3": {
+    "1": 1.0
+   },
+   "QID198_4": {
+    "1": 1.0
+   },
+   "QID198_5": {
+    "1": 1.0
+   },
+   "QID198_6": {
+    "1": 1.0
+   },
+   "QID198_7": {
+    "1": 1.0
+   },
+   "QID198_8": {
+    "1": 1.0
+   },
+   "QID198_9": {
+    "1": 1.0
+   },
+   "QID198_10": {
+    "1": 1.0
+   },
+   "QID159_1": {
+    "Moderately probable": 0.06382978723404255,
+    "Somewhat probable": 0.9361702127659575
+   },
+   "QID159_2": {
+    "Moderately probable": 0.8723404255319149,
+    "Somewhat probable": 0.1276595744680851
+   },
+   "QID159_3": {
+    "Somewhat probable": 0.09090909090909091,
+    "Very improbable": 0.9090909090909091
+   }
+  },
+  "gate": {
+   "pass": false,
+   "d1": "N/A(no anchor)",
+   "d2": false
+  }
+ }
+}

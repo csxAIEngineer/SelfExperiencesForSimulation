@@ -6,7 +6,7 @@ import json
 import sys
 from pathlib import Path
 
-from .core import ROOT, REPO, OUT, load_catalog, load_gold, load_model, compute, SAMPLE, W13, W4, YES_OPTION, NO_OPTION
+from .core import ROOT, REPO, DATA, OUT, load_catalog, load_gold, load_model, compute, SAMPLE, W13, W4, YES_OPTION, NO_OPTION
 from .anchors import noise_floor, retest_anchor, gate
 
 KNOWN = ["01:gemini-3.8-flash", "01:claude-opus-5-5", "01:gemini-3.5-flash",
@@ -29,7 +29,7 @@ def main(argv=None):
     if args.config:
         cfg = json.loads(Path(args.config).read_text(encoding="utf-8"))
         for k, v in cfg.items():
-            if hasattr(args, k):
+            if hasattr(args, k) and v is not None:
                 setattr(args, k, v)
     storages = args.storages or (KNOWN if args.all_known else KNOWN[:1])
     items = load_catalog()
@@ -87,8 +87,9 @@ def main(argv=None):
                          "D3_tvd": b["D3"]["mean_tvd"], "D3_top1": b["D3"]["mean_top1"],
                          "D4_sd": b["D4"]["sd_ratio"], "D4_ks": b["D4"]["ks"],
                          "gate": b["gate"]["pass"]})
-            print(f"{exp}:{storage:36s} D1={b['D1']['micro']:.4f} D2r={b['D2']['pearson']:.4f} "
-                  f"D3tvd={b['D3']['mean_tvd']:.4f} D4sd={b['D4']['sd_ratio']:.3f} "
+            fmt = lambda v: f"{v:.4f}" if isinstance(v, (int, float)) else "  None"
+            print(f"{exp}:{storage:36s} D1={fmt(b['D1']['micro'])} D2r={fmt(b['D2']['pearson'])} "
+                  f"D3tvd={fmt(b['D3']['mean_tvd'])} D4sd={fmt(b['D4']['sd_ratio'])} "
                   f"gate={b['gate']['pass']}")
         else:
             print(f"{exp}:{storage:36s} B: no model data")
