@@ -279,18 +279,18 @@ def compute(items, gold, model, pids, cls, ref=None):
         scal_h.append(sh)
     if cls == "N":
         # human scalar = modal-match self-consistency (single-administration proxy);
-        # modal computed over REF population so noise-floor resamples keep construct fixed
+        # modal per column computed ONCE over REF population (O(P*C), not O(P^2*C))
+        modals = {}
+        for c in cols:
+            cnt = defaultdict(int)
+            for q in ref:
+                if (q, c) in gold:
+                    cnt[gold[(q, c)]] += 1
+            modals[c] = max(cnt, key=cnt.get) if cnt else None
         scal_h = []
         for p in sorted(per_person):
             cs = [c for c in cols if (p, c) in gold and (p, c) in model]
-            vals = []
-            for c in cs:
-                cnt = defaultdict(int)
-                for q in ref:
-                    if (q, c) in gold:
-                        cnt[gold[(q, c)]] += 1
-                modal = max(cnt, key=cnt.get) if cnt else None
-                vals.append(1 if gold[(p, c)] == modal else 0)
+            vals = [1 if gold[(p, c)] == modals[c] else 0 for c in cs]
             scal_h.append(float(np.mean(vals)) if vals else 0.0)
     n = len(scal_m)
     r = _pearson(scal_m, scal_h)
@@ -386,43 +386,47 @@ def noise_floor(items, gold, pids, cls, B=1000, seed=42):
             "D2_r_ci": ci(rs), "D3_tvd_ci": ci(tvds), "D4_ks_ci": ci(kss)}
 
 
-def retest_anchor(items, gold13, gold4, pids):
+def retest_anchor(items, gold13, gold4, pids, B=1000, seed=42):
+    """Human retest anchor (wave1_3 vs wave4) on binary items; vectorized bootstrap."""
     cols = [c for c, m in items.items() if m["cls"] == "B"]
-    pairs = [(p, c) for p in pids for c in cols if (p, c) in gold13 and (p, c) in gold4]
-    acc = np.mean([1 if gold13[k] == gold4[k] else 0 for k in pairs]) if pairs else None
-    # person rates
-    sm, sh = [], []
-    for p in pids:
-        cs = [c for c in cols if (p, c) in gold13 and (p, c) in gold4]
-        if not cs:
-            continue
-        yes = _yes_label(items, cols)
-        sm.append(np.mean([1 if gold4[(p, c)] in yes else 0 for c in cs]))
-        sh.append(np.mean([1 if gold13[(p, c)] in yes else 0 for c in cs]))
-    r = _pearson(sm, sh)
-    rng = np.random.default_rng(42)
+    cols = [c for c in cols if any((p, c) in gold13 and (p, c) in gold4 for p in pids)]
+    P, C = len(pids), len(cols)
+    pidx = {p: i for i, p in enumerate(pids)}
+    cidx = {c: j for j, c in enumerate(cols)}
+    M13 = np.full((P, C), np.nan)
+    M4 = np.full((P, C), np.nan)
+    for (p, c), v in gold13.items():
+        if c in cidx and p in pidx:
+            code = code_purchase(v, BOOK)
+            if code is not None:
+                M13[pidx[p], cidx[c]] = code
+    for (p, c), v in gold4.items():
+        if c in cidx and p in pidx:
+            code = code_purchase(v, BOOK)
+            if code is not None:
+                M4[pidx[p], cidx[c]] = code
+    both = ~np.isnan(M13) & ~np.isnan(M4)
+    acc = float(np.mean(M13[both] == M4[both])) if both.any() else None
+    rows = both.all(axis=1)
+    r13 = np.nanmean(np.where(both, M13, np.nan), axis=1)
+    r4 = np.nanmean(np.where(both, M4, np.nan), axis=1)
+    r = _pearson(r4[rows], r13[rows])
+    rng = np.random.default_rng(seed)
     accs, rs = [], []
-    idx = np.arange(len(pids))
-    for _ in range(1000):
-        s = rng.choice(idx, size=len(idx), replace=True)
-        pp = [pids[i] for i in s]
-        ks = [(p, c) for p in set(pp) for c in cols if (p, c) in gold13 and (p, c) in gold4]
-        if ks:
-            accs.append(np.mean([1 if gold13[k] == gold4[k] else 0 for k in ks]))
-        a, b = [], []
-        for p in set(pp):
-            cs = [c for c in cols if (p, c) in gold13 and (p, c) in gold4]
-            if cs:
-                yes = _yes_label(items, cols)
-                a.append(np.mean([1 if gold4[(p, c)] in yes else 0 for c in cs]))
-                b.append(np.mean([1 if gold13[(p, c)] in yes else 0 for c in cs]))
-        rr = _pearson(a, b)
-        if rr is not None:
-            rs.append(rr)
-    return {"D1_acc": float(acc) if acc is not None else None,
-            "D1_acc_ci": (float(np.percentile(accs, 2.5)), float(np.percentile(accs, 97.5))) if accs else None,
-            "D2_r": r,
-            "D2_r_ci": (float(np.percentile(rs, 2.5)), float(np.percentile(rs, 97.5))) if rs else None}
+    for _ in range(B):
+        s = rng.integers(0, P, P)
+        b = both[s]
+        if b.any():
+            accs.append(float(np.mean(M13[s][b] == M4[s][b])))
+        rw = rows[s]
+        if rw.sum() >= 4:
+            rr = _pearson(r4[s][rw], r13[s][rw])
+            if rr is not None:
+                rs.append(rr)
+    def ci(a):
+        return (float(np.percentile(a, 2.5)), float(np.percentile(a, 97.5))) if a else None
+    return {"D1_acc": acc, "D1_acc_ci": ci(accs), "D2_r": r, "D2_r_ci": ci(rs),
+            "B": B, "seed": seed, "method": "human-retest-wave13-vs-wave4"}
 
 
 def gate(res, anchor, cls):
