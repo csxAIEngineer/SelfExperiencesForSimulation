@@ -1,6 +1,5 @@
 # 04 reasoning_effort 开 / 关对照
 
-
 ## 如何复现
 
 ```bash
@@ -9,16 +8,19 @@ python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements-dev.txt
 python3 scripts/verify_locks.py
 python3 -m pytest tests -q
-python3 ../../fetch_outputs.py --exp 04 01   # 取 04 八臂 + 01 默认臂 raw（Release data-v2，sha256 校验）
+python3 ../../fetch_outputs.py --exp 04   # 一键取回 raw（Release data-v2，sha256 校验）到 output/responses/
 cd simulation
-python3 evaluate.py                 # 离线：12 行口径 + G1 四分数 + 曲线（无需密钥）
-python3 simulate.py --reasoning medium   # 在线：需 CR_API_KEY
+python3 simulate.py --reasoning medium
 python3 simulate.py --reasoning none
 python3 probe_reasoning.py          # 会调用 API 做短探测
+python3 evaluate.py  # 计算分数
 ```
-在线仿真需要 `CR_API_KEY`，尚未在本仓库从头重跑。**离线评测已可完全复现**（2026-11-29 核）：`evaluate.py` 复现归档 12 行的 `individual_accuracy_micro / matched_mean_tvd / matched_mean_top1_acc`（12/12 逐一致，含默认臂），并产出 G1 四分数（与 13 计分卡 suite 4 · wave4 逐一致）与 0–200% 需求曲线。matched 口径注意：**unmapped 模型回复记为第三类**（不丢弃、不强制 0），按"丢弃"算会差 0.0007–0.0127。
 
-**raw 通道**：git 不含 `responses.jsonl`；本机镜像在 `output/responses/`（2026-11-27，4 模型 × medium/none，sha256 与源一致），对外为 Release zip（见 [DATA_RELEASES.md](../../DATA_RELEASES.md)）。`simulation/evaluate.json` 的 `responses_dir` 已指 `output/responses`，无需手改。
+
+
+需要 `CR_API_KEY`。尚未在本仓库从头重跑。
+
+**raw 通道**：git 不含 `responses.jsonl`；本机镜像在 `output/responses/`（2026-11-27，4 模型 × medium/none，sha256 与源一致），对外为 Release zip（见 [DATA_RELEASES.md](../../DATA_RELEASES.md)）。离线评测若用取回的 raw，把配置 `responses_dir` 从运行时目录 `outputs/simulate` 改指 `output/responses`。
 
 > **主线 01–14。** 锁定 Twin-2K-500，n=93，seed 42，人物卡为 `basic-info-v2` 仅人口学。完整目录见根目录 [EXPERIMENTS.md](../EXPERIMENTS.md)。
 
@@ -71,7 +73,6 @@ claude-opus-5-5、deepseek-v4-flash、MiniMax-M3.1-Flash 因显式 `none` 返回
 - **复现核验**：12/12 行 matched/indiv 列与归档逐一致；G1 四分数与 13 计分卡 suite 4 · wave4 逐一致；`pytest tests -q` 23 passed。
 
 ## 原路径（本机权威落盘，不是 git 副本）
-
 
 - 评测：`/Users/shaneson/download/AiAgent/reports/reasoning-on-off/`
 - 回答：`/Users/shaneson/download/AiAgent/raw/tree/outputs/simulate/<model>__reasoning-medium/` 与 `__reasoning-none/`
