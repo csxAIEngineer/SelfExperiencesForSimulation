@@ -43,6 +43,19 @@ T（开放题）暂不纳入；X（多选 MAVR/MAHR）暂不纳入。**人口学
 
 被评存储：01 八模型默认臂；10 M0（gemini-3.8/deepseek）；11 T0（deepseek）；12 P0（deepseek）。N/O 的 model 侧待 14 全题 raw 到位后启用（锚点已就绪）。
 
+## 四维打分（0–100，gate 暂挂）
+
+`src/bench4/scores.py::four_scores`，越高越好；公式与锚：
+
+| 分数 | 公式 | 锚/参照 |
+| --- | --- | --- |
+| S_D1 | 100·clip((acc−chance)/(ceil−chance)) | chance=逐题 1/选项数均值；ceil：B=重测 acc 0.833，N/O=1 |
+| S_D2 | 100·clip(r/ceil) | ceil：B=重测 r 0.824，N/O=噪声底 CI 上界；**r 超 ceil 记 S_D2_over_ceiling=True**（clip 到 100 但标记可疑） |
+| S_D3 | 100·clip(1−tvd) | 分布重叠度；人类噪声带另报 |
+| S_D4 | 100·clip(sdr/ceil) | ceil：B=wave4 sdr_ceiling 0.929，N/O=1 |
+
+读法示例：14 lite O = (25.8, 14.2, 65.3, 32.5) → 配对仅略高于 chance、排序几乎无、分布重叠 65%、离散压缩到 1/3。14 N 的 S_D2=100 带 over_ceiling 标记 = 构念混淆 artifact，不可信。gate 待讨论（当前仍并行输出旧 S_gate 与新关键维 gate 供对照）。
+
 ## G1 分数（B 类兼容旧口径）
 
 B 类同时输出旧 G1 归一化分数（`src/bench4/scores.py`，与 01 evaluate.g1_scores 同公式、同 13 锚点，`--anchors-wave` 默认 wave4）：S_pos/S_r/S_sd/S_gate + criteria1–3。核验：12 存储 S_gate 与各自旧 evaluate 报告 ≤1e-14 一致。**新关键维门控与旧 S_gate 并行报告**，结论口径不同（旧只看排序/离散，新加 D1 答对本人）。

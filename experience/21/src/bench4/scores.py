@@ -56,6 +56,7 @@ def four_scores(acc, chance, r, tvd, sdr, cls, retest, noise, sdr_ceiling):
         acc is not None and ceil1 is not None and ceil1 > chance) else None
     ceil2 = (retest or {}).get("D2_r") if cls == "B" else ((noise or {}).get("D2_r_ci") or [None, None])[1]
     out["S_D2"] = 100 * _clip01(r / ceil2) if (r is not None and ceil2) else None
+    out["S_D2_over_ceiling"] = bool(r is not None and ceil2 and r > ceil2)
     out["S_D3"] = 100 * _clip01(1 - tvd) if tvd is not None else None
     ceil4 = sdr_ceiling if cls == "B" else 1.0
     out["S_D4"] = 100 * _clip01(sdr / ceil4) if (sdr is not None and ceil4) else None
