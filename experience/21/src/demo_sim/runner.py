@@ -64,7 +64,7 @@ class _QwenAdapter:
 
 def load_cr_client(ai_agent_root: Path, env_path: Path, provider: str = "cr"):
     if provider == "qwen":
-        return _QwenAdapter(), QwenError, {"qwen3.6-flash"}
+        return _QwenAdapter(), QwenError, {"qwen3.6-flash", "qwen4-max"}
     root = Path(ai_agent_root)
     if str(root) not in sys.path:
         sys.path.insert(0, str(root))

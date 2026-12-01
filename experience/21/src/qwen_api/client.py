@@ -82,8 +82,13 @@ def _call(messages, model, temperature, max_tokens, retries, timeout):
     host = resolve_qwen_host()
     path = os.environ.get("QWEN_CHAT_PATH", "/compatible-mode/v1/chat/completions")
     url = host + path
-    body = json.dumps({"model": model, "messages": messages,
-                       "temperature": temperature, "max_tokens": max_tokens}).encode("utf-8")
+    payload = {"model": model, "messages": messages,
+               "temperature": temperature, "max_tokens": max_tokens}
+    # qwen4-max defaults thinking ON; disable to match the non-thinking caliber
+    # of qwen3.6-flash / experience 14 (verified 2026-12-01 via reasoning_tokens)
+    if model.startswith("qwen4"):
+        payload["enable_thinking"] = False
+    body = json.dumps(payload).encode("utf-8")
     last = None
     for attempt in range(retries):
         req = urllib.request.Request(url, data=body, headers={
