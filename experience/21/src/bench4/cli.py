@@ -8,6 +8,7 @@ from pathlib import Path
 
 from .core import ROOT, REPO, DATA, OUT, load_catalog, load_gold, load_model, compute, SAMPLE, W13, W4, YES_OPTION, NO_OPTION
 from .anchors import noise_floor, retest_anchor, gate
+from .scores import g1_scores
 
 KNOWN = ["01:gemini-3.8-flash", "01:claude-opus-5-5", "01:gemini-3.5-flash",
          "01:gemini-3.5-flash-lite", "01:gpt-5.6-sol", "01:deepseek-v4-flash",
@@ -25,6 +26,7 @@ def main(argv=None):
     ap.add_argument("--bootstrap", type=int, default=1000)
     ap.add_argument("--selfcheck", action="store_true")
     ap.add_argument("--reanchor", action="store_true")
+    ap.add_argument("--anchors-wave", choices=["wave3", "wave4"], default="wave4")
     ap.add_argument("--out", default=str(OUT))
     args = ap.parse_args(argv)
     if args.config:
@@ -78,6 +80,11 @@ def main(argv=None):
             res.pop("_pairs")
             res.pop("_cols")
             res["gate"] = gate(res, anchors.get(cls, {}), cls)
+            if cls == "B":
+                res["g1"] = g1_scores(res["D3"].get("abs_dmu"), res["D2"]["pearson"],
+                                      res["D4"]["sd_ratio"], res["D2"]["n"],
+                                      REPO / "experience/13/output/anchors/insample93_wave3_anchors.json",
+                                      args.anchors_wave)
             prof[cls] = res
         (out / f"profile__{exp}__{storage}.json").write_text(
             json.dumps(prof, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -87,11 +94,17 @@ def main(argv=None):
                          "D1_micro": b["D1"]["micro"], "D2_r": b["D2"]["pearson"],
                          "D3_tvd": b["D3"]["mean_tvd"], "D3_top1": b["D3"]["mean_top1"],
                          "D4_sd": b["D4"]["sd_ratio"], "D4_ks": b["D4"]["ks"],
-                         "gate": b["gate"]["pass"]})
+                         "gate": b["gate"]["pass"],
+                         "S_pos": (b.get("g1") or {}).get("S_pos"),
+                         "S_r": (b.get("g1") or {}).get("S_r"),
+                         "S_sd": (b.get("g1") or {}).get("S_sd"),
+                         "S_gate": (b.get("g1") or {}).get("S_gate")})
             fmt = lambda v: f"{v:.4f}" if isinstance(v, (int, float)) else "  None"
+            g = b.get("g1") or {}
             print(f"{exp}:{storage:36s} D1={fmt(b['D1']['micro'])} D2r={fmt(b['D2']['pearson'])} "
                   f"D3tvd={fmt(b['D3']['mean_tvd'])} D4sd={fmt(b['D4']['sd_ratio'])} "
-                  f"gate={b['gate']['pass']}")
+                  f"gate={b['gate']['pass']} | S_pos={fmt(g.get('S_pos'))} S_r={fmt(g.get('S_r'))} "
+                  f"S_sd={fmt(g.get('S_sd'))} S_gate={fmt(g.get('S_gate'))}")
         else:
             print(f"{exp}:{storage:36s} B: no model data")
     if rows:

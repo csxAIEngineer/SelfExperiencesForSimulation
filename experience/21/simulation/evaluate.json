@@ -4,5 +4,6 @@
   "bootstrap": 200,
   "seed": 42,
   "selfcheck": true,
-  "out": "outputs/benchmark4"
+  "out": "outputs/benchmark4",
+  "anchors_wave": "wave4"
 }
