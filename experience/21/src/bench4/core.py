@@ -226,7 +226,9 @@ def compute(items, gold, model, pids, cls, ref=None):
                 tol_correct += (d <= 1)
         correct += ok
         per_person[p].append(ok)
-    d1 = {"micro": correct / len(pairs),
+    chance = float(np.mean([1.0 / len(items[c]["options"]) if items[c].get("options") else 0.0
+                            for c in cols])) if cols else 0.0
+    d1 = {"chance": chance, "micro": correct / len(pairs),
           "macro": float(np.mean([np.mean(v) for v in per_person.values()])),
           "n_pairs": len(pairs), "n_persons": len(per_person)}
     if mae:

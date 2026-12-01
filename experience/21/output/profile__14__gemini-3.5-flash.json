@@ -3,6 +3,7 @@
  "storage": "gemini-3.5-flash",
  "B": {
   "D1": {
+   "chance": 0.5,
    "micro": 0.5386617669575869,
    "macro": 0.5383079432376491,
    "n_pairs": 6531,
@@ -298,6 +299,12 @@
    "d1": false,
    "d2": false
   },
+  "scores": {
+   "S_D1": 11.607891289929253,
+   "S_D2": null,
+   "S_D3": 89.25960718713335,
+   "S_D4": null
+  },
   "g1": {
    "anchors_wave": "wave4",
    "anchors_source": "/Users/shaneson/Github/SimulationExperience/experience/13/output/anchors/insample93_wave3_anchors.json",
@@ -311,6 +318,7 @@
  },
  "N": {
   "D1": {
+   "chance": 0.18821390148313225,
    "micro": 0.5329292929292929,
    "macro": 0.5327569695612551,
    "n_pairs": 4950,
@@ -605,10 +613,17 @@
    "pass": true,
    "d1": "N/A(no anchor)",
    "d2": true
+  },
+  "scores": {
+   "S_D1": 42.46382046649423,
+   "S_D2": 100.0,
+   "S_D3": 61.834080973425266,
+   "S_D4": 89.44306595377913
   }
  },
  "O": {
   "D1": {
+   "chance": 0.30922532781228435,
    "micro": 0.5031540424712284,
    "macro": 0.5033389704235941,
    "n_pairs": 41534,
@@ -2631,6 +2646,12 @@
    "pass": false,
    "d1": "N/A(no anchor)",
    "d2": false
+  },
+  "scores": {
+   "S_D1": 28.074091663604683,
+   "S_D2": 15.864072209801128,
+   "S_D3": 69.44053657316019,
+   "S_D4": 32.091512526234204
   }
  }
 }

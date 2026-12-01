@@ -41,3 +41,22 @@ def g1_scores(dmu, r, sdr, n, anchors_path: Path, wave: str = "wave4") -> dict:
     out.update({"S_pos": s_pos, "S_r": s_r, "S_sd": s_sd, "S_sd_star": s_sd_star,
                 "S_gate": s_gate, "g1_criteria_1_3_pass": bool(c1 and c2 and c3)})
     return out
+
+def four_scores(acc, chance, r, tvd, sdr, cls, retest, noise, sdr_ceiling):
+    """0-100 scores for the four dims (gate deferred). Higher = better.
+
+    S_D1: above-chance fraction toward ceiling (B: human retest acc; N/O: 1.0)
+    S_D2: r / reliability ceiling (B: retest r; N/O: noise-floor CI high)
+    S_D3: 100*(1-tvd) distribution overlap (human noise band reported separately)
+    S_D4: sdr / dispersion ceiling (B: wave4 sdr_ceiling; N/O: 1.0)
+    """
+    out = {}
+    ceil1 = (retest or {}).get("D1_acc") if cls == "B" else 1.0
+    out["S_D1"] = 100 * _clip01((acc - chance) / (ceil1 - chance)) if (
+        acc is not None and ceil1 is not None and ceil1 > chance) else None
+    ceil2 = (retest or {}).get("D2_r") if cls == "B" else ((noise or {}).get("D2_r_ci") or [None, None])[1]
+    out["S_D2"] = 100 * _clip01(r / ceil2) if (r is not None and ceil2) else None
+    out["S_D3"] = 100 * _clip01(1 - tvd) if tvd is not None else None
+    ceil4 = sdr_ceiling if cls == "B" else 1.0
+    out["S_D4"] = 100 * _clip01(sdr / ceil4) if (sdr is not None and ceil4) else None
+    return out

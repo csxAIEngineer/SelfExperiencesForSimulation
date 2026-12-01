@@ -3,6 +3,7 @@
  "storage": "deepseek-flash__dual-path-P0",
  "B": {
   "D1": {
+   "chance": 0.5,
    "micro": 0.624731182795699,
    "macro": 0.624731182795699,
    "n_pairs": 3720,
@@ -192,6 +193,12 @@
    "pass": false,
    "d1": false,
    "d2": false
+  },
+  "scores": {
+   "S_D1": 37.449556093623904,
+   "S_D2": 24.40410126184657,
+   "S_D3": 93.97849462365592,
+   "S_D4": 63.25821188587558
   },
   "g1": {
    "anchors_wave": "wave4",

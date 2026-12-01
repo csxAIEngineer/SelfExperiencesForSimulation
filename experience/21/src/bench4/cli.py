@@ -8,7 +8,7 @@ from pathlib import Path
 
 from .core import ROOT, REPO, DATA, OUT, load_catalog, load_gold, load_model, compute, SAMPLE, W13, W4, YES_OPTION, NO_OPTION
 from .anchors import noise_floor, retest_anchor, gate
-from .scores import g1_scores
+from .scores import g1_scores, four_scores
 
 KNOWN = ["01:gemini-3.8-flash", "01:claude-opus-5-5", "01:gemini-3.5-flash",
          "01:gemini-3.5-flash-lite", "01:gpt-5.6-sol", "01:deepseek-v4-flash",
@@ -80,6 +80,12 @@ def main(argv=None):
             res.pop("_pairs")
             res.pop("_cols")
             res["gate"] = gate(res, anchors.get(cls, {}), cls)
+            res["scores"] = four_scores(res["D1"]["micro"], res["D1"].get("chance", 0.0),
+                                        res["D2"]["pearson"], res["D3"]["mean_tvd"],
+                                        res["D4"]["sd_ratio"], cls,
+                                        anchors.get("B") if cls == "B" else None,
+                                        anchors.get(cls),
+                                        (json.loads((REPO / "experience/13/output/anchors/insample93_wave3_anchors.json").read_text(encoding="utf-8"))["secondary_wave_anchors"]["g1"]["sdr_ceiling"]) if cls == "B" else 1.0)
             if cls == "B":
                 res["g1"] = g1_scores(res["D3"].get("abs_dmu"), res["D2"]["pearson"],
                                       res["D4"]["sd_ratio"], res["D2"]["n"],
@@ -105,7 +111,14 @@ def main(argv=None):
                   f"D3tvd={fmt(b['D3']['mean_tvd'])} D4sd={fmt(b['D4']['sd_ratio'])} "
                   f"gate={b['gate']['pass']} | S_pos={fmt(g.get('S_pos'))} S_r={fmt(g.get('S_r'))} "
                   f"S_sd={fmt(g.get('S_sd'))} S_gate={fmt(g.get('S_gate'))}")
-        else:
+        for cls in ("B", "N", "O"):
+            rr = prof.get(cls)
+            if not rr:
+                continue
+            sc = rr.get("scores") or {}
+            print(f"    {cls} scores: S_D1={fmt(sc.get('S_D1'))} S_D2={fmt(sc.get('S_D2'))} "
+                  f"S_D3={fmt(sc.get('S_D3'))} S_D4={fmt(sc.get('S_D4'))}")
+        if not b:
             print(f"{exp}:{storage:36s} B: no model data")
     if rows:
         with (out / "summary.csv").open("w", newline="", encoding="utf-8") as f:
