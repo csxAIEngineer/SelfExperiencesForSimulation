@@ -97,7 +97,7 @@ def main(argv=None):
                                       REPO / "experience/13/output/anchors/insample93_wave3_anchors.json",
                                       args.anchors_wave)
             prof[cls] = res
-        (out / f"profile__{exp}__{storage}.json").write_text(
+        (out / f"profile__{exp}__{storage.replace('/', '__')}.json").write_text(
             json.dumps(prof, ensure_ascii=False, indent=1), encoding="utf-8")
         b = prof.get("B")
         if b:
@@ -166,7 +166,7 @@ def main(argv=None):
                 if isinstance(r.get("buy"), int):
                     r["answer"] = YES_OPTION if r["buy"] == 1 else NO_OPTION
             pp = score_pricing_persons(resp, outcomes)
-            prof = json.loads((out / f"profile__{exp}__{storage}.json").read_text(encoding="utf-8"))
+            prof = json.loads((out / f"profile__{exp}__{storage.replace('/', '__')}.json").read_text(encoding="utf-8"))
             b = prof.get("B")
             if not b or not pp:
                 continue
