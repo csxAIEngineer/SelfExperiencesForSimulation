@@ -89,6 +89,7 @@ def cmd_simulate(args: argparse.Namespace) -> int:
                 subject_ids=subjects,
                 dry_run=bool(args.dry_run),
                 provider=str(config.get("provider") or "cr"),
+                workers=int(config.get("workers") or 1),
             )
         finally:
             lock.close()

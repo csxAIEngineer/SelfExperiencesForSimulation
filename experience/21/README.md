@@ -18,6 +18,12 @@ python3 evaluate.py                 # 离线：四维 profile + 锚点 + 关键�
 
 > **评测基础设施，不是新施测。** 21 不模拟模型，只把既有实验的回答按四维 benchmark 重评。设计公式见仓库根 [benchmark_design.md](../../benchmark_design.md)。
 
+## 全题 simulate（Qwen Token Plan，2026-12-01 新增）
+
+21 现亦承载"Demographics-only 93 人全题（非人口学）模拟"（与 14 同设计）：`scripts/simulate.py`（provider=qwen，model=qwen3.6-flash，温度 0，8 并发），responses 落 `output/responses/qwen3.6-flash/`，评測同目录闭环（`--storages 21:qwen3.6-flash`）。
+接口：`src/qwen_api/client.py`，prod host `https://token-plan.maas.qianwenaiapi.com`、key `TOKE_PLAN_QWEN_API_KEY`（.env，gitignore）、chat path `/compatible-mode/v1/chat/completions`（实测探测确定）；`config/qwen.json` env 优先于 QWEN_BASE_URL。
+pilot（5 人）已验证：80 批 / 3,267 行 / 解析 ok 率 ~91%（批级）；全量 93 人后台运行中。
+
 ## 目的
 
 把"像不像真人"拆成四个不可互代的维度，并按题型（测量尺度）换估计量：

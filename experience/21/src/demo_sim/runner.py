@@ -53,11 +53,13 @@ class _QwenAdapter:
     """CRClient-shaped adapter over qwen_api.client (Token Plan prod)."""
 
     def chat(self, messages, *, model, temperature, timeout):
-        from qwen_api.client import chat as _qchat
+        from types import SimpleNamespace
+        from qwen_api.client import chat_payload as _qpayload
         try:
-            return _qchat(messages, model=model, temperature=temperature, timeout=timeout)
+            payload = _qpayload(messages, model=model, temperature=temperature, timeout=timeout)
         except RuntimeError as exc:
             raise QwenError(str(exc)) from exc
+        return SimpleNamespace(content=payload["choices"][0]["message"]["content"], raw=payload)
 
 
 def load_cr_client(ai_agent_root: Path, env_path: Path, provider: str = "cr"):
@@ -364,6 +366,7 @@ def run_model(
     sleep: Callable[[float], None] = time.sleep,
     client: Any | None = None,
     provider: str = "cr",
+    workers: int = 1,
 ) -> dict[str, Any]:
     if dry_run:
         client = None
@@ -386,28 +389,36 @@ def run_model(
     completed_batches = 0
     cache_hits = 0
     api_calls = 0
-    for sid in wanted:
+    import threading
+    from concurrent.futures import ThreadPoolExecutor
+    lock = threading.Lock()
+    tasks = [(sid, batch) for sid in wanted for batch in by_id[sid]["batches"]]
+
+    def _one(task):
+        nonlocal completed_batches, cache_hits, api_calls
+        sid, batch = task
         person = by_id[sid]
-        for batch in person["batches"]:
-            if dry_run:
-                messages = build_messages(str(person["card_text"]), batch["items"])
-                key = cache_key(messages, model=model, temperature=temperature)
+        if dry_run:
+            messages = build_messages(str(person["card_text"]), batch["items"])
+            key = cache_key(messages, model=model, temperature=temperature)
+            with lock:
                 completed_batches += 1
-                continue
-            result = run_batch(
-                client=client,
-                cr_error=cr_error,
-                person=person,
-                batch=batch,
-                model=model,
-                temperature=temperature,
-                cache_dir=cache_dir,
-                model_dir=model_dir,
-                timeout=timeout,
-                attempts=attempts,
-                parse_retries=parse_retries,
-                sleep=sleep,
-            )
+            return
+        result = run_batch(
+            client=client,
+            cr_error=cr_error,
+            person=person,
+            batch=batch,
+            model=model,
+            temperature=temperature,
+            cache_dir=cache_dir,
+            model_dir=model_dir,
+            timeout=timeout,
+            attempts=attempts,
+            parse_retries=parse_retries,
+            sleep=sleep,
+        )
+        with lock:
             completed_batches += 1
             if result.get("from_cache"):
                 cache_hits += 1
@@ -423,8 +434,15 @@ def run_model(
                 "elapsed_seconds": round(time.time() - started, 2),
             }
             progress_path.write_text(json.dumps(progress, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-            if sleep_seconds and not result.get("from_cache") and result.get("n_api_calls"):
-                sleep(sleep_seconds)
+        if sleep_seconds and not result.get("from_cache") and result.get("n_api_calls"):
+            sleep(sleep_seconds)
+
+    if workers > 1 and not dry_run:
+        with ThreadPoolExecutor(max_workers=workers) as ex:
+            list(ex.map(_one, tasks))
+    else:
+        for task in tasks:
+            _one(task)
     compiled = compile_responses(model_dir, {"people": [by_id[sid] for sid in wanted], "subject_ids": wanted}, model)
     manifest = {
         "dataset": "twin2k_500",

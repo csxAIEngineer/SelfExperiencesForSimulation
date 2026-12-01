@@ -28,5 +28,5 @@ if env.is_file():
 from demo_sim.cli import main as _cli_main  # noqa: E402
 
 if __name__ == "__main__":
-    raise SystemExit(_cli_main(["sim", "--config", str(ROOT / "config" / "simulate.json"),
+    raise SystemExit(_cli_main(["simulate", "--config", str(ROOT / "config" / "simulate.json"),
                                 *sys.argv[1:]]))
