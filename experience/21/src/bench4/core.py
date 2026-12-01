@@ -236,6 +236,16 @@ def compute(items, gold, model, pids, cls, ref=None):
     if cls == "O":
         d1["tol1_micro"] = tol_correct / len(pairs)
     # person scalars
+    modals = {}
+    if cls == "N":
+        # non-modal rate (idiosyncrasy) scalar, same construct both sides;
+        # modal per column over REF population (de-confounds "modal-ness")
+        for c in cols:
+            cnt = defaultdict(int)
+            for q in ref:
+                if (q, c) in gold:
+                    cnt[gold[(q, c)]] += 1
+            modals[c] = max(cnt, key=cnt.get) if cnt else None
     scal_m, scal_h = [], []
     for p in sorted(per_person):
         if cls == "B":
@@ -258,8 +268,8 @@ def compute(items, gold, model, pids, cls, ref=None):
                 continue
             sm, sh = float(np.mean(mv)), float(np.mean(hv))
         elif cls == "N":
-            sm = np.mean([1 if model[(p, c)] == gold[(p, c)] else 0 for c in cs])
-            sh = 0.0  # replaced below by modal-match self-consistency scalar
+            sm = float(np.mean([1 if model[(p, c)] != modals[c] else 0 for c in cs]))
+            sh = float(np.mean([1 if gold[(p, c)] != modals[c] else 0 for c in cs]))
         else:
             mv, hv = [], []
             for c in cs:
@@ -278,21 +288,6 @@ def compute(items, gold, model, pids, cls, ref=None):
             sm, sh = float(np.mean(mv)), float(np.mean(hv))
         scal_m.append(sm)
         scal_h.append(sh)
-    if cls == "N":
-        # human scalar = modal-match self-consistency (single-administration proxy);
-        # modal per column computed ONCE over REF population (O(P*C), not O(P^2*C))
-        modals = {}
-        for c in cols:
-            cnt = defaultdict(int)
-            for q in ref:
-                if (q, c) in gold:
-                    cnt[gold[(q, c)]] += 1
-            modals[c] = max(cnt, key=cnt.get) if cnt else None
-        scal_h = []
-        for p in sorted(per_person):
-            cs = [c for c in cols if (p, c) in gold and (p, c) in model]
-            vals = [1 if gold[(p, c)] == modals[c] else 0 for c in cs]
-            scal_h.append(float(np.mean(vals)) if vals else 0.0)
     n = len(scal_m)
     r = _pearson(scal_m, scal_h)
     lo, hi = _fisher_ci(r, n)
