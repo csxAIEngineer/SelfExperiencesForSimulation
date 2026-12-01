@@ -1,0 +1,31 @@
+{
+  "dataset": "twin2k_500",
+  "sample_size": 93,
+  "seed": 42,
+  "max_items_per_batch": 45,
+  "timeout": 600,
+  "attempts": 3,
+  "parse_retries": 1,
+  "sleep_seconds": 1.5,
+  "provider": "qwen",
+  "ai_agent_root": ".",
+  "env_path": ".env",
+  "output_dir": "output/responses",
+  "report_dir": "outputs/reports/demographics-only-93",
+  "paths": {
+    "question_catalog": "../../data/twin2k/question_catalog_and_human_response_csv/question_catalog.json",
+    "wave1_3_response_label": "../../data/twin2k/question_catalog_and_human_response_csv/wave1_3_response_label.csv",
+    "wave4_response_label": "../../data/twin2k/question_catalog_and_human_response_csv/wave4_response_label.csv",
+    "sample": "persona/sample.json",
+    "cards": "persona/cards.jsonl",
+    "outcomes": "../../data/prepro/outcomes/twin2k_500/outcomes.jsonl"
+  },
+  "models": [
+    {"id": "qwen3.6-flash", "temperature": 0.0}
+  ],
+  "notes": [
+    "Qwen Token Plan prod via src/qwen_api (TOKE_PLAN_QWEN_API_KEY in gitignored .env).",
+    "Demographics-only 93 full-question (non-demographic) simulation, same design as experience 14.",
+    "Run from experience/21 root: python3 scripts/simulate.py [--limit-subjects N]"
+  ]
+}
