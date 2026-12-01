@@ -57,8 +57,8 @@ class _QwenAdapter:
         from qwen_api.client import chat_payload as _qpayload
         try:
             payload = _qpayload(messages, model=model, temperature=temperature, timeout=timeout)
-        except RuntimeError as exc:
-            raise QwenError(str(exc)) from exc
+        except Exception as exc:
+            raise QwenError(str(exc) or type(exc).__name__) from exc
         return SimpleNamespace(content=payload["choices"][0]["message"]["content"], raw=payload)
 
 

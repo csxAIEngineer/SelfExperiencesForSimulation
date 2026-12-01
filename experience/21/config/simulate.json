@@ -3,7 +3,7 @@
   "sample_size": 93,
   "seed": 42,
   "max_items_per_batch": 45,
-  "timeout": 600,
+  "timeout": 900,
   "attempts": 3,
   "parse_retries": 1,
   "sleep_seconds": 0.5,

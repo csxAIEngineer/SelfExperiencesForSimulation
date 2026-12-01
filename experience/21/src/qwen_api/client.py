@@ -92,7 +92,7 @@ def _call(messages, model, temperature, max_tokens, retries, timeout):
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 return json.loads(resp.read().decode("utf-8"))
-        except (urllib.error.URLError, urllib.error.HTTPError, KeyError, ValueError) as exc:
+        except (urllib.error.URLError, urllib.error.HTTPError, KeyError, ValueError, TimeoutError, OSError) as exc:
             last = exc
             if isinstance(exc, urllib.error.HTTPError) and exc.code in (400, 401, 403, 404):
                 raise RuntimeError(f"qwen HTTP {exc.code}: {exc.read().decode('utf-8', 'ignore')[:300]}") from exc
