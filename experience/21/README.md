@@ -60,6 +60,12 @@ T（开放题）暂不纳入；X（多选 MAVR/MAHR）暂不纳入。**人口学
 
 B 类同时输出旧 G1 归一化分数（`src/bench4/scores.py`，与 01 evaluate.g1_scores 同公式、同 13 锚点，`--anchors-wave` 默认 wave4）：S_pos/S_r/S_sd/S_gate + criteria1–3。核验：12 存储 S_gate 与各自旧 evaluate 报告 ≤1e-14 一致。**新关键维门控与旧 S_gate 并行报告**，结论口径不同（旧只看排序/离散，新加 D1 答对本人）。
 
+## 报数模板（孪生效果 = tier 标签）
+
+运行时自动生成 `outputs/benchmark4/twin_report.md`（已核副本在 `output/twin_report.md`），每存储×题型一行：
+`<模型> [<题型>] **T2/T1/T3** (T1=…, T2=…)；四维分 (…)；口径限定`。
+纪律：T2 不蕴含 T1（3.5 即 T2✓T1✗，须显式注明）；T2 结论带"分数50+wave4锚"限定；T3≠实验失败（机制结论照报）。
+
 ## 门控 v2（2026-12-01 定稿：混合哲学 / T2=D1+D2+D4 / 按题型标签无总 gate）
 
 `scores.py::tiers`，T1/T2 独立判定，tier=最高过者：

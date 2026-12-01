@@ -113,3 +113,29 @@ def test_gate_key_dims():
     assert g["pass"] is False  # synthetic model far below anchors
     g2 = b4.gate(res, {}, "N")
     assert g2["d1"] == "N/A(no anchor)"
+
+def test_tiers_v2():
+    from bench4.scores import tiers
+    noise = {"D3_tvd_ci": (0.05, 0.09), "D4_ks_ci": (0.07, 0.25)}
+    good = {"scores": {"S_D1": 60, "S_D2": 55, "S_D3": 90, "S_D4": 65, "S_D2_over_ceiling": False},
+            "D2": {"ci_low": 0.3}, "D3": {"mean_tvd": 0.06}, "D4": {"ks": 0.2}}
+    t = tiers(good, noise)
+    assert t["T1"] and t["T2"] and t["tier"] == "T2"
+    # individual pass but distribution fail -> T2 with T1 False (independence)
+    bad_dist = {**good, "D3": {"mean_tvd": 0.12}}
+    t = tiers(bad_dist, noise)
+    assert t["T2"] and not t["T1"] and t["tier"] == "T2"
+    # distribution pass but individual fail -> T1
+    bad_ind = {**good, "scores": {**good["scores"], "S_D2": 20}}
+    t = tiers(bad_ind, noise)
+    assert t["T1"] and not t["T2"] and t["tier"] == "T1"
+    # over-ceiling blocks T2 even if scores high
+    over = {**good, "scores": {**good["scores"], "S_D2_over_ceiling": True}}
+    assert not tiers(over, noise)["T2"]
+    # negative r -> S_D2 0 -> T3
+    neg = {**good, "scores": {**good["scores"], "S_D2": 0}, "D2": {"ci_low": -0.1},
+           "D3": {"mean_tvd": 0.3}, "D4": {"ks": 0.4}}
+    assert tiers(neg, noise)["tier"] == "T3"
+    # negative r alone does not block T1 (independence)
+    neg2 = {**good, "scores": {**good["scores"], "S_D2": 0}, "D2": {"ci_low": -0.1}}
+    assert tiers(neg2, noise)["tier"] == "T1"

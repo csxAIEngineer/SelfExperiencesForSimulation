@@ -70,6 +70,7 @@ def main(argv=None):
             anchors[cls] = noise_floor(items, gold, pids, cls, B=args.bootstrap)
     apath.write_text(json.dumps(anchors, ensure_ascii=False, indent=1), encoding="utf-8")
     rows = []
+    report_rows = []
     for spec in storages:
         exp, storage = spec.split(":", 1)
         model = load_model(exp, storage, items)
@@ -121,16 +122,35 @@ def main(argv=None):
                 continue
             sc = rr.get("scores") or {}
             ti = rr.get("tiers") or {}
-            print(f"    {cls} scores: S_D1={fmt(sc.get('S_D1'))} S_D2={fmt(sc.get('S_D2'))} "
-                  f"S_D3={fmt(sc.get('S_D3'))} S_D4={fmt(sc.get('S_D4'))} "
-                  f"| T1={ti.get('T1')} T2={ti.get('T2')} tier={ti.get('tier')}")
+            print(f"    {cls} **{ti.get('tier')}** (T1={ti.get('T1')} T2={ti.get('T2')}) "
+                  f"scores=({fmt(sc.get('S_D1'))},{fmt(sc.get('S_D2'))},{fmt(sc.get('S_D3'))},{fmt(sc.get('S_D4'))})")
+            report_rows.append({"exp": exp, "storage": storage, "class": cls,
+                                "S_D1": sc.get("S_D1"), "S_D2": sc.get("S_D2"),
+                                "S_D3": sc.get("S_D3"), "S_D4": sc.get("S_D4"),
+                                "T1": ti.get("T1"), "T2": ti.get("T2"), "tier": ti.get("tier"),
+                                "gate_old_keydim": (rr.get("gate") or {}).get("pass"),
+                                "S_gate_old": (rr.get("g1") or {}).get("S_gate")})
         if not b:
             print(f"{exp}:{storage:36s} B: no model data")
-    if rows:
+    if report_rows:
         with (out / "summary.csv").open("w", newline="", encoding="utf-8") as f:
-            w = csv.DictWriter(f, fieldnames=list(rows[0]))
+            w = csv.DictWriter(f, fieldnames=list(report_rows[0]))
             w.writeheader()
-            w.writerows(rows)
+            w.writerows(report_rows)
+        lines = ["# Twin-2K 四维 benchmark 孪生效果报告（gate v2）", "",
+                 "口径：T2=个体级孪生（S_D1/S_D2/S_D4≥50 ∧ D2 CI>0 ∧ 无 over_ceiling；分数50哲学+wave4锚）；",
+                 "T1=分布级可用（tvd/ks ≤ 人类噪声带 CI 上界）；T3=未达标仅描述。T1/T2 独立，T2 不蕴含 T1。", ""]
+        for r in report_rows:
+            f4 = lambda v: "None" if v is None else f"{v:.1f}"
+            note = ""
+            if r["T2"] and not r["T1"]:
+                note = " **注意：个体级过但分布级未过（T2 不蕴含 T1）**"
+            if r["tier"] == "T2":
+                note += "（严格锚判据下会落 T3，引用须带口径限定）"
+            lines.append(f"- {r['exp']}:{r['storage']} [{r['class']}] **{r['tier']}** "
+                         f"(T1={r['T1']}, T2={r['T2']})；四维分 ({f4(r['S_D1'])}, {f4(r['S_D2'])}, "
+                         f"{f4(r['S_D3'])}, {f4(r['S_D4'])}){note}")
+        (out / "twin_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     if args.selfcheck:
         sys.path.insert(0, str(ROOT / "src"))
         from popbench.evaluate.person import score_pricing_persons
