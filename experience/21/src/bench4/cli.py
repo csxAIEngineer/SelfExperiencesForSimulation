@@ -62,6 +62,9 @@ def main(argv=None):
                     if c in items and v and str(v).strip():
                         g4[(str(row["pid"]), c)] = str(v).strip()
         anchors["B"] = retest_anchor(items, g13, g4, pids)
+        bn = noise_floor(items, gold, pids, "B", B=args.bootstrap)
+        anchors["B"]["D3_tvd_ci"] = bn["D3_tvd_ci"]
+        anchors["B"]["D4_ks_ci"] = bn["D4_ks_ci"]
     for cls in ("N", "O"):
         if cls not in anchors:
             anchors[cls] = noise_floor(items, gold, pids, cls, B=args.bootstrap)

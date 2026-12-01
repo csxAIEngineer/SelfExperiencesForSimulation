@@ -42,8 +42,14 @@ SAMPLE = DATA / "prepro/twin2k_500/sample.json"
 OUT = ROOT / "outputs/benchmark4"
 
 sys.path.insert(0, str(ROOT / "src"))
-from popbench.evaluate.options import code_purchase, YES_OPTION, NO_OPTION  # noqa: E402
+from popbench.evaluate.options import code_purchase, match_option, YES_OPTION, NO_OPTION  # noqa: E402
 BOOK = {NO_OPTION: 0, YES_OPTION: 1}
+
+
+def _bin_code(label, options):
+    """Generic binary code = option index (consistent both sides); alias-aware."""
+    m = match_option(label, options)
+    return options.index(m) if m is not None else None
 
 
 def _fisher_ci(r, n, z=1.959963985):
@@ -211,7 +217,7 @@ def compute(items, gold, model, pids, cls, ref=None):
         g, m = gold[(p, c)], model[(p, c)]
         meta = items[c]
         if cls == "B":
-            hc, mc = code_purchase(g, BOOK), code_purchase(m, BOOK)
+            hc, mc = _bin_code(g, meta["options"]), _bin_code(m, meta["options"])
             ok = hc is not None and mc is not None and hc == mc
         else:
             ok = (g == m)
@@ -250,8 +256,8 @@ def compute(items, gold, model, pids, cls, ref=None):
     for p in sorted(per_person):
         if cls == "B":
             cs = [c for c in cols if (p, c) in gold and (p, c) in model
-                  and code_purchase(model[(p, c)], BOOK) is not None
-                  and code_purchase(gold[(p, c)], BOOK) is not None]
+                  and _bin_code(model[(p, c)], items[c]["options"]) is not None
+                  and _bin_code(gold[(p, c)], items[c]["options"]) is not None]
         else:
             cs = [c for c in cols if (p, c) in gold and (p, c) in model]
         ng = len([c for c in cols if (p, c) in gold])
@@ -260,8 +266,8 @@ def compute(items, gold, model, pids, cls, ref=None):
         if len(cs) < thr:
             continue
         if cls == "B":
-            mv = [code_purchase(model[(p, c)], BOOK) for c in cs]
-            hv = [code_purchase(gold[(p, c)], BOOK) for c in cs]
+            mv = [_bin_code(model[(p, c)], items[c]["options"]) for c in cs]
+            hv = [_bin_code(gold[(p, c)], items[c]["options"]) for c in cs]
             mv = [v for v in mv if v is not None]
             hv = [v for v in hv if v is not None]
             if not mv or not hv:
@@ -320,8 +326,8 @@ def compute(items, gold, model, pids, cls, ref=None):
             top1s.append(1 if (max(gb, key=gb.get) if gb else None) == (max(mb, key=mb.get) if mb else None) else 0)
         else:
             if cls == "B":
-                gv = [code_purchase(v, BOOK) if code_purchase(v, BOOK) is not None else 2 for v in gv]
-                mv = [code_purchase(v, BOOK) if code_purchase(v, BOOK) is not None else 2 for v in mv]
+                gv = [_bin_code(v, items[c]["options"]) if _bin_code(v, items[c]["options"]) is not None else 2 for v in gv]
+                mv = [_bin_code(v, items[c]["options"]) if _bin_code(v, items[c]["options"]) is not None else 2 for v in mv]
             pg, pm = _shares(gv), _shares(mv)
             shares_m[c] = pm
             tvds.append(_tvd(pg, pm))

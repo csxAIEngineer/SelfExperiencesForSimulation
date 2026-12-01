@@ -10,6 +10,10 @@ def noise_floor(items, gold, pids, cls, B=200, seed=42):
     rng = np.random.default_rng(seed)
     cols = [c for c, m in items.items() if m["cls"] == cls]
     cols = [c for c in cols if any((p, c) in gold for p in pids)]
+    # noise floor only on fully-administered items (between-subject conditions
+    # would make complete-case halves empty); coverage >= 90% of persons
+    cols = [c for c in cols
+            if sum(1 for p in pids if (p, c) in gold) >= 0.9 * len(pids)]
     rs, tvds, kss = [], [], []
     pids = list(pids)
     bycol, byperson = {}, {}
