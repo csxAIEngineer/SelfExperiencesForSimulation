@@ -143,7 +143,8 @@ def complete_with_retries(
         except cr_error as exc:
             last = exc
             message = str(exc)
-            retryable = "网络错误" in message or "timeout" in message.lower() or "timed out" in message.lower()
+            retryable = ("网络错误" in message or "timeout" in message.lower() or "timed out" in message.lower()
+                     or "remote end" in message.lower() or "connection" in message.lower())
             if (not retryable) or index + 1 == attempts:
                 raise
             sleep(0.5 * (2**index))

@@ -11,6 +11,7 @@ Stdlib only (urllib); retries with backoff; temperature 0 by default.
 """
 from __future__ import annotations
 
+import http.client
 import json
 import os
 import time
@@ -67,13 +68,13 @@ def qwen_api_key() -> str:
 
 
 def chat_payload(messages, model="qwen3.6-flash", temperature=0.0, max_tokens=4096,
-                 retries=3, timeout=180):
+                 retries=6, timeout=180):
     """Full response payload (for usage/cost extraction)."""
     return _call(messages, model, temperature, max_tokens, retries, timeout)
 
 
 def chat(messages, model="qwen3.6-flash", temperature=0.0, max_tokens=4096,
-         retries=3, timeout=180):
+         retries=6, timeout=180):
     return _call(messages, model, temperature, max_tokens, retries, timeout)["choices"][0]["message"]["content"]
 
 
@@ -92,9 +93,9 @@ def _call(messages, model, temperature, max_tokens, retries, timeout):
         try:
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 return json.loads(resp.read().decode("utf-8"))
-        except (urllib.error.URLError, urllib.error.HTTPError, KeyError, ValueError, TimeoutError, OSError) as exc:
+        except (urllib.error.URLError, urllib.error.HTTPError, KeyError, ValueError, TimeoutError, OSError, http.client.HTTPException) as exc:
             last = exc
             if isinstance(exc, urllib.error.HTTPError) and exc.code in (400, 401, 403, 404):
                 raise RuntimeError(f"qwen HTTP {exc.code}: {exc.read().decode('utf-8', 'ignore')[:300]}") from exc
-            time.sleep(2 ** attempt)
+            time.sleep(min(30, 2 ** attempt))
     raise RuntimeError(f"qwen call failed after {retries} retries: {last}")
