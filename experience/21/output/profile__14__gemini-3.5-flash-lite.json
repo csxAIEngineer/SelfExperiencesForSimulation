@@ -297,6 +297,16 @@
    "pass": false,
    "d1": false,
    "d2": false
+  },
+  "g1": {
+   "anchors_wave": "wave4",
+   "anchors_source": "/Users/shaneson/Github/SimulationExperience/experience/13/output/anchors/insample93_wave3_anchors.json",
+   "S_pos": null,
+   "S_r": null,
+   "S_sd": null,
+   "S_sd_star": null,
+   "S_gate": null,
+   "g1_criteria_1_3_pass": null
   }
  },
  "N": {

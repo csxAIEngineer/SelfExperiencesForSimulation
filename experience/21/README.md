@@ -43,6 +43,10 @@ T（开放题）暂不纳入；X（多选 MAVR/MAHR）暂不纳入。**人口学
 
 被评存储：01 八模型默认臂；10 M0（gemini-3.8/deepseek）；11 T0（deepseek）；12 P0（deepseek）。N/O 的 model 侧待 14 全题 raw 到位后启用（锚点已就绪）。
 
+## G1 分数（B 类兼容旧口径）
+
+B 类同时输出旧 G1 归一化分数（`src/bench4/scores.py`，与 01 evaluate.g1_scores 同公式、同 13 锚点，`--anchors-wave` 默认 wave4）：S_pos/S_r/S_sd/S_gate + criteria1–3。核验：12 存储 S_gate 与各自旧 evaluate 报告 ≤1e-14 一致。**新关键维门控与旧 S_gate 并行报告**，结论口径不同（旧只看排序/离散，新加 D1 答对本人）。
+
 ## 锚点与门控
 
 - **B**：人类重测（wave1_3↔wave4）锚：D1 acc 0.833 [0.812,0.854]、D2 r 0.824 [0.717,0.899]（列覆盖 ≥90% 过滤）。
