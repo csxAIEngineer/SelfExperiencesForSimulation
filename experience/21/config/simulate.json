@@ -26,6 +26,7 @@
   ],
   "notes": [
     "Qwen Token Plan prod via src/qwen_api (TOKE_PLAN_QWEN_API_KEY in gitignored .env).",
+    "Thinking: no switch sent; qwen3.6-flash default non-thinking verified (pure JSON, no reasoning_tokens). Keep as-is per 2026-12-01 decision.",
     "Demographics-only 93 full-question (non-demographic) simulation, same design as experience 14.",
     "Run from experience/21 root: python3 scripts/simulate.py [--limit-subjects N]"
   ]
