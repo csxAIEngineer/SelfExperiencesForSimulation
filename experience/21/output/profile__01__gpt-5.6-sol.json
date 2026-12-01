@@ -201,6 +201,11 @@
    "S_D3": 80.56451612903226,
    "S_D4": 61.583929026771365
   },
+  "tiers": {
+   "T1": false,
+   "T2": false,
+   "tier": "T3"
+  },
   "g1": {
    "anchors_wave": "wave4",
    "anchors_source": "/Users/shaneson/Github/SimulationExperience/experience/13/output/anchors/insample93_wave3_anchors.json",

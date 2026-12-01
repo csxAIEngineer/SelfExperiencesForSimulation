@@ -61,3 +61,23 @@ def four_scores(acc, chance, r, tvd, sdr, cls, retest, noise, sdr_ceiling):
     ceil4 = sdr_ceiling if cls == "B" else 1.0
     out["S_D4"] = 100 * _clip01(sdr / ceil4) if (sdr is not None and ceil4) else None
     return out
+
+
+def tiers(res, noise):
+    """Gate v2 (2026-12-01 decisions): hybrid philosophy, per-class labels, no overall gate.
+
+    T1 distribution-usable : tvd <= human noise-band CI_high AND ks <= CI_high
+    T2 individual-twin     : S_D1,S_D2,S_D4 >= 50 AND D2 fisher ci_low > 0 AND not over_ceiling
+    tier = highest passed (T2 > T1 > T3); T1/T2 evaluated independently.
+    """
+    sc = res.get("scores") or {}
+    d2, d3, d4 = res.get("D2") or {}, res.get("D3") or {}, res.get("D4") or {}
+    nz = noise or {}
+    t_hi = (nz.get("D3_tvd_ci") or [None, None])[1]
+    k_hi = (nz.get("D4_ks_ci") or [None, None])[1]
+    tvd, ks = d3.get("mean_tvd"), d4.get("ks")
+    t1 = bool(tvd is not None and ks is not None and t_hi is not None and k_hi is not None
+              and tvd <= t_hi and ks <= k_hi)
+    t2 = bool(all(sc.get(k) is not None and sc[k] >= 50 for k in ("S_D1", "S_D2", "S_D4"))
+              and (d2.get("ci_low") or 0) > 0 and not sc.get("S_D2_over_ceiling"))
+    return {"T1": t1, "T2": t2, "tier": "T2" if t2 else ("T1" if t1 else "T3")}

@@ -316,6 +316,11 @@
    "S_D3": 75.63129576869201,
    "S_D4": 77.85775960327811
   },
+  "tiers": {
+   "T1": false,
+   "T2": false,
+   "tier": "T3"
+  },
   "g1": {
    "anchors_wave": "wave4",
    "anchors_source": "/Users/shaneson/Github/SimulationExperience/experience/13/output/anchors/insample93_wave3_anchors.json",
@@ -629,6 +634,11 @@
    "S_D2_over_ceiling": false,
    "S_D3": 57.08054335561085,
    "S_D4": 26.365480018507014
+  },
+  "tiers": {
+   "T1": false,
+   "T2": false,
+   "tier": "T3"
   }
  },
  "O": {
@@ -2654,6 +2664,11 @@
    "S_D2_over_ceiling": false,
    "S_D3": 65.33455579727962,
    "S_D4": 32.44943717959968
+  },
+  "tiers": {
+   "T1": false,
+   "T2": false,
+   "tier": "T3"
   }
  }
 }

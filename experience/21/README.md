@@ -60,7 +60,19 @@ T（开放题）暂不纳入；X（多选 MAVR/MAHR）暂不纳入。**人口学
 
 B 类同时输出旧 G1 归一化分数（`src/bench4/scores.py`，与 01 evaluate.g1_scores 同公式、同 13 锚点，`--anchors-wave` 默认 wave4）：S_pos/S_r/S_sd/S_gate + criteria1–3。核验：12 存储 S_gate 与各自旧 evaluate 报告 ≤1e-14 一致。**新关键维门控与旧 S_gate 并行报告**，结论口径不同（旧只看排序/离散，新加 D1 答对本人）。
 
-## 锚点与门控
+## 门控 v2（2026-12-01 定稿：混合哲学 / T2=D1+D2+D4 / 按题型标签无总 gate）
+
+`scores.py::tiers`，T1/T2 独立判定，tier=最高过者：
+
+| Tier | 规则 | 含义 |
+| --- | --- | --- |
+| T1 分布级可用 | tvd ≤ 人类噪声带 CI 上界 ∧ ks ≤ CI 上界 | 聚合市场仿真够用 |
+| T2 个体级孪生 | S_D1,S_D2,S_D4 ≥50 ∧ D2 Fisher CI 下界>0 ∧ 无 over_ceiling | person-level 数字孪生 |
+| T3 描述级 | 其余 | 只报 profile，不下"像真人"结论 |
+
+当前 standings：**01 gemini-3.5-flash (B) = T2**（57.9/51.3/67.3，但 T1=False：tvd 0.124>噪声带 0.091）；**12 P0 (B) = T1**（tvd 0.060≤0.091、ks 0.194≤0.250，个体维不足）；**其余全 T3**（含 14 全题 N/O）。旧关键维 gate 与旧 S_gate 仍并行输出供对照。
+
+## 锚点与门控（锚点来源）
 
 - **B**：人类重测（wave1_3↔wave4）锚：D1 acc 0.833 [0.812,0.854]、D2 r 0.824 [0.717,0.899]（列覆盖 ≥90% 过滤）。
 - **N/O**：噪声底锚 = 题半split（D2 半分信度）+ 人半split（D3/D4 抽样噪声），B=200、seed 42。

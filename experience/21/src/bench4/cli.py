@@ -8,7 +8,7 @@ from pathlib import Path
 
 from .core import ROOT, REPO, DATA, OUT, load_catalog, load_gold, load_model, compute, SAMPLE, W13, W4, YES_OPTION, NO_OPTION
 from .anchors import noise_floor, retest_anchor, gate
-from .scores import g1_scores, four_scores
+from .scores import g1_scores, four_scores, tiers
 
 KNOWN = ["01:gemini-3.8-flash", "01:claude-opus-5-5", "01:gemini-3.5-flash",
          "01:gemini-3.5-flash-lite", "01:gpt-5.6-sol", "01:deepseek-v4-flash",
@@ -89,6 +89,7 @@ def main(argv=None):
                                         anchors.get("B") if cls == "B" else None,
                                         anchors.get(cls),
                                         (json.loads((REPO / "experience/13/output/anchors/insample93_wave3_anchors.json").read_text(encoding="utf-8"))["secondary_wave_anchors"]["g1"]["sdr_ceiling"]) if cls == "B" else 1.0)
+            res["tiers"] = tiers(res, anchors.get(cls))
             if cls == "B":
                 res["g1"] = g1_scores(res["D3"].get("abs_dmu"), res["D2"]["pearson"],
                                       res["D4"]["sd_ratio"], res["D2"]["n"],
@@ -119,8 +120,10 @@ def main(argv=None):
             if not rr:
                 continue
             sc = rr.get("scores") or {}
+            ti = rr.get("tiers") or {}
             print(f"    {cls} scores: S_D1={fmt(sc.get('S_D1'))} S_D2={fmt(sc.get('S_D2'))} "
-                  f"S_D3={fmt(sc.get('S_D3'))} S_D4={fmt(sc.get('S_D4'))}")
+                  f"S_D3={fmt(sc.get('S_D3'))} S_D4={fmt(sc.get('S_D4'))} "
+                  f"| T1={ti.get('T1')} T2={ti.get('T2')} tier={ti.get('tier')}")
         if not b:
             print(f"{exp}:{storage:36s} B: no model data")
     if rows:
