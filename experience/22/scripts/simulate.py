@@ -30,11 +30,20 @@ def main(argv=None):
     ap.add_argument("--config", default=str(ROOT / "config/simulate.json"))
     ap.add_argument("--arm", choices=["narrative", "demo"], default="narrative")
     ap.add_argument("--limit-subjects", type=int, default=None)
+    ap.add_argument("--blocks", default="BFI2,OCB,CWB",
+                    help="comma list; use BFI2 alone to avoid OCB/CWB copyright gate")
     args = ap.parse_args(argv)
     cfg = json.loads(Path(args.config).read_text(encoding="utf-8"))
     if not (cfg.get("approved") is True or os.environ.get("PSI_APPROVED") == "1"):
         print("REFUSED: PSI academic prior approval not confirmed "
               "(set config approved=true or PSI_APPROVED=1 after approval)", file=sys.stderr)
+        return 2
+    blocks = [b.strip() for b in args.blocks.split(",") if b.strip()]
+    needs_scales = any(b in ("OCB", "CWB") for b in blocks)
+    if needs_scales and not (cfg.get("scales_approved") is True
+                             or os.environ.get("SCALES_APPROVED") == "1"):
+        print("REFUSED: OCB-C/CWB-C copyright reserved (Fox & Spector); set scales_approved=true "
+              "after permission, or run --blocks BFI2", file=sys.stderr)
         return 2
     stimuli_path = ROOT / cfg.get("stimuli", "config/stimuli.json")
     if not stimuli_path.is_file():
@@ -98,8 +107,11 @@ def main(argv=None):
                 {"completed_batches": done[0], "arm": args.arm}, ensure_ascii=False), encoding="utf-8")
         return res
 
-    tasks = [(pid, f"b{i:02d}", cols) for pid in pids
-             for i, cols in enumerate(plan["batches"][pid])]
+    block_of = {c: ("BFI2" if c.startswith("Item") else c.rstrip("0123456789"))
+                for c in items}
+    tasks = [(pid, f"b{i:02d}", [c for c in cols if block_of[c] in blocks])
+             for pid in pids for i, cols in enumerate(plan["batches"][pid])]
+    tasks = [t for t in tasks if t[2]]
     with ThreadPoolExecutor(max_workers=int(cfg.get("workers", 4))) as ex:
         results = list(ex.map(lambda t: run_batch(*t), tasks))
     rows = [r for res in results for r in res["rows"]]

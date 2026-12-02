@@ -17,6 +17,14 @@
 1. **量表题干不在数据集里**（只有 instrument 名：BFI-2、Spector 2010 OCB/CWB）→ stimuli 须从公开量表源获取（`config/stimuli.json`，含 text + reverse 键），未备好前 simulate 拒绝运行。
 2. **上游 responses 已 reverse-coded** → simulate 对模型原始回答按 stimuli.reverse 反编码后再与金标比（raw_answer 与 csv_values 双落盘）。
 
+## Stimuli 来源与版权（2026-12-02 补）
+
+`config/stimuli.json` 80 题措辞 + reverse 键已备：
+- **BFI-2 60 题**：Soto & John (2017) PsycTESTS 记录（doi:10.1037/t64008-000）原文；reverse 键 30 个（3,4,5,8,9,11,12,16,17,22,23,24,25,26,28,29,30,31,36,37,42,44,45,47,48,49,50,51,55,58），与 ShinyItemAnalysis 文档交叉一致。**许可明确允许非商业研究转载（须署名）**。
+- **OCB 10 / CWB 10**：Spector, Bauer & Fox (2010) 附录 C/B 措辞（公开学位论文转载）。**OCB-C 标注 copyright 2009 Fox & Spector, All rights reserved** → 独立于 PSI 的版权闸 `scales_approved`（默认 false）。
+- 闸：simulate 需 `approved`（PSI，用户 2026-12-02 声明默认已批准=true）**且**（跑 OCB/CWB 时）`scales_approved`；`--blocks BFI2` 可只跑 60 题避开版权闸。
+- 假设记录：Item1–60 顺序 = BFI-2 发表顺序；OCB/CWB 无 reverse 键；gold 已 reverse-coded（上游注明）。
+
 ## 许可纪律
 
 来源 isle-dev/PSI；论文 arXiv:2502.12109；**学术使用须事先批准、禁商用**；无独立数据 LICENSE；开放题含可识别信息 → 卡文件只落 gitignore 的 `outputs/psi/`，**不入库**；`PSI_dataset.json` 不入库。
