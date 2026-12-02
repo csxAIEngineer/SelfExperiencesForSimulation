@@ -1,0 +1,14 @@
+{
+  "approved": false,
+  "model": "qwen4-max",
+  "arms": ["narrative", "demo"],
+  "workers": 4,
+  "timeout": 900,
+  "attempts": 6,
+  "stimuli": "config/stimuli.json",
+  "notes": [
+    "FAIL-CLOSED: approved=true (or PSI_APPROVED=1) AND config/stimuli.json required before any model call.",
+    "PSI license: academic prior approval required, no commercial use (SOURCE_MANIFEST.md).",
+    "Gold is reverse-coded upstream; simulate reverse-codes model raw answers via stimuli[c].reverse."
+  ]
+}

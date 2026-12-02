@@ -1,0 +1,39 @@
+# 22 PSI 换卡对照：叙事卡 vs 仅人口学（80 序数单选题）
+
+## 状态（2026-12-02）
+
+**prep 完成、未获许可不调模型。** `config/simulate.json approved=false`；simulate 双闸（许可 + stimuli）fail-closed。
+计划：qwen4-max × {narrative, demo} 两臂，pilot 30 → 全量 357（批准后）。
+
+## 设计
+
+- **Persona 两臂**：narrative = 6 人口学 + Q1–Q32 原文问答；demo = 仅 6 人口学。同一批人、同一批题，只换卡 → 卡信息对个体保真的因果对照。
+- **目标**：BFI-2 Item1–60 + OCB1–10 + CWB1–10 = 80 个 O 类序数单选（1–5）；金标 = 本人同卷（已 reverse-coded）；357 人 × 80 = 28,560 题，2 批 × 40/人。
+- **评测**：21 的四维（D1 exact+±1 / D2 秩均值 r / D3 分箱 TVD / D4 SD+KS）+ 噪声底锚（单次施测 → item-split/person-split）+ gate v2。
+- **读法**：Δ(narrative − demo) 的 S_D2/S_D4 = 卡信息因果贡献；若两臂仍全 T3 → 瓶颈不止卡信息。
+
+## 两个数据事实（prep 已核实）
+
+1. **量表题干不在数据集里**（只有 instrument 名：BFI-2、Spector 2010 OCB/CWB）→ stimuli 须从公开量表源获取（`config/stimuli.json`，含 text + reverse 键），未备好前 simulate 拒绝运行。
+2. **上游 responses 已 reverse-coded** → simulate 对模型原始回答按 stimuli.reverse 反编码后再与金标比（raw_answer 与 csv_values 双落盘）。
+
+## 许可纪律
+
+来源 isle-dev/PSI；论文 arXiv:2502.12109；**学术使用须事先批准、禁商用**；无独立数据 LICENSE；开放题含可识别信息 → 卡文件只落 gitignore 的 `outputs/psi/`，**不入库**；`PSI_dataset.json` 不入库。
+
+## 复现
+
+```bash
+cd experience/22
+python3 -m venv .venv && source .venv/bin/activate && pip install -r requirements-dev.txt
+python3 scripts/prepare.py          # 人类侧：items/gold/plan/cards + 锚点（无模型调用）
+python3 -m pytest tests -q
+python3 scripts/evaluate.py         # 人类基线 + 已有 responses 的四维/gate
+# 批准后：置 approved=true、备好 config/stimuli.json，再
+python3 scripts/simulate.py --arm narrative --limit-subjects 30
+```
+
+## 已入库汇总
+
+`output/human_stats.json`（块覆盖/取值分布/人均分均值与 SD）、`output/anchors.json`（O 类噪声底锚）。
+运行时：`outputs/psi/`（items/gold/plan/cards）、`outputs/benchmark4/`（profiles/summary）、`output/responses/`（raw，gitignore）。

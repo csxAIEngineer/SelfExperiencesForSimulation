@@ -110,6 +110,12 @@ benchmark（[13](experience/13/README.md) 的 G1）门控 **S_gate = min(S_r, S_
 
 已知缺口（诚实清单）：10 无官方 M0 汇总表；08 缺 raw 且缺 /tmp 溯源快照；12 的 /tmp 合并视图已失（front+tail 在归档）；14 暂停；20 mega 评分为空；所有 `output/` 为汇总级，raw 走 Release 归档（[DATA_RELEASES.md](DATA_RELEASES.md)）。
 
+## 22 PSI 换卡对照（prep 完成，未获许可不调模型）
+
+| 实验 | 测了什么 | 状态 | 已核要点 |
+| --- | --- | --- | --- |
+| [22 PSI 叙事卡 vs 仅人口学](experience/22/README.md) | 357 人 × 80 序数单选（BFI-2/OCB/CWB）；narrative（6 人口学+Q1–32 问答）vs demo 两卡臂；四维+gate v2 | prep 完成；simulate 双闸 fail-closed（许可+stimuli）；计划 qwen4-max 两臂 pilot30→357 | 噪声底锚 D2 [0.555,0.816]、tvd [0.065,0.086]；量表题干不在数据集、gold 已 reverse-coded → stimuli 待源 |
+
 ## 未编号（不要当成已完成实验）
 
 - **PSI**：只有共享数据归档，尚未做成实验，见 [data/DATA.md](data/DATA.md)。
