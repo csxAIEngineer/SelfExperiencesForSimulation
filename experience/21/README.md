@@ -25,6 +25,16 @@ python3 evaluate.py                 # 离线：四维 profile + 锚点 + 关键�
 pilot（5 人）已验证：80 批 / 3,267 行 / 解析 ok 率 ~91%（批级）；全量 93 人后台运行中。
 推理口径：**不传思考开关**（与 14"省略=默认"同哲学）；实证 qwen3.6-flash 默认非思考——缓存返回纯 JSON、usage 无 reasoning_tokens（2026-12-01 核）。显式 enable_thinking=false 会作废缓存，经决策保持现状。
 
+## PSI 换卡对照（实验 22 的 benchmark 侧镜像，2026-12-02）
+
+22 是独立完整实验（canonical）；21 保存同源镜像供 benchmark 侧分析：
+- 代码：`scripts/psi_prepare.py` / `psi_simulate.py` / `psi_evaluate.py`（与 22 逐字节同源）、`scripts/psi_card_effect.py`（卡效应 Δ 分析）；
+- 配置：`config/stimuli.json`（BFI-2 60 + Spector OCB/CWB 20，含 reverse 键与版权注明）、`config/psi_simulate.json`（三闸 fail-closed）；
+- 已核 pilot 产物：`output/psi_pilot/`（两臂 profiles、summary、anchors、human_stats、**card_effect.json**）。
+
+**pilot 卡效应（BFI-2 60 题 × 30 人，qwen4-max，0 解析错）**：Δ(narrative−demo) = S_D1 +8.2 / S_D2 +20.8 / S_D3 +19.6 / S_D4 +32.0；r 0.445→0.614、SD比 0.621→0.941 → 叙事卡全维提升个体保真，支持卡信息瓶颈假说；两臂仍 T3（卡在序数 exact 的 S_D1）。±1 容差两臂 0.81–0.83（narrative 略低）→ 叙事卡让回答更敢偏离模态且偏对方向。
+许可：PSI approved=true（用户声明）；OCB/CWB 版权闸 scales_approved=false（待确认），`--blocks BFI2` 可避开。
+
 ## 目的
 
 把"像不像真人"拆成四个不可互代的维度，并按题型（测量尺度）换估计量：

@@ -1,0 +1,132 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""Experience 22 simulate: PSI 80 ordinal items, narrative vs demo-only card (qwen4-max).
+
+FAIL-CLOSED gates (both required, else exit 2):
+  1. license: config approved=true OR env PSI_APPROVED=1  (PSI academic prior approval)
+  2. stimuli: config/stimuli.json present with item text + reverse-keying
+     (PSI dataset ships responses only; BFI-2 / Spector-2010 wording must be sourced
+      from the public instruments; gold is already reverse-coded upstream, so model
+      raw answers are reverse-coded here before scoring).
+
+    python3 scripts/simulate.py --arm narrative [--limit-subjects 30]
+"""
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import sys
+import time
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "src"))
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--config", default=str(ROOT / "config/simulate.json"))
+    ap.add_argument("--arm", choices=["narrative", "demo"], default="narrative")
+    ap.add_argument("--limit-subjects", type=int, default=None)
+    ap.add_argument("--blocks", default="BFI2,OCB,CWB",
+                    help="comma list; use BFI2 alone to avoid OCB/CWB copyright gate")
+    args = ap.parse_args(argv)
+    cfg = json.loads(Path(args.config).read_text(encoding="utf-8"))
+    if not (cfg.get("approved") is True or os.environ.get("PSI_APPROVED") == "1"):
+        print("REFUSED: PSI academic prior approval not confirmed "
+              "(set config approved=true or PSI_APPROVED=1 after approval)", file=sys.stderr)
+        return 2
+    blocks = [b.strip() for b in args.blocks.split(",") if b.strip()]
+    needs_scales = any(b in ("OCB", "CWB") for b in blocks)
+    if needs_scales and not (cfg.get("scales_approved") is True
+                             or os.environ.get("SCALES_APPROVED") == "1"):
+        print("REFUSED: OCB-C/CWB-C copyright reserved (Fox & Spector); set scales_approved=true "
+              "after permission, or run --blocks BFI2", file=sys.stderr)
+        return 2
+    stimuli_path = ROOT / cfg.get("stimuli", "config/stimuli.json")
+    if not stimuli_path.is_file():
+        print(f"REFUSED: stimuli not sourced ({stimuli_path}); "
+              "BFI-2 / Spector-2010 item wording + reverse keys required", file=sys.stderr)
+        return 2
+    stimuli = json.loads(stimuli_path.read_text(encoding="utf-8"))
+    env = ROOT / ".env"
+    if env.is_file():
+        for line in env.read_text(encoding="utf-8").splitlines():
+            if "=" in line and not line.startswith("#"):
+                k, v = line.strip().split("=", 1)
+                os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
+    from qwen_api.client import chat_payload  # noqa: E402
+    pre = ROOT / "outputs/psi"
+    items = json.loads((pre / "items.json").read_text(encoding="utf-8"))
+    plan = json.loads((pre / "plan.json").read_text(encoding="utf-8"))
+    cards = {json.loads(l)["subject_id"]: json.loads(l)["card_text"]
+             for l in (pre / f"cards_{args.arm}.jsonl").read_text(encoding="utf-8").splitlines()}
+    pids = plan["subject_ids"][: args.limit_subjects] if args.limit_subjects else plan["subject_ids"]
+    model = cfg.get("model", "qwen4-max")
+    storage = f"{model}__{args.arm}"
+    mdir = ROOT / "output/responses" / storage
+    (mdir / "batches").mkdir(parents=True, exist_ok=True)
+    system = ("You answer as the person described in the card. Reply with one JSON object and no "
+              'other text: {"answers":[{"question_id":"<id>","answer":"<1-5>"}]}. '
+              "1=disagree strongly / never, 5=agree strongly / always. Copy ids exactly.")
+    import threading
+    lock = threading.Lock()
+    done = [0]
+
+    def run_batch(pid, bid, cols):
+        bp = mdir / "batches" / f"{pid}__{bid}.json"
+        if bp.is_file():
+            return json.loads(bp.read_text(encoding="utf-8"))
+        user = cards[pid] + "\n\nItems:\n" + "\n".join(
+            f"{c}: {stimuli[c]['text']}" for c in cols if c in stimuli)
+        payload = chat_payload([{"role": "system", "content": system},
+                                {"role": "user", "content": user}],
+                               model=model, temperature=0.0, timeout=cfg.get("timeout", 900))
+        raw = payload["choices"][0]["message"]["content"]
+        rows = []
+        try:
+            ans = {a["question_id"]: str(a["answer"]).strip()
+                   for a in json.loads(raw[raw.index("{"):raw.rindex("}") + 1])["answers"]}
+        except (ValueError, KeyError):
+            ans = {}
+        for c in cols:
+            v = ans.get(c)
+            rev = bool(stimuli.get(c, {}).get("reverse"))
+            scored = str(6 - int(v)) if (rev and v in {"1", "2", "3", "4", "5"}) else v
+            rows.append({"subject_id": pid, "item_id": c, "raw_answer": v,
+                         "csv_values": {c: scored} if scored in {"1", "2", "3", "4", "5"} else {},
+                         "parse_error": None if scored in {"1", "2", "3", "4", "5"} else "unmapped"})
+        res = {"status": "ok" if all(r["parse_error"] is None for r in rows) else "parse_error",
+               "subject_id": pid, "batch_id": bid, "rows": rows}
+        bp.write_text(json.dumps(res, ensure_ascii=False), encoding="utf-8")
+        with lock:
+            done[0] += 1
+            (mdir / "progress.json").write_text(json.dumps(
+                {"completed_batches": done[0], "arm": args.arm}, ensure_ascii=False), encoding="utf-8")
+        return res
+
+    block_of = {c: ("BFI2" if c.startswith("Item") else c.rstrip("0123456789"))
+                for c in items}
+    tasks = [(pid, f"b{i:02d}", [c for c in cols if block_of[c] in blocks])
+             for pid in pids for i, cols in enumerate(plan["batches"][pid])]
+    tasks = [t for t in tasks if t[2]]
+    with ThreadPoolExecutor(max_workers=int(cfg.get("workers", 4))) as ex:
+        results = list(ex.map(lambda t: run_batch(*t), tasks))
+    rows = [r for res in results for r in res["rows"]]
+    with (mdir / "responses.jsonl").open("w", encoding="utf-8") as f:
+        for r in rows:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    manifest = {"model": model, "arm": args.arm, "n_subjects": len(pids),
+                "n_rows": len(rows),
+                "n_error_rows": sum(1 for r in rows if r["parse_error"]),
+                "completed_batches": len(results)}
+    (mdir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1),
+                                        encoding="utf-8")
+    print(json.dumps(manifest, ensure_ascii=False))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

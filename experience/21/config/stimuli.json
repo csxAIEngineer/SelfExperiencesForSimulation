@@ -1,0 +1,402 @@
+{
+ "Item1": {
+  "text": "I am someone who . . . Is outgoing, sociable",
+  "reverse": false,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item2": {
+  "text": "I am someone who . . . Is compassionate, has a soft heart",
+  "reverse": false,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item3": {
+  "text": "I am someone who . . . Tends to be disorganized",
+  "reverse": true,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item4": {
+  "text": "I am someone who . . . Is relaxed, handles stress well",
+  "reverse": true,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item5": {
+  "text": "I am someone who . . . Has few artistic interests",
+  "reverse": true,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item6": {
+  "text": "I am someone who . . . Has an assertive personality",
+  "reverse": false,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item7": {
+  "text": "I am someone who . . . Is respectful, treats others with respect",
+  "reverse": false,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item8": {
+  "text": "I am someone who . . . Tends to be lazy",
+  "reverse": true,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item9": {
+  "text": "I am someone who . . . Stays optimistic after experiencing a setback",
+  "reverse": true,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item10": {
+  "text": "I am someone who . . . Is curious about many different things",
+  "reverse": false,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item11": {
+  "text": "I am someone who . . . Rarely feels excited or eager",
+  "reverse": true,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item12": {
+  "text": "I am someone who . . . Tends to find fault with others",
+  "reverse": true,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item13": {
+  "text": "I am someone who . . . Is dependable, steady",
+  "reverse": false,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item14": {
+  "text": "I am someone who . . . Is moody, has up and down mood swings",
+  "reverse": false,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item15": {
+  "text": "I am someone who . . . Is inventive, finds clever ways to do things",
+  "reverse": false,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item16": {
+  "text": "I am someone who . . . Tends to be quiet",
+  "reverse": true,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item17": {
+  "text": "I am someone who . . . Feels little sympathy for others",
+  "reverse": true,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item18": {
+  "text": "I am someone who . . . Is systematic, likes to keep things in order",
+  "reverse": false,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item19": {
+  "text": "I am someone who . . . Can be tense",
+  "reverse": false,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item20": {
+  "text": "I am someone who . . . Is fascinated by art, music, or literature",
+  "reverse": false,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item21": {
+  "text": "I am someone who . . . Is dominant, acts as a leader",
+  "reverse": false,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item22": {
+  "text": "I am someone who . . . Starts arguments with others",
+  "reverse": true,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item23": {
+  "text": "I am someone who . . . Has difficulty getting started on tasks",
+  "reverse": true,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item24": {
+  "text": "I am someone who . . . Feels secure, comfortable with self",
+  "reverse": true,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item25": {
+  "text": "I am someone who . . . Avoids intellectual, philosophical discussions",
+  "reverse": true,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item26": {
+  "text": "I am someone who . . . Is less active than other people",
+  "reverse": true,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item27": {
+  "text": "I am someone who . . . Has a forgiving nature",
+  "reverse": false,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item28": {
+  "text": "I am someone who . . . Can be somewhat careless",
+  "reverse": true,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item29": {
+  "text": "I am someone who . . . Is emotionally stable, not easily upset",
+  "reverse": true,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item30": {
+  "text": "I am someone who . . . Has little creativity",
+  "reverse": true,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item31": {
+  "text": "I am someone who . . . Is sometimes shy, introverted",
+  "reverse": true,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item32": {
+  "text": "I am someone who . . . Is helpful and unselfish with others",
+  "reverse": false,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item33": {
+  "text": "I am someone who . . . Keeps things neat and tidy",
+  "reverse": false,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item34": {
+  "text": "I am someone who . . . Worries a lot",
+  "reverse": false,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item35": {
+  "text": "I am someone who . . . Values art and beauty",
+  "reverse": false,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item36": {
+  "text": "I am someone who . . . Finds it hard to influence people",
+  "reverse": true,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item37": {
+  "text": "I am someone who . . . Is sometimes rude to others",
+  "reverse": true,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item38": {
+  "text": "I am someone who . . . Is efficient, gets things done",
+  "reverse": false,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item39": {
+  "text": "I am someone who . . . Often feels sad",
+  "reverse": false,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item40": {
+  "text": "I am someone who . . . Is complex, a deep thinker",
+  "reverse": false,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item41": {
+  "text": "I am someone who . . . Is full of energy",
+  "reverse": false,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item42": {
+  "text": "I am someone who . . . Is suspicious of others’ intentions",
+  "reverse": true,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item43": {
+  "text": "I am someone who . . . Is reliable, can always be counted on",
+  "reverse": false,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item44": {
+  "text": "I am someone who . . . Keeps their emotions under control",
+  "reverse": true,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item45": {
+  "text": "I am someone who . . . Has difficulty imagining things",
+  "reverse": true,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item46": {
+  "text": "I am someone who . . . Is talkative",
+  "reverse": false,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item47": {
+  "text": "I am someone who . . . Can be cold and uncaring",
+  "reverse": true,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item48": {
+  "text": "I am someone who . . . Leaves a mess, doesn’t clean up",
+  "reverse": true,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item49": {
+  "text": "I am someone who . . . Rarely feels anxious or afraid",
+  "reverse": true,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item50": {
+  "text": "I am someone who . . . Thinks poetry and plays are boring",
+  "reverse": true,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item51": {
+  "text": "I am someone who . . . Prefers to have others take charge",
+  "reverse": true,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item52": {
+  "text": "I am someone who . . . Is polite, courteous to others",
+  "reverse": false,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item53": {
+  "text": "I am someone who . . . Is persistent, works until the task is finished",
+  "reverse": false,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item54": {
+  "text": "I am someone who . . . Tends to feel depressed, blue",
+  "reverse": false,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item55": {
+  "text": "I am someone who . . . Has little interest in abstract Ideas",
+  "reverse": true,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item56": {
+  "text": "I am someone who . . . Shows a lot of Enthusiasm",
+  "reverse": false,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item57": {
+  "text": "I am someone who . . . Assumes the best about people",
+  "reverse": false,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item58": {
+  "text": "I am someone who . . . Sometimes behaves irresponsibly",
+  "reverse": true,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item59": {
+  "text": "I am someone who . . . Is temperamental, gets emotional easily",
+  "reverse": false,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "Item60": {
+  "text": "I am someone who . . . Is original, comes up with new Ideas",
+  "reverse": false,
+  "source": "BFI-2 (Soto & John 2017), PsycTESTS doi:10.1037/t64008-000; non-commercial research reproduction permitted with credit"
+ },
+ "OCB1": {
+  "text": "How often have you done each of the following things on your present job? Took time to advise, coach, or mentor a co-worker.",
+  "reverse": false,
+  "source": "Spector, Bauer & Fox (2010) Appendix C (OCB-C); copyright 2009 Fox & Spector, ALL RIGHTS RESERVED - permission pending"
+ },
+ "OCB2": {
+  "text": "How often have you done each of the following things on your present job? Helped co-worker learn new skills or shared job knowledge.",
+  "reverse": false,
+  "source": "Spector, Bauer & Fox (2010) Appendix C (OCB-C); copyright 2009 Fox & Spector, ALL RIGHTS RESERVED - permission pending"
+ },
+ "OCB3": {
+  "text": "How often have you done each of the following things on your present job? Helped new employees get oriented to the job.",
+  "reverse": false,
+  "source": "Spector, Bauer & Fox (2010) Appendix C (OCB-C); copyright 2009 Fox & Spector, ALL RIGHTS RESERVED - permission pending"
+ },
+ "OCB4": {
+  "text": "How often have you done each of the following things on your present job? Lent a compassionate ear when someone had a work problem.",
+  "reverse": false,
+  "source": "Spector, Bauer & Fox (2010) Appendix C (OCB-C); copyright 2009 Fox & Spector, ALL RIGHTS RESERVED - permission pending"
+ },
+ "OCB5": {
+  "text": "How often have you done each of the following things on your present job? Offered suggestions to improve how work is done.",
+  "reverse": false,
+  "source": "Spector, Bauer & Fox (2010) Appendix C (OCB-C); copyright 2009 Fox & Spector, ALL RIGHTS RESERVED - permission pending"
+ },
+ "OCB6": {
+  "text": "How often have you done each of the following things on your present job? Helped a co-worker who had too much to do.",
+  "reverse": false,
+  "source": "Spector, Bauer & Fox (2010) Appendix C (OCB-C); copyright 2009 Fox & Spector, ALL RIGHTS RESERVED - permission pending"
+ },
+ "OCB7": {
+  "text": "How often have you done each of the following things on your present job? Volunteered for extra work assignments.",
+  "reverse": false,
+  "source": "Spector, Bauer & Fox (2010) Appendix C (OCB-C); copyright 2009 Fox & Spector, ALL RIGHTS RESERVED - permission pending"
+ },
+ "OCB8": {
+  "text": "How often have you done each of the following things on your present job? Worked weekends or other days off to complete a project or task.",
+  "reverse": false,
+  "source": "Spector, Bauer & Fox (2010) Appendix C (OCB-C); copyright 2009 Fox & Spector, ALL RIGHTS RESERVED - permission pending"
+ },
+ "OCB9": {
+  "text": "How often have you done each of the following things on your present job? Volunteered to attend meetings or work on committees on own time.",
+  "reverse": false,
+  "source": "Spector, Bauer & Fox (2010) Appendix C (OCB-C); copyright 2009 Fox & Spector, ALL RIGHTS RESERVED - permission pending"
+ },
+ "OCB10": {
+  "text": "How often have you done each of the following things on your present job? Gave up meal and other breaks to complete work.",
+  "reverse": false,
+  "source": "Spector, Bauer & Fox (2010) Appendix C (OCB-C); copyright 2009 Fox & Spector, ALL RIGHTS RESERVED - permission pending"
+ },
+ "CWB1": {
+  "text": "How often have you done each of the following things on your present job? Purposely wasted your employer's materials/supplies.",
+  "reverse": false,
+  "source": "Spector, Bauer & Fox (2010) CWB-C; copyright Fox & Spector - permission pending"
+ },
+ "CWB2": {
+  "text": "How often have you done each of the following things on your present job? Complained about insignificant things at work.",
+  "reverse": false,
+  "source": "Spector, Bauer & Fox (2010) CWB-C; copyright Fox & Spector - permission pending"
+ },
+ "CWB3": {
+  "text": "How often have you done each of the following things on your present job? Told people outside the job what a lousy place you work for.",
+  "reverse": false,
+  "source": "Spector, Bauer & Fox (2010) CWB-C; copyright Fox & Spector - permission pending"
+ },
+ "CWB4": {
+  "text": "How often have you done each of the following things on your present job? Came to work late without permission.",
+  "reverse": false,
+  "source": "Spector, Bauer & Fox (2010) CWB-C; copyright Fox & Spector - permission pending"
+ },
+ "CWB5": {
+  "text": "How often have you done each of the following things on your present job? Stayed home from work and said you were sick when you weren't.",
+  "reverse": false,
+  "source": "Spector, Bauer & Fox (2010) CWB-C; copyright Fox & Spector - permission pending"
+ },
+ "CWB6": {
+  "text": "How often have you done each of the following things on your present job? Insulted someone about their job performance.",
+  "reverse": false,
+  "source": "Spector, Bauer & Fox (2010) CWB-C; copyright Fox & Spector - permission pending"
+ },
+ "CWB7": {
+  "text": "How often have you done each of the following things on your present job? Made fun of someone's personal life.",
+  "reverse": false,
+  "source": "Spector, Bauer & Fox (2010) CWB-C; copyright Fox & Spector - permission pending"
+ },
+ "CWB8": {
+  "text": "How often have you done each of the following things on your present job? Ignored someone at work.",
+  "reverse": false,
+  "source": "Spector, Bauer & Fox (2010) CWB-C; copyright Fox & Spector - permission pending"
+ },
+ "CWB9": {
+  "text": "How often have you done each of the following things on your present job? Started an argument with someone at work.",
+  "reverse": false,
+  "source": "Spector, Bauer & Fox (2010) CWB-C; copyright Fox & Spector - permission pending"
+ },
+ "CWB10": {
+  "text": "How often have you done each of the following things on your present job? Insulted or made fun of someone at work.",
+  "reverse": false,
+  "source": "Spector, Bauer & Fox (2010) CWB-C; copyright Fox & Spector - permission pending"
+ }
+}
