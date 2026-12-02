@@ -83,7 +83,7 @@ experience/**/persona/**
 !experience/**/persona/**/README.md
 
 # Regenerable PPT/HTML illustration assets (rebuild via ppt_build/gen_images.py)
-ppt_build/assets/
+ppt_build/
 
 # Versioned Tier-A result archives (upload to Releases/Zenodo/cloud; pointers in DATA_RELEASES.md)
 release/
@@ -95,3 +95,6 @@ release/
 experience/**/logs/
 experience/**/reports/
 experience/**/.venv/
+
+# Local vendored pdf tooling (not project code)
+.pdftools/

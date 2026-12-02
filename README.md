@@ -104,6 +104,8 @@ benchmark（[13](experience/13/README.md) 的 G1）门控 **S_gate = min(S_r, S_
 
 ## 总结与边界
 
+**孪生效果报数（gate v2）**：按题型报 tier 标签——T2 个体级孪生 / T1 分布级可用 / T3 仅描述；当前 T2 仅 01 gemini-3.5-flash(B)；T1 为 12 P0(B)、07 gemini-3.5/3.8 need-inject(B)、09 claude R1(B)；其余 T3（含 14 全题与 21 的 qwen3.6-flash / qwen4-max 全题）。模板与纪律见 [21 README](experience/21/README.md) 与 `experience/21/output/twin_report.md`。
+
 四条结论：**卡质量决定上限**（真人卡 > 编故事；坏卡伪装好成绩）；**技巧不是万能药**（skill −8.1 pp；批量 > 逐题）；**干预有效 ≠ 像真人**（06–12 机制存在但 G1 无人过）；**个体级孪生尚未达标**（下一步：续跑 14、补 10 汇总、更多样本外）。
 
 已知缺口（诚实清单）：10 无官方 M0 汇总表；08 缺 raw 且缺 /tmp 溯源快照；12 的 /tmp 合并视图已失（front+tail 在归档）；14 暂停；20 mega 评分为空；所有 `output/` 为汇总级，raw 走 Release 归档（[DATA_RELEASES.md](DATA_RELEASES.md)）。
