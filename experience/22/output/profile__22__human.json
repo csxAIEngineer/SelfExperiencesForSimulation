@@ -1,0 +1,39 @@
+{
+ "D1": {
+  "chance": 0.19999999999999998,
+  "micro": 1.0,
+  "macro": 1.0,
+  "n_pairs": 28560,
+  "n_persons": 357,
+  "tol1_micro": 1.0
+ },
+ "D2": {
+  "pearson": 1.0,
+  "ci_low": null,
+  "ci_high": null,
+  "n": 357,
+  "spearman": 1.0
+ },
+ "D3": {
+  "mean_tvd": 0.0,
+  "mean_top1": 1.0,
+  "n_items": 80
+ },
+ "D4": {
+  "sd_ratio": 1.0,
+  "ks": 0.0,
+  "energy_over_human_sd": 0.0
+ },
+ "scores": {
+  "S_D1": 100.0,
+  "S_D2": 100.0,
+  "S_D2_over_ceiling": true,
+  "S_D3": 100.0,
+  "S_D4": 100.0
+ },
+ "tiers": {
+  "T1": true,
+  "T2": false,
+  "tier": "T1"
+ }
+}
