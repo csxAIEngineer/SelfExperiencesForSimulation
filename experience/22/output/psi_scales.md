@@ -110,4 +110,4 @@ BFI-2 刻度：1=Disagree strongly … 5=Agree strongly；OCB/CWB 刻度：1=Nev
 - CWB：**强地板**（67% 选 1；题均 1.23–2.17）→ 该块人间差异信号弱，读 D2/D4 与卡效应 Δ 时应分块看。
 - 80 题全员完整（357/357）；无重测 → 锚点用噪声底（D2 [0.555,0.816]、tvd [0.065,0.086]）。
 - 题干不在 PSI JSON 内：BFI-2 自 PsycTESTS、OCB/CWB 自 Spector 附录补于 `config/stimuli.json`（含 reverse 键）。
-- **版权提示**：本文仅 reproduction BFI-2（许可允许）；OCB/CWB 措辞不入库 reproduction。注意 `config/stimuli.json` 目前含 OCB/CWB 全文 → 建议拆为 BFI-2（入库）+ OCB/CWB（gitignore 本地）两部分，待许可确认后再入库。
+- **版权提示**：入库版仅 reproduction BFI-2（许可允许）；OCB/CWB 全文版在本地 gitignore 的 `outputs/psi_scales_full.md`（私人研究用，不分发）。
