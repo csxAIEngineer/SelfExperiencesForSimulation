@@ -2,10 +2,10 @@
 
 ## 状态（2026-12-02）
 
-**prep 完成；已按用户声明的 PSI 学术批准跑 BFI-2-only 试点（5 模型 × 两卡臂 × 30 人）。** simulate 三闸 fail-closed（PSI 批准 + stimuli + OCB/CWB 版权）。
+**prep 完成；已按用户声明的 PSI 学术批准跑 BFI-2-only 试点（9 模型 × 两卡臂 × 30 人）。** simulate 三闸 fail-closed（PSI 批准 + stimuli + OCB/CWB 版权）。
 
-已完成（2026-12-05）：CR API 四模型（gemini-3.8-flash / gemini-3.5-flash / gemini-3.5-flash-lite / claude-opus-5-5，0 解析错）+ Qwen Token Plan（qwen4-max）× {narrative, demo} 两臂，各 30 人 × 60 道 BFI-2。
-**核心结果**：叙事卡臂五模型 r = 0.567–0.629，**全部落入人类半分信度带 [0.555, 0.816]**；仅人口学臂分化大（claude 0.456 / qwen 0.445 / gem-3.8 0.366 / gem-3.5 0.322 / **lite −0.075**）。详见 [output/card_effect_models.md](output/card_effect_models.md)。
+已完成（2026-12-05）：CR API 八模型（gemini-3.8-flash / gemini-3.5-flash / gemini-3.5-flash-lite / claude-opus-5-5 / gpt-5.6-sol@T1 / deepseek-v4-flash / deepseek-flash / MiniMax-M3.1-Flash）+ Qwen Token Plan（qwen4-max）× {narrative, demo} 两臂，各 30 人 × 60 道 BFI-2，共 1,080 批。
+**核心结果**：**叙事卡臂 7/9 进入人类半分信度带 [0.555, 0.816]**（六模型 r 收敛到 0.567–0.629，跨五个厂商家族）；**仅人口学臂 0/9 进入**，其中 gpt 与 lite 为**负相关**（−0.077 / −0.075）。详见 [output/card_effect_models.md](output/card_effect_models.md)。注：22 只在可评行上算（与 21 的 unmapped 记错口径不同）；deepseek-v4-flash 可评率 67.3% → 结论不可判。
 未跑：OCB/CWB 20 题（版权闸）、全量 357 人。
 
 ## 设计
