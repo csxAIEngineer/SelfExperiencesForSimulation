@@ -33,6 +33,8 @@ def main(argv=None):
                     help="defaults to config provider")
     ap.add_argument("--limit-subjects", type=int, default=None)
     ap.add_argument("--model", default=None, help="override config model")
+    ap.add_argument("--temperature", type=float, default=None,
+                    help="override config temperature (gpt-5.6-sol uses 1.0 per 01 caliber)")
     ap.add_argument("--blocks", default="BFI2,OCB,CWB",
                     help="comma list; use BFI2 alone to avoid OCB/CWB copyright gate")
     args = ap.parse_args(argv)
@@ -114,7 +116,7 @@ def main(argv=None):
             try:
                 res = call([{"role": "system", "content": system},
                             {"role": "user", "content": user}],
-                           model=model, temperature=float(cfg.get("temperature", 0.0)),
+                           model=model, temperature=args.temperature if args.temperature is not None else float(cfg.get("temperature", 0.0)),
                            timeout=float(cfg.get("timeout", 900)))
                 break
             except (Err, OSError, TimeoutError, ValueError) as exc:  # transport/API error
@@ -166,6 +168,8 @@ def main(argv=None):
                 ef.write(json.dumps(res, ensure_ascii=False) + "\n")
     n_failed = sum(1 for res in results if res.get("status") == "failed")
     manifest = {"model": model, "arm": args.arm, "provider": provider,
+                "temperature": args.temperature if args.temperature is not None
+                else float(cfg.get("temperature", 0.0)),
                 "n_subjects": len(pids),
                 "n_rows": len(rows),
                 "n_error_rows": sum(1 for r in rows if r["parse_error"]),
