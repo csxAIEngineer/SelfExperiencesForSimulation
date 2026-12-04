@@ -1,0 +1,13 @@
+{
+ "model": "deepseek-v4-flash",
+ "arm": "narrative",
+ "provider": "cr",
+ "temperature": 0.0,
+ "n_subjects": 30,
+ "n_rows": 1800,
+ "n_error_rows": 10,
+ "n_failed_batches": 0,
+ "completed_batches": 60,
+ "n_ok_batches": 59,
+ "recovery": "retry-failed x3 + retry-split 10 on residual batches"
+}

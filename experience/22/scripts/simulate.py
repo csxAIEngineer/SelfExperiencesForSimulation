@@ -33,6 +33,10 @@ def main(argv=None):
                     help="defaults to config provider")
     ap.add_argument("--limit-subjects", type=int, default=None)
     ap.add_argument("--model", default=None, help="override config model")
+    ap.add_argument("--retry-split", type=int, default=0, metavar="SIZE",
+                    help="for still-failing batches, re-run in sub-batches of SIZE items and merge")
+    ap.add_argument("--retry-failed", action="store_true",
+                    help="delete batches containing parse errors, then re-run only those")
     ap.add_argument("--temperature", type=float, default=None,
                     help="override config temperature (gpt-5.6-sol uses 1.0 per 01 caliber)")
     ap.add_argument("--blocks", default="BFI2,OCB,CWB",
@@ -118,8 +122,10 @@ def main(argv=None):
                             {"role": "user", "content": user}],
                            model=model, temperature=args.temperature if args.temperature is not None else float(cfg.get("temperature", 0.0)),
                            timeout=float(cfg.get("timeout", 900)))
+                if not str(getattr(res, "content", "") or "").strip():
+                    raise RuntimeError("empty completion")
                 break
-            except (Err, OSError, TimeoutError, ValueError) as exc:  # transport/API error
+            except (Err, OSError, TimeoutError, ValueError, RuntimeError) as exc:  # transport/API/empty
                 last_err = exc
                 time.sleep(min(30, 2 ** k))
         if res is None:
@@ -155,6 +161,19 @@ def main(argv=None):
     tasks = [(pid, f"b{i:02d}", [c for c in cols if block_of[c] in blocks])
              for pid in pids for i, cols in enumerate(plan["batches"][pid])]
     tasks = [t for t in tasks if t[2]]
+    if args.retry_failed:
+        import shutil
+        n_dropped = 0
+        for bp in sorted(mdir.glob("batches/*.json")):
+            try:
+                payload = json.loads(bp.read_text(encoding="utf-8"))
+            except ValueError:
+                payload = {}
+            if payload.get("status") != "ok":
+                bp.unlink()
+                n_dropped += 1
+        print(f"retry-failed: dropped {n_dropped} non-ok batches (others stay cached)", flush=True)
+        done[0] = 0
     (mdir / "errors.jsonl").unlink(missing_ok=True)
     with ThreadPoolExecutor(max_workers=int(cfg.get("workers", 4))) as ex:
         results = list(ex.map(lambda t: run_batch(*t), tasks))
@@ -162,6 +181,31 @@ def main(argv=None):
     with (mdir / "responses.jsonl").open("w", encoding="utf-8") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    if args.retry_split:
+        n_split = 0
+        for pid, bid, item_cols in tasks:
+            bp = mdir / "batches" / f"{pid}__{bid}.json"
+            if bp.is_file():
+                try:
+                    if json.loads(bp.read_text(encoding="utf-8")).get("status") == "ok":
+                        continue
+                except ValueError:
+                    pass
+            merged = {}
+            for k in range(0, len(item_cols), args.retry_split):
+                sub = item_cols[k:k + args.retry_split]
+                sub_res = run_batch(pid, f"{bid}s{k // args.retry_split}", sub)
+                merged.update({r["item_id"]: r for r in sub_res["rows"]})
+            rows = [merged[c] for c in item_cols if c in merged]
+            res2 = {"status": "ok" if all(r.get("parse_error") is None for r in rows) else "parse_error",
+                    "subject_id": pid, "batch_id": bid, "rows": rows,
+                    "note": f"recovered via sub-batches of {args.retry_split}"}
+            bp.write_text(json.dumps(res2, ensure_ascii=False), encoding="utf-8")
+            n_split += 1
+        if n_split:
+            print(f"retry-split: re-ran {n_split} failing batches in sub-batches", flush=True)
+        results = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(mdir.glob("batches/*.json"))
+                   if f.name.count("__") == 1 and "s" not in f.name.split("__")[1][:3]]
     for res in results:
         if res.get("status") == "failed":
             with (mdir / "errors.jsonl").open("a", encoding="utf-8") as ef:
