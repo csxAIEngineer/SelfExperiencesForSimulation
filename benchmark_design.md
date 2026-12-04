@@ -12,7 +12,9 @@ Twin-2K 目录 246 个不重复 QuestionID，题型 MC / Matrix / Slider / TE / 
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | B 二值 | 定价 QID9_1–40、yes/no MC | 0/1 购买码 | ✅ | ✅ | ✅ | ✅ | 人类重测（wave3↔wave4） |
 | N 名义多选项 | MC 3–16 选项 | 选项标签 / 每人正确率 | ✅ | ✅ | ✅ | ✅ | D2 噪声底；D1 无锚→描述 |
-| O 序数/数值 | Matrix Likert 行、Slider | 秩 / 均分（声明等距假设） | ✅(±1 容差副报) | ✅ | ✅ | ✅ | D2 噪声底；D1 无锚→描述 |
+| O 序数/数值 | Matrix Likert 行（O-A ≤5档 / O-B 6–9档）、Slider（O-D）、TE-SL 数值（O-E）；**O-C 二选一应归 B** | 秩 / 均分（声明等距假设） | ✅(±1 容差副报) | ✅ | ✅ | ✅ | D2 噪声底；D1 无锚→描述 |
+| 明细与实测清点见 [data/twin2k_item_classes.md](data/twin2k_item_classes.md)。
+
 | T 开放题 | TE / Forward Flow | 暂不纳入 | — | — | — | — | 单列解析/语义质量报告 |
 
 **人口学排除**：QID11–24 在人物卡内（basic-info-v2），评测排除（否则测的是抄卡）；B/N/O 与锚点同口径排除后为 75/65/460 item。

@@ -28,6 +28,8 @@
 
 | 文件 | 本机已核 | 是否在 `hashes.json` |
 | --- | --- | --- |
+题型按测量尺度的完整分类（B/N/O/T/X/DB，含 O 类四个子形态与两处待修缺口）见 [twin2k_item_classes.md](twin2k_item_classes.md)。
+
 | `question_catalog.json` | 256 条目录记录；**246** 个不重复 QuestionID（有 10 个 ID 在不同区块/题型各出现一次）。目录自带说明写的是「256 unique QuestionIDs」，按 ID 字符串计是 246。含 QID11–QID24 共 14 项人口学，以及 QID9_1–QID9_40 共 40 道定价题。目录所列 `csv_columns` 去重后为 760 列。 | 是（sha256 `e72e305f0c7c83bb990e97de4c0cf2c718ead18cc197239b7feeb354c9ac1bef`） |
 | `question_catalog_README.md` | 上游目录说明：Wave 1–3 与 Wave 4 两套来源、约 500 道作答题等 | 文档可入库，无哈希 |
 | `wave1_3_response.csv` | 2,058 行、761 列（首列为 `pid`），与 Wave 4 的 pid 完全重合 | **未**写入 `hashes.json` |
