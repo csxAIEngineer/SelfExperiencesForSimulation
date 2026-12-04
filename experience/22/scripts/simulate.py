@@ -29,7 +29,10 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--config", default=str(ROOT / "config/simulate.json"))
     ap.add_argument("--arm", choices=["narrative", "demo"], default="narrative")
+    ap.add_argument("--provider", default=None, choices=["qwen", "cr"],
+                    help="defaults to config provider")
     ap.add_argument("--limit-subjects", type=int, default=None)
+    ap.add_argument("--model", default=None, help="override config model")
     ap.add_argument("--blocks", default="BFI2,OCB,CWB",
                     help="comma list; use BFI2 alone to avoid OCB/CWB copyright gate")
     args = ap.parse_args(argv)
@@ -57,14 +60,37 @@ def main(argv=None):
             if "=" in line and not line.startswith("#"):
                 k, v = line.strip().split("=", 1)
                 os.environ.setdefault(k.strip(), v.strip().strip('"').strip("'"))
-    from qwen_api.client import chat_payload  # noqa: E402
+    model = args.model or cfg.get("model", "qwen4-max")
+    provider = args.provider or str(cfg.get("provider") or "qwen")
+    if provider == "qwen":
+        from qwen_api.client import chat_payload
+
+        def call(messages, model, temperature, timeout):
+            from types import SimpleNamespace
+            payload = chat_payload(messages, model=model, temperature=temperature, timeout=timeout)
+            return SimpleNamespace(content=payload["choices"][0]["message"]["content"], raw=payload)
+
+        known = {"qwen3.6-flash", "qwen4-max"}
+        Err = Exception
+    else:
+        from cr_api import CRClient, CRError
+        client = CRClient(env_path=str(ROOT / ".env"))
+        from cr_api.client import TEXT_MODELS
+        known = {m for fam in TEXT_MODELS.values() for m in fam}
+
+        def call(messages, model, temperature, timeout):
+            return client.chat(messages, model=model, temperature=temperature, timeout=timeout)
+
+        Err = CRError
+    if model not in known:
+        print(f"REFUSED: {model} not authorized for provider={provider}", file=sys.stderr)
+        return 2
     pre = ROOT / "outputs/psi"
     items = json.loads((pre / "items.json").read_text(encoding="utf-8"))
     plan = json.loads((pre / "plan.json").read_text(encoding="utf-8"))
     cards = {json.loads(l)["subject_id"]: json.loads(l)["card_text"]
              for l in (pre / f"cards_{args.arm}.jsonl").read_text(encoding="utf-8").splitlines()}
     pids = plan["subject_ids"][: args.limit_subjects] if args.limit_subjects else plan["subject_ids"]
-    model = cfg.get("model", "qwen4-max")
     storage = f"{model}__{args.arm}"
     mdir = ROOT / "output/responses" / storage
     (mdir / "batches").mkdir(parents=True, exist_ok=True)
@@ -81,10 +107,25 @@ def main(argv=None):
             return json.loads(bp.read_text(encoding="utf-8"))
         user = cards[pid] + "\n\nItems:\n" + "\n".join(
             f"{c}: {stimuli[c]['text']}" for c in cols if c in stimuli)
-        payload = chat_payload([{"role": "system", "content": system},
-                                {"role": "user", "content": user}],
-                               model=model, temperature=0.0, timeout=cfg.get("timeout", 900))
-        raw = payload["choices"][0]["message"]["content"]
+        attempts = int(cfg.get("attempts", 6))
+        res = None
+        last_err = None
+        for k in range(attempts):
+            try:
+                res = call([{"role": "system", "content": system},
+                            {"role": "user", "content": user}],
+                           model=model, temperature=float(cfg.get("temperature", 0.0)),
+                           timeout=float(cfg.get("timeout", 900)))
+                break
+            except (Err, OSError, TimeoutError, ValueError) as exc:  # transport/API error
+                last_err = exc
+                time.sleep(min(30, 2 ** k))
+        if res is None:
+            with lock:
+                done[0] += 1
+            return {"status": "failed", "subject_id": pid, "batch_id": bid, "rows": [],
+                    "error": f"{type(last_err).__name__}: {last_err}"}
+        raw = str(getattr(res, "content", "") or "")
         rows = []
         try:
             ans = {a["question_id"]: str(a["answer"]).strip()
@@ -112,15 +153,23 @@ def main(argv=None):
     tasks = [(pid, f"b{i:02d}", [c for c in cols if block_of[c] in blocks])
              for pid in pids for i, cols in enumerate(plan["batches"][pid])]
     tasks = [t for t in tasks if t[2]]
+    (mdir / "errors.jsonl").unlink(missing_ok=True)
     with ThreadPoolExecutor(max_workers=int(cfg.get("workers", 4))) as ex:
         results = list(ex.map(lambda t: run_batch(*t), tasks))
     rows = [r for res in results for r in res["rows"]]
     with (mdir / "responses.jsonl").open("w", encoding="utf-8") as f:
         for r in rows:
             f.write(json.dumps(r, ensure_ascii=False) + "\n")
-    manifest = {"model": model, "arm": args.arm, "n_subjects": len(pids),
+    for res in results:
+        if res.get("status") == "failed":
+            with (mdir / "errors.jsonl").open("a", encoding="utf-8") as ef:
+                ef.write(json.dumps(res, ensure_ascii=False) + "\n")
+    n_failed = sum(1 for res in results if res.get("status") == "failed")
+    manifest = {"model": model, "arm": args.arm, "provider": provider,
+                "n_subjects": len(pids),
                 "n_rows": len(rows),
                 "n_error_rows": sum(1 for r in rows if r["parse_error"]),
+                "n_failed_batches": n_failed,
                 "completed_batches": len(results)}
     (mdir / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1),
                                         encoding="utf-8")
