@@ -2,8 +2,11 @@
 
 ## 状态（2026-12-02）
 
-**prep 完成、未获许可不调模型。** `config/simulate.json approved=false`；simulate 双闸（许可 + stimuli）fail-closed。
-计划：qwen4-max × {narrative, demo} 两臂，pilot 30 → 全量 357（批准后）。
+**prep 完成；已按用户声明的 PSI 学术批准跑 BFI-2-only 试点（5 模型 × 两卡臂 × 30 人）。** simulate 三闸 fail-closed（PSI 批准 + stimuli + OCB/CWB 版权）。
+
+已完成（2026-12-05）：CR API 四模型（gemini-3.8-flash / gemini-3.5-flash / gemini-3.5-flash-lite / claude-opus-5-5，0 解析错）+ Qwen Token Plan（qwen4-max）× {narrative, demo} 两臂，各 30 人 × 60 道 BFI-2。
+**核心结果**：叙事卡臂五模型 r = 0.567–0.629，**全部落入人类半分信度带 [0.555, 0.816]**；仅人口学臂分化大（claude 0.456 / qwen 0.445 / gem-3.8 0.366 / gem-3.5 0.322 / **lite −0.075**）。详见 [output/card_effect_models.md](output/card_effect_models.md)。
+未跑：OCB/CWB 20 题（版权闸）、全量 357 人。
 
 ## 设计
 
