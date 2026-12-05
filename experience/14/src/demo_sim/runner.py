@@ -59,11 +59,20 @@ def load_cr_client(ai_agent_root: Path, env_path: Path):
     return client, CRError, known
 
 
-def validate_model(model: str, known: set[str]) -> None:
+def validate_model(model: str, known: set[str], extra: set[str] | None = None) -> None:
+    """`extra` = this experiment's local allowlist (config cr_extra_models).
+
+    The shared cr_api TEXT_MODELS list and the historical official-8 set can lag behind
+    what the CR endpoint actually serves; verified models are allowlisted per experiment
+    instead of editing shared packages (which must stay byte-identical across 01-12).
+    """
+    extra = extra or set()
     if model in PAUSED_MODELS:
         raise RunnerError(f"{model} is paused and will not be called")
     if model in UNAUTHORIZED_MODELS:
         raise RunnerError(f"{model} is not authorized for this run")
+    if model in extra:
+        return
     if model not in known:
         raise RunnerError(f"{model} is not in cr_api.TEXT_MODELS; refusing to invent a model id")
     official = {item["id"] for item in OFFICIAL_MODELS}
@@ -342,6 +351,7 @@ def run_model(
     dry_run: bool = False,
     sleep: Callable[[float], None] = time.sleep,
     client: Any | None = None,
+    extra_models: set[str] | None = None,
 ) -> dict[str, Any]:
     if dry_run:
         client = None
@@ -352,7 +362,7 @@ def run_model(
             client, cr_error, known = load_cr_client(ai_agent_root, env_path)
         else:
             _, cr_error, known = load_cr_client(ai_agent_root, env_path)
-    validate_model(model, known)
+    validate_model(model, known, extra_models)
     model_dir = output_root / model
     cache_dir = output_root / "cache" / model
     model_dir.mkdir(parents=True, exist_ok=True)

@@ -1,0 +1,30 @@
+{
+  "dataset": "twin2k_500",
+  "sample_size": 93,
+  "seed": 42,
+  "max_items_per_batch": 45,
+  "timeout": 900,
+  "attempts": 6,
+  "parse_retries": 1,
+  "sleep_seconds": 1.0,
+  "ai_agent_root": "src",
+  "env_path": ".env",
+  "output_dir": "output/responses",
+  "report_dir": "outputs/reports/demographics-only-93",
+  "cr_extra_models": ["gpt-6.1-terra"],
+  "paths": {
+    "question_catalog": "../../data/twin2k/question_catalog_and_human_response_csv/question_catalog.json",
+    "wave1_3_response_label": "../../data/twin2k/question_catalog_and_human_response_csv/wave1_3_response_label.csv",
+    "wave4_response_label": "../../data/twin2k/question_catalog_and_human_response_csv/wave4_response_label.csv",
+    "sample": "persona/sample.json",
+    "cards": "persona/cards.jsonl",
+    "outcomes": "../../data/prepro/outcomes/twin2k_500/outcomes.jsonl"
+  },
+  "models": [
+    {"id": "gpt-6.1-terra", "temperature": 0.0}
+  ],
+  "notes": [
+    "cr_extra_models: gpt-6.1-terra verified live on the CR endpoint 2026-12-05 (listed gpt-6.1-sol/gpt-5.6-terra return 400 unsupported_capability); shared cr_api stays byte-identical across 01-12.",
+    "Demographics-only 93 subjects, all non-demographic items; same design as the 2026-11-24 runs (lite/3.5-flash/3.8-flash/deepseek-flash)."
+  ]
+}

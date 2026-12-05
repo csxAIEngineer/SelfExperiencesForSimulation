@@ -88,6 +88,7 @@ def cmd_simulate(args: argparse.Namespace) -> int:
                 sleep_seconds=float(config.get("sleep_seconds") or 1.0),
                 subject_ids=subjects,
                 dry_run=bool(args.dry_run),
+                extra_models={str(m) for m in (config.get("cr_extra_models") or [])},
             )
         finally:
             lock.close()
