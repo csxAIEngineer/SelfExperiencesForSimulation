@@ -63,7 +63,7 @@ def four_scores(acc, chance, r, tvd, sdr, cls, retest, noise, sdr_ceiling):
     return out
 
 
-def tiers(res, noise):
+def tiers(res, noise, cls="B"):
     """Gate v2 (2026-12-01 decisions): hybrid philosophy, per-class labels, no overall gate.
 
     T1 distribution-usable : tvd <= human noise-band CI_high AND ks <= CI_high
@@ -78,6 +78,9 @@ def tiers(res, noise):
     tvd, ks = d3.get("mean_tvd"), d4.get("ks")
     t1 = bool(tvd is not None and ks is not None and t_hi is not None and k_hi is not None
               and tvd <= t_hi and ks <= k_hi)
-    t2 = bool(all(sc.get(k) is not None and sc[k] >= 50 for k in ("S_D1", "S_D2", "S_D4"))
+    d1_ok = (sc.get("S_D1") is not None and sc["S_D1"] >= 50) if cls == "B" else True
+    t2 = bool(d1_ok
+              and all(sc.get(k) is not None and sc[k] >= 50 for k in ("S_D2", "S_D4"))
               and (d2.get("ci_low") or 0) > 0 and not sc.get("S_D2_over_ceiling"))
-    return {"T1": t1, "T2": t2, "tier": "T2" if t2 else ("T1" if t1 else "T3")}
+    return {"T1": t1, "T2": t2, "d1_gates": cls == "B",
+            "tier": "T2" if t2 else ("T1" if t1 else "T3")}

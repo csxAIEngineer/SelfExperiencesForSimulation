@@ -57,7 +57,7 @@ def main(argv=None):
         res["scores"] = four_scores(res["D1"]["micro"], res["D1"].get("chance", 0.2),
                                     res["D2"]["pearson"], res["D3"]["mean_tvd"],
                                     res["D4"]["sd_ratio"], "O", None, anchors.get("O"), 1.0)
-        res["tiers"] = tiers(res, anchors.get("O"))
+        res["tiers"] = tiers(res, anchors.get("O"), "O")
         (out / f"profile__22__{name}.json").write_text(json.dumps(res, ensure_ascii=False, indent=1),
                                                        encoding="utf-8")
         sc, ti = res["scores"], res["tiers"]

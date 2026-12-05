@@ -33,7 +33,8 @@
  },
  "tiers": {
   "T1": false,
-  "T2": false,
-  "tier": "T3"
+  "T2": true,
+  "d1_gates": false,
+  "tier": "T2"
  }
 }

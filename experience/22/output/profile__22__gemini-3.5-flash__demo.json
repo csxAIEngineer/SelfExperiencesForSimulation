@@ -34,6 +34,7 @@
  "tiers": {
   "T1": false,
   "T2": false,
+  "d1_gates": false,
   "tier": "T3"
  }
 }

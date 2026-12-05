@@ -90,7 +90,7 @@ def main(argv=None):
                                         anchors.get("B") if cls == "B" else None,
                                         anchors.get(cls),
                                         (json.loads((REPO / "experience/13/output/anchors/insample93_wave3_anchors.json").read_text(encoding="utf-8"))["secondary_wave_anchors"]["g1"]["sdr_ceiling"]) if cls == "B" else 1.0)
-            res["tiers"] = tiers(res, anchors.get(cls))
+            res["tiers"] = tiers(res, anchors.get(cls), cls)
             if cls == "B":
                 res["g1"] = g1_scores(res["D3"].get("abs_dmu"), res["D2"]["pearson"],
                                       res["D4"]["sd_ratio"], res["D2"]["n"],

@@ -81,7 +81,7 @@ n = 该题型完整个案数；n<4 不报 r。
 ### 5.2 门控（关键维）
 
 按题型：`pass_individual(type) = D1_pass AND D2_pass`，其中
-- D1_pass：B 用重测锚（model acc ≥ 重测 acc 的 CI_low）；N/O 无锚 → 该维 N/A，门控退化为 D2_pass 并**显式标注"D1 无锚"**。
+- D1_pass：B 用重测锚（model acc ≥ 重测 acc 的 CI_low）；**N/O 的 exact-match 天花板无重测校准 → D1 完全不进 T2 门控**（只作描述，2026-12-05 实现回归本条；±1 容差口径与其 18/18 等价），并显式标注 d1_gates=False。
 - D2_pass：model r ≥ 锚 CI_low（B 用重测 r 锚；N/O 用噪声底 r 锚）且 CI 不含 0。
 - D3/D4 **只报告不否决**（带噪声底 CI 上下文）。
 - 总体结论"个体级像真人"**只在有锚题型（B）上声明**；N/O 给描述性 profile。
