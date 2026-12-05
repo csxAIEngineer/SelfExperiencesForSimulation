@@ -2,11 +2,13 @@
 
 ## 状态（2026-12-02）
 
-**prep 完成；已按用户声明的 PSI 学术批准跑 BFI-2-only 试点（9 模型 × 两卡臂 × 30 人）。** simulate 三闸 fail-closed（PSI 批准 + stimuli + OCB/CWB 版权）。
+**prep 完成；已按用户声明的 PSI 学术批准跑 BFI-2-only 试点（10 模型 × 两卡臂 × 30 人）。** simulate 三闸 fail-closed（PSI 批准 + stimuli + OCB/CWB 版权）。
 
-已完成（2026-12-05）：CR API 八模型（gemini-3.8-flash / gemini-3.5-flash / gemini-3.5-flash-lite / claude-opus-5-5 / gpt-5.6-sol@T1 / deepseek-v4-flash / deepseek-flash / MiniMax-M3.1-Flash）+ Qwen Token Plan（qwen4-max）× {narrative, demo} 两臂，各 30 人 × 60 道 BFI-2，共 1,080 批。
-**核心结果**：gate v2 下**叙事卡臂 9/9 达 T2（个体级孪生）、demo 臂 3/9、T1 全不过**；叙事卡臂 7/9 进入人类半分信度带 [0.555, 0.816]（六模型 r 收敛到 0.567–0.629，跨五个厂商家族）；**仅人口学臂 0/9 进入**，其中 gpt 与 lite 为**负相关**（−0.077 / −0.075）。详见 [output/card_effect_models.md](output/card_effect_models.md)。注：22 只在可评行上算（与 21 的 unmapped 记错口径不同）。deepseek-v4-flash 首轮因 CR 返回**空 content**（非格式错）导致可评率 67.3%，已用「空响应重试 + 拆小批补齐」修复至 99.4%，其 Δr 由 −0.061 修正为 +0.091 → **九模型卡效应全部为正**。
+已完成（2026-12-05）：CR API 九模型（gemini-3.8-flash / gemini-3.5-flash / gemini-3.5-flash-lite / claude-opus-5-5 / gpt-5.6-sol@T1 / **gpt-6.1-terra** / deepseek-v4-flash / deepseek-flash / MiniMax-M3.1-Flash）+ Qwen Token Plan（qwen4-max）× {narrative, demo} 两臂，各 30 人 × 60 道 BFI-2，共 1,200 批、72,000 条回答。
+**核心结果**：gate v2 下**叙事卡臂 10/10 达 T2（个体级孪生）、demo 臂 3/10、T1 全不过**；叙事卡臂 8/10 进入人类半分信度带 [0.555, 0.816]（六模型 r 收敛到 0.567–0.629，跨五个厂商家族）；**仅人口学臂 0/9 进入**，其中 gpt 与 lite 为**负相关**（−0.077 / −0.075）。详见 [output/card_effect_models.md](output/card_effect_models.md)。注：22 只在可评行上算（与 21 的 unmapped 记错口径不同）。deepseek-v4-flash 首轮因 CR 返回**空 content**（非格式错）导致可评率 67.3%，已用「空响应重试 + 拆小批补齐」修复至 99.4%，其 Δr 由 −0.061 修正为 +0.091 → **九模型卡效应全部为正**。
 未跑：OCB/CWB 20 题（版权闸）、全量 357 人。
+
+**模型名单注意**：`gpt-6.1-terra` 不在共享 `cr_api.TEXT_MODELS` 内但活体可用，而名单内的 `gpt-6.1-sol`/`gpt-5.6-terra` 返回 400 → 本地名单已过时。共享包须与 01–12 逐字节一致，故用 22 本地扩展 `config/simulate.json: cr_extra_models` 放行。
 
 ## 设计
 

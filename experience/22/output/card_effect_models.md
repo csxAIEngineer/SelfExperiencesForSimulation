@@ -1,7 +1,9 @@
-# PSI 换卡对照：九模型 × 两臂（BFI-2 60 题 × 30 人）
+# PSI 换卡对照：十模型 × 两臂（BFI-2 60 题 × 30 人）
 
-运行 2026-12-05。CR API 八模型 + Qwen Token Plan（qwen4-max）；温度 0，**例外：gpt-5.6-sol 用温度 1.0**（沿用 01 当时口径，用户 2026-12-05 决策，跨过仓库 do-not-call 标记并记录）。
-规模：9 模型 × 2 臂 × 60 批 = 1,080 批，64,800 条回答（deepseek-v4-flash 另加约 90 批重试调用）。金标 = 本人 BFI-2 反编码后答案。
+运行 2026-12-05。CR API 九模型 + Qwen Token Plan（qwen4-max）；温度 0，**例外：gpt-5.6-sol 用温度 1.0**（沿用 01 当时口径，用户 2026-12-05 决策，跨过仓库 do-not-call 标记并记录）。
+
+**gpt-6.1-terra 补充说明（2026-12-05）**：该 id 不在共享 `cr_api.TEXT_MODELS` 名单内，但**活体探测显示它可用**（返回正常），而名单内的 `gpt-6.1-sol` / `gpt-5.6-terra` 反而返回 `400 unsupported_capability` → **本地名单已过时**。因共享包须与 01–12 保持逐字节一致，改为 22 本地扩展名单 `config/simulate.json: cr_extra_models`（`simulate.py` 里并入 `known`），不动 `cr_api`。温度 0（新模型无历史口径）。
+规模：10 模型 × 2 臂 × 60 批 = 1,200 批，72,000 条回答（deepseek-v4-flash 另加约 90 批重试调用）。金标 = 本人 BFI-2 反编码后答案。
 
 ## 1. 主表（跨人相关 r 与离散度）
 
@@ -17,6 +19,7 @@
 | claude-opus-5-5 | 0.567 | [0.26, 0.77] | ✓ | 0.456 | +0.111 | 0.99 | 0.52 | 100% |
 | deepseek-flash | 0.572 | [0.27, 0.77] | ✓ | 0.234 | +0.339 | **1.02**⚠ | 0.42 | 100% |
 | MiniMax-M3.1-Flash | 0.493 | [0.15, 0.73] | ✗ | 0.103 | +0.390 | 0.73 | 0.42 | 98.9% |
+| **gpt-6.1-terra** | 0.568 | [0.26, 0.77] | ✓ | 0.343 | +0.225 | **1.01**⚠ | 0.53 | 100% |
 | deepseek-v4-flash | 0.516 | [0.19, 0.74] | ✗ | 0.425 | +0.091 | **1.17**⚠ | 0.60 | 99.4%† |
 
 **汇总：叙事臂 7/9 进入人类信度带；仅人口学臂 0/9 进入。**
@@ -30,6 +33,7 @@
 | gemini-3.5-flash-lite | 20.7 / 17.9 | **77.1 / 0.0** | 66.8 / 53.2 | 98.3 / 55.4 | **+77.1** | +42.9 |
 | claude-opus-5-5 | 22.4 / 18.6 | 69.4 / 55.8 | 68.0 / 53.3 | 99.0 / 52.4 | +13.6 | +46.7 |
 | gpt-5.6-sol | 21.9 / 8.6 | **70.5 / 0.0** | 70.1 / 47.3 | 100⚠ / 93.6 | **+61.9** | +6.4 |
+| **gpt-6.1-terra** | 21.6 / 18.4 | 69.6 / 42.0 | 67.9 / 46.4 | 100⚠ / 31.9 | +27.6 | +68.1 |
 | deepseek-flash | 21.5 / 16.0 | 70.1 / 28.7 | 69.2 / 50.2 | 100⚠ / 41.8 | +41.4 | +58.2 |
 | MiniMax-M3.1-Flash | 17.1 / 16.8 | 60.4 / 12.6 | 64.4 / 49.8 | 73.0 / 42.0 | +47.8 | +31.0 |
 | qwen4-max | 22.8 / 14.6 | 75.3 / 54.5 | 70.3 / 50.7 | 94.1 / 62.1 | +20.8 | +32.0 |
@@ -43,7 +47,7 @@ demo 臂 r 从 −0.077（gpt-5.6-sol）、−0.075（gemini-lite）、0.103（M
 **重跑修复后，九模型卡效应 Δr 全部为正**——此前 deepseek-v4-flash 的"负增益"确证为解析失败假象。
 
 **② 换上 PSI 叙事卡（6 人口学 + 32 段人生访谈）：7/9 进入信度带。**
-r 收敛到 0.567–0.629（六个模型），与"真人自己的带噪声复测"统计不可区分。跨 Gemini / Claude / GPT / DeepSeek / Qwen **五个厂商家族一致** → 这不是某家的特例，而是**卡信息量足以解锁跨人排序**的普适现象。
+r 收敛到 0.567–0.629（六个模型），与"真人自己的带噪声复测"统计不可区分。跨 Gemini / Claude / GPT / DeepSeek / Qwen **五个厂商家族一致** → 这不是某家的特例，而是**卡信息量足以解锁跨人排序**的普适现象；新加入的 gpt-6.1-terra（0.568）落在同一簇里，进一步支持该结论。
 （未进带的两个：deepseek-v4-flash 0.516、MiniMax 0.493，均差信度带下界一点点、且 CI 上界已触及带内 → 属"接近但未证实"。）
 
 **③ 卡买到"排序 + 离散"，买不到"逐格答对"。**
@@ -66,9 +70,9 @@ r 收敛到 0.567–0.629（六个模型），与"真人自己的带噪声复测
 
 | 臂 | T2 | T3 | 名单 |
 | --- | --- | --- | --- |
-| **narrative** | **9/9** | 0 | 全部九模型 |
-| **demo** | 3/9 | 6 | T2 = claude(0.456) / deepseek-v4(0.425) / qwen(0.445)；T3 = lite(−0.075)、gpt(−0.077)、3.8(0.366)、3.5(0.322)、deepseek-flash(0.234)、MiniMax(0.103) |
-| **T1** | **0/18** | — | 叙事臂 tvd 0.289–0.332 ≫ 0.0864，分布级全部不过 |
+| **narrative** | **10/10** | 0 | 全部十模型（含 gpt-6.1-terra：S_D2 69.6、S_D4 100、CI>0） |
+| **demo** | 3/10 | 7 | T2 = claude(0.456) / qwen(0.445) / deepseek-v4(0.425)；T3 = **gpt-6.1-terra(0.343)**、3.8(0.366)、3.5(0.322)、deepseek-flash(0.234)、MiniMax(0.103)、lite(−0.075)、gpt-5.6-sol(−0.077) |
+| **T1** | **0/20** | — | 叙事臂 tvd 0.289–0.356 ≫ 0.0864，分布级全部不过 |
 
 读法：
 - **叙事卡臂 = 个体级孪生成立（T2），分布级仍不成立（T1 全不过）** → 与 Twin-2K 上 P0 的"分布过、个体不过"正好互补，说明两类失败模式独立；
@@ -101,6 +105,9 @@ for m in gemini-3.8-flash gemini-3.5-flash gemini-3.5-flash-lite claude-opus-5-5
 done
 python3 scripts/simulate.py --provider cr --model gpt-5.6-sol --arm narrative --blocks BFI2 --limit-subjects 30 --temperature 1.0
 python3 scripts/simulate.py --provider cr --model gpt-5.6-sol --arm demo     --blocks BFI2 --limit-subjects 30 --temperature 1.0
+python3 scripts/simulate.py --provider cr --model gpt-6.1-terra --arm narrative --blocks BFI2 --limit-subjects 30
+python3 scripts/simulate.py --provider cr --model gpt-6.1-terra --arm demo     --blocks BFI2 --limit-subjects 30
 python3 scripts/evaluate.py
 ```
-产物：`outputs/benchmark4/profile__22__*.json`（18 存储，已核副本 `output/`）、`summary.csv`。
+产物：`outputs/benchmark4/profile__22__*.json`（20 存储，已核副本 `output/`）、`summary.csv`。
+`gpt-6.1-terra` 需 `config/simulate.json` 的 `cr_extra_models` 放行（共享 `cr_api` 名单过时，见开头说明）。

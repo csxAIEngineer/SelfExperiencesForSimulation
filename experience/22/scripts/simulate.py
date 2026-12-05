@@ -83,6 +83,9 @@ def main(argv=None):
         client = CRClient(env_path=str(ROOT / ".env"))
         from cr_api.client import TEXT_MODELS
         known = {m for fam in TEXT_MODELS.values() for m in fam}
+        # 22-local allowlist: shared cr_api is byte-identical across 01-12 and must not
+        # be edited; models verified live on the CR endpoint are listed here instead.
+        known |= {str(m) for m in (cfg.get("cr_extra_models") or [])}
 
         def call(messages, model, temperature, timeout):
             return client.chat(messages, model=model, temperature=temperature, timeout=timeout)

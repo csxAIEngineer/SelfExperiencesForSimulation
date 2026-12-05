@@ -14,7 +14,11 @@
     "PSI license: academic prior approval required, no commercial use (SOURCE_MANIFEST.md).",
     "Gold is reverse-coded upstream; simulate reverse-codes model raw answers via stimuli[c].reverse.",
     "approved=true per user statement 2026-12-02 (PSI academic approval assumed).",
-    "scales_approved gate: BFI-2 license permits non-commercial research; OCB-C/CWB-C copyright reserved -> set true only after permission confirmed, or run BFI-2-only subset."
+    "scales_approved gate: BFI-2 license permits non-commercial research; OCB-C/CWB-C copyright reserved -> set true only after permission confirmed, or run BFI-2-only subset.",
+    "cr_extra_models: 22-local allowlist because shared cr_api TEXT_MODELS is stale (verified by live probe 2026-12-05); cr_api stays byte-identical across 01-12."
   ],
-  "scales_approved": false
+  "scales_approved": false,
+  "cr_extra_models": [
+    "gpt-6.1-terra"
+  ]
 }
