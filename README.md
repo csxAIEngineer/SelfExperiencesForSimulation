@@ -65,7 +65,7 @@ benchmark（[13](experience/13/README.md) 的 G1）门控 **S_gate = min(S_r, S_
 | [11 查表 T0](experience/11/README.md) | 查表臂：T0 已跑；T1 已取消；T2 未跑 | T0 已完成（93 人、3,720 行）。T1 于 2026-11-20 按要求停止。T2 未跑 | T0 的正式统计见该实验目录中的 summary；本页不另摘 p(0)/β |
 | [12 概率臂 P0](experience/12/README.md) | 样本内、oos100、oos1865，以及 Gemini 的 oos1965（2058−93=1965） | 主结果已完成；deepseek-v4-flash 的 P0 不完整 | 不要把 oos1865 与 oos1965 写成同一次施测；校准与曲线见该实验 `output/` |
 | [13 G1 六套件评分](experience/13/README.md) | 对六套已有仿真做 G1 门控、样本内 93 人评分（主真值 wave3；不是样本外验证） | 评分已完成。A 臂 G1 不适用；B 臂二期因缺 raw 回答记为「未提供」 | 没有总分或排名。分数见该实验 `output/g1_scorecard_insample93.csv` |
-| [14 全题模拟](experience/14/README.md) | 同一套仅人口学卡，对 93 人施测全部非人口学题目（每人约 651 或 655 单元、16 批；每模型计划 1488 批） | **已暂停**（2026-11-25 20:03，`403 / Windowed budget exceeded`）；当前没有模型在跑 | lite 与 3.5-flash 为 1488/1488 批（分别有 167、95 批解析错误）；3.8-flash 为 1262/1488（9 批解析错误）；deepseek-flash 按要求跳过、停在 172 批；其余 4 个模型无批次 |
+| [14 全题模拟](experience/14/README.md) | 同一套仅人口学卡，对 93 人施测全部非人口学题目（每人约 651 或 655 单元、16 批；每模型计划 1488 批） | 原批次 2026-11-25 因 `403 / Windowed budget exceeded` 暂停；**2026-12-05 补跑 gpt-6.1-terra 满 1488 批** | lite 与 3.5-flash 为 1488/1488 批（分别有 167、95 批解析错误）；3.8-flash 为 1262/1488（9 批解析错误）；deepseek-flash 按要求跳过、停在 172 批；**gpt-6.1-terra 1488/1488、0 解析错、93 人全完整（数据质量最佳）** |
 
 ## 补充 15–20
 
