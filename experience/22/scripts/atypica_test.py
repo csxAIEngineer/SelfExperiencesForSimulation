@@ -1,17 +1,16 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Atypica Simulation API smoke test on PSI (experiment 22).
+"""Atypica Simulation API test on PSI (experiment 22).
 
-Drives one moderated `interview` session per PSI participant and asks a few
-BFI-2 statements. Unlike a plain chat completion, the Simulation API runs a
-built-in moderator toward a `goal`; we hand it the statements as the `guide`
-and give the participant a `rate` action so answers come back machine-coded
-(1-5) instead of free text only.
+Drives one moderated `interview` session per PSI participant and asks BFI-2
+statements. The Simulation API is NOT a chat completion: the caller supplies
+format/goal/guide/personas/tools/items and loops turns until `end_simulation`;
+answers come back machine-coded via a caller-defined `rate` action (1-5).
 
-    python3 scripts/atypica_test.py [--arm narrative] [--persons 2] [--items 5]
+    python3 scripts/atypica_test.py --arm narrative --persons 10 --items 0 --workers 4
 
-Reads ATYPICA_API_KEY from experience/22/.env. Transcripts -> outputs/atypica/
-(gitignored); a short summary -> output/atypica_test.md (committed).
+`--items 0` = all 60 BFI-2 items. Reads ATYPICA_API_KEY from experience/22/.env.
+Transcripts -> outputs/atypica/ (gitignored; contains identifiable text).
 """
 from __future__ import annotations
 
@@ -23,27 +22,61 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
-ITEM_IDS = ["Item1", "Item3", "Item2", "Item4", "Item5", "Item6", "Item7", "Item8"]
+
+def bfi_ids(items):
+    return sorted((c for c in items if c.startswith("Item")), key=lambda c: int(c[4:]))
+
+
+def run_one(pid, cards, gold, stimuli, cols, guide, goal, tools, key, args, out_dir):
+    from atypica_api import run_session
+    print(f"\n===== {pid} ({args.arm} card, {len(cols)} items) =====", flush=True)
+    items, ratings, usage = run_session(
+        profile_personas=[{"name": pid, "profile": cards[pid]}],
+        goal=goal, guide=guide, tools=tools,
+        opening_stimulus=("A quiet online session. The interviewer and the participant are "
+                          "alone. The interviewer will read personality statements aloud, one at "
+                          "a time, and the participant answers as themselves."),
+        key=key, max_turns=args.max_turns)
+    (out_dir / f"{args.arm}__{pid}.json").write_text(
+        json.dumps({"pid": pid, "arm": args.arm, "items": items,
+                    "ratings": ratings, "usage": usage}, ensure_ascii=False, indent=1),
+        encoding="utf-8")
+    seen, got, dups = set(), {}, []
+    for r in ratings:
+        if r.get("persona") != pid:
+            continue
+        if r["item_id"] in seen:
+            dups.append(r["item_id"])
+            continue
+        seen.add(r["item_id"])
+        got[r["item_id"]] = r["score"]
+    print(f"  -> {len(got)}/{len(cols)} ratings, turns={usage['turns']} "
+          f"cost=${usage['cost']:.4f} dups={dups or 'none'}", flush=True)
+    return {"pid": pid, "ratings": got, "dups": dups, "usage": usage}
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--arm", choices=["narrative", "demo"], default="narrative")
     ap.add_argument("--persons", type=int, default=2)
-    ap.add_argument("--items", type=int, default=5)
-    ap.add_argument("--max-turns", type=int, default=12)
+    ap.add_argument("--items", type=int, default=5, help="0 = all 60 BFI-2 items")
+    ap.add_argument("--max-turns", type=int, default=80)
+    ap.add_argument("--workers", type=int, default=1,
+                    help="concurrent sessions (independent per person)")
     args = ap.parse_args(argv)
 
-    from atypica_api import api_key, run_session
+    from atypica_api import api_key
 
     pre = ROOT / "outputs/psi"
     cards = {json.loads(l)["subject_id"]: json.loads(l)["card_text"]
              for l in (pre / f"cards_{args.arm}.jsonl").read_text(encoding="utf-8").splitlines()}
     gold = json.loads((pre / "gold.json").read_text(encoding="utf-8"))
     stimuli = json.loads((ROOT / "config/stimuli.json").read_text(encoding="utf-8"))
+    items_meta = json.loads((pre / "items.json").read_text(encoding="utf-8"))
     plan = json.loads((pre / "plan.json").read_text(encoding="utf-8"))
     pids = plan["pilot30"][: args.persons]
-    cols = ITEM_IDS[: args.items]
+    all_ids = bfi_ids(items_meta)
+    cols = all_ids if args.items == 0 else all_ids[: args.items]
     key = api_key(ROOT / ".env")
 
     tools = [{"type": "think"}, {"type": "say"},
@@ -67,61 +100,20 @@ def main(argv=None):
 
     out_dir = ROOT / "outputs/atypica"
     out_dir.mkdir(parents=True, exist_ok=True)
-    summary = []
-    for pid in pids:
-        print(f"\n===== {pid} ({args.arm} card) =====", flush=True)
-        items, ratings, usage = run_session(
-            profile_personas=[{"name": pid, "profile": cards[pid]}],
-            goal=goal, guide=guide, tools=tools,
-            opening_stimulus=("A quiet online session. The interviewer and the participant are "
-                              "alone. The interviewer will read personality statements aloud, "
-                              "one at a time, and the participant answers as themselves."),
-            key=key, max_turns=args.max_turns,
-            on_item=lambda it: print(f"  [{it.get('type'):>6}] "
-                                     f"{it.get('persona') or ''} {str(it.get('content') or it.get('arguments'))[:150]}",
-                                     flush=True))
-        (out_dir / f"{args.arm}__{pid}.json").write_text(
-            json.dumps({"pid": pid, "arm": args.arm, "items": items,
-                        "ratings": ratings, "usage": usage}, ensure_ascii=False, indent=1),
-            encoding="utf-8")
-        seen, got, dups = set(), {}, []
-        for r in ratings:
-            if r["persona"] != pid:
-                continue
-            if r["item_id"] in seen:
-                dups.append(r["item_id"])
-                continue
-            seen.add(r["item_id"])
-            got[r["item_id"]] = r["score"]
-        row = {"pid": pid, "arm": args.arm, "turns": usage["turns"], "cost": round(usage["cost"], 4),
-               "ratings": got, "duplicate_item_ids": dups}
-        for c in cols:
-            g = gold.get(f"{pid}|{c}")
-            m = got.get(c)
-            row[c] = {"gold": g, "atypica": m,
-                      "match": (g == str(m)) if (g and m is not None) else None,
-                      "within1": (abs(int(g) - int(m)) <= 1) if (g and m is not None) else None}
-        summary.append(row)
-        print(f"  -> ratings {got} | turns={usage['turns']} cost=${usage['cost']:.4f}", flush=True)
+    if args.workers > 1:
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(max_workers=args.workers) as ex:
+            results = list(ex.map(lambda p: run_one(p, cards, gold, stimuli, cols, guide, goal,
+                                                    tools, key, args, out_dir), pids))
+    else:
+        results = [run_one(p, cards, gold, stimuli, cols, guide, goal, tools, key, args, out_dir)
+                   for p in pids]
 
-    md = ["# Atypica Simulation API smoke test on PSI (2026-12-06)", "",
-          f"接口：`POST /v1/simulation/responses`（moderated interview，非普通 chat completion）。"
-          f"每参与者一个 session；statements 走 `guide`；答案经 `rate` action 回传 1–5 编码。",
-          f"arm=`{args.arm}`，persons={len(pids)}，items={cols}。", "",
-          "| pid | " + " | ".join(cols) + " | turns | cost$ |",
-          "|---|" + "---|" * (len(cols) + 2)]
-    for r in summary:
-        cells = []
-        for c in cols:
-            d = r[c]
-            mark = "✓" if d["match"] else ("±" if d["within1"] else "✗")
-            cells.append(f"{d['atypica']}/{d['gold']}{mark}")
-        md.append(f"| {r['pid']} | " + " | ".join(cells) + f" | {r['turns']} | {r['cost']} |")
-    md += ["", "格内为 `Atypica评分/真人gold`；✓ 精确、± 差一格、✗ 差两格以上、空=未回传 rating。",
-           "", "格内为 `Atypica评分/真人gold`；✓ 精确、± 差一格、✗ 差两格以上、空=未回传 rating。",
-           "", "原始 transcript：`outputs/atypica/`（gitignore）。"]
-    (ROOT / "output/atypica_test.md").write_text("\n".join(md) + "\n", encoding="utf-8")
-    print("\nwrote output/atypica_test.md")
+    total = sum(r["usage"]["cost"] for r in results)
+    missing = {r["pid"]: len(cols) - len(r["ratings"]) for r in results
+               if len(r["ratings"]) != len(cols)}
+    print(f"\narm={args.arm} persons={len(results)} items={len(cols)} "
+          f"total_cost=${total:.4f} incomplete={missing or 'none'}")
     return 0
 
 
