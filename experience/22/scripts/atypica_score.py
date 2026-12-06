@@ -22,10 +22,10 @@ from bench4.core import compute  # noqa: E402
 from bench4.scores import four_scores, tiers  # noqa: E402
 
 
-def load_ratings(arm: str) -> tuple[dict, dict]:
+def load_ratings(arm: str, subdir: str) -> tuple[dict, dict]:
     """Return (model answers {(pid,col): '1'..'5'}, usage per pid)."""
     model, usage = {}, {}
-    for f in sorted((ROOT / "outputs/atypica").glob(f"{arm}__*.json")):
+    for f in sorted((ROOT / "outputs" / subdir).glob(f"{arm}__*.json")):
         d = json.loads(f.read_text(encoding="utf-8"))
         pid = d["pid"]
         for r in (d.get("ratings") or []):
@@ -38,6 +38,9 @@ def load_ratings(arm: str) -> tuple[dict, dict]:
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--arms", nargs=2, default=["narrative", "demo"])
+    ap.add_argument("--dir", default="atypica",
+                    help="transcript subdir under outputs/ (atypica | atypica_persona)")
+    ap.add_argument("--label", default=None, help="row label (default: dir name)")
     args = ap.parse_args(argv)
     pre = ROOT / "outputs/psi"
     items = json.loads((pre / "items.json").read_text(encoding="utf-8"))
@@ -48,7 +51,8 @@ def main(argv=None):
 
     rows, detail = [], {}
     for arm in args.arms:
-        model, usage = load_ratings(arm)
+        model, usage = load_ratings(arm, args.dir)
+        label = args.label or args.dir
         pids = sorted({p for p, _ in model})
         cols = sorted({c for _, c in model})
         sub = {c: items[c] for c in cols}
@@ -60,7 +64,7 @@ def main(argv=None):
                          res["D3"]["mean_tvd"], res["D4"]["sd_ratio"], "O", None, anchors, 1.0)
         ti = tiers(res, anchors, "O")
         cost = round(sum(u.get("cost", 0) for u in usage.values()), 4)
-        rows.append({"arm": arm, "n_persons": len(pids), "n_items": len(cols),
+        rows.append({"interface": label, "arm": arm, "n_persons": len(pids), "n_items": len(cols),
                      "n_pairs": res["D1"]["n_pairs"], "cost_usd": cost,
                      "S_D1": round(sc["S_D1"], 1), "S_D2": (None if sc["S_D2"] is None else round(sc["S_D2"], 1)),
                      "S_D3": round(sc["S_D3"], 1), "S_D4": round(sc["S_D4"], 1),
@@ -71,7 +75,8 @@ def main(argv=None):
                      "tvd": round(res["D3"]["mean_tvd"], 3), "tier": ti["tier"]})
         detail[arm] = {"pids": pids, "cols": cols, "model": model}
 
-    md = ["# Atypica 访谈接口在 PSI 上的评分（四维 benchmark，O 类）", "",
+    iface = args.label or args.dir
+    md = [f"# Atypica `{iface}` 接口在 PSI 上的评分（四维 benchmark，O 类）", "",
           "接口：`POST /v1/simulation/responses`（内置主持人的访谈会话，非普通 chat completion）；"
           "PSI 的 BFI-2 题干放进 `guide`，参与者的作答经 `rate` action 回传 1–5 编码。",
           "评分：复用实验 21 的 `bench4`（O 类估计量 + PSI 噪声底锚），与 22 的 CR/Qwen 双臂同一口径。",
@@ -113,10 +118,12 @@ def main(argv=None):
            "- **tier**：T2=个体级（S_D2/S_D4 达标且排序 CI>0；O 类的 D1 因无重测锚不进门控）、T1=分布级、T3=未达标。",
            "- 逐题格里 `m vs g` 后标 ✓ 精确 / ±1 差一档 / ✗ 差两档以上。",
            "", "原始 transcript：`outputs/atypica/`（gitignore，含可识别文本，不入库）。"]
-    (ROOT / "output/atypica_test.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    out_md = ROOT / "output" / ("atypica_test.md" if args.dir == "atypica"
+                              else f"atypica_{args.dir.replace(chr(95)+chr(95), chr(95))}_test.md")
+    out_md.write_text("\n".join(md) + "\n", encoding="utf-8")
+    print("wrote", out_md)
     for r in rows:
         print(json.dumps(r, ensure_ascii=False))
-    print("wrote output/atypica_test.md")
     return 0
 
 

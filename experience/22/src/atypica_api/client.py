@@ -59,6 +59,30 @@ def simulation_turn(payload: dict, *, key: str, timeout: float = 300, retries: i
     raise last or AtypicaError("unknown failure")
 
 
+def persona_turn(payload: dict, *, key: str, timeout: float = 300, retries: int = 4) -> dict:
+    """One Persona API request (no moderator). Same retry policy as simulation_turn."""
+    body = json.dumps(payload).encode("utf-8")
+    last = None
+    for attempt in range(retries):
+        req = urllib.request.Request(
+            BASE_URL + "/v1/persona/responses", data=body,
+            headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req, timeout=timeout) as resp:
+                return json.loads(resp.read().decode("utf-8"))
+        except urllib.error.HTTPError as exc:
+            detail = exc.read().decode("utf-8", "ignore")[:400]
+            if exc.code in (500, 503):
+                last = AtypicaError(f"HTTP {exc.code}: {detail}")
+                time.sleep(min(30, 2 ** attempt))
+                continue
+            raise AtypicaError(f"HTTP {exc.code}: {detail}") from exc
+        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+            last = AtypicaError(f"{type(exc).__name__}: {exc}")
+            time.sleep(min(30, 2 ** attempt))
+    raise last or AtypicaError("unknown failure")
+
+
 def run_session(*, profile_personas, goal, guide, tools, opening_stimulus,
                 key: str, max_turns: int = 14, on_item=None) -> tuple[list, list, dict]:
     """Drive an interview to completion. Returns (items, ratings, usage_total).
