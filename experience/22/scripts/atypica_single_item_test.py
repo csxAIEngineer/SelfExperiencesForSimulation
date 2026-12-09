@@ -32,6 +32,8 @@ def main(argv=None):
     ap.add_argument("--item", default="Item1")
     ap.add_argument("--arm", choices=["narrative", "demo"], default="narrative")
     ap.add_argument("--max-requests", type=int, default=8)
+    ap.add_argument("--wording", choices=["invite", "terse"], default="invite",
+                    help="invite = ask it to think/speak freely; terse = our batch/onebyone style")
     args = ap.parse_args(argv)
     from atypica_api import api_key, persona_turn
 
@@ -55,12 +57,16 @@ def main(argv=None):
     summary = []
     for pid in pids:
         hist = [{"type": "stimulus",
-                 "content": (f"You are answering ONE personality statement as yourself. Think aloud "
-                             f"and speak freely in your own words first if you want; there is no rush "
-                             f"and no one will judge. When you are ready, record your agreement with the "
-                             f"`rate` action (score 1-5, 1 = disagree strongly, 5 = agree strongly).\n"
-                             f"{args.item}: {stimuli[args.item]['text']}")}]
-        raw_path = out_dir / f"{args.arm}__{pid}__{args.item}_raw.jsonl"
+                 "content": (("You are answering ONE personality statement as yourself. Think aloud "
+                              "and speak freely in your own words first if you want; there is no rush "
+                              "and no one will judge. When you are ready, record your agreement with the "
+                              "`rate` action (score 1-5, 1 = disagree strongly, 5 = agree strongly)."
+                              if args.wording == "invite" else
+                              "Answer this one statement. Take the `rate` action for it now "
+                              "(score 1-5, 1 = disagree strongly, 5 = agree strongly), one action per "
+                              "reply, and say nothing else that is not needed.")
+                             + f"\n{args.item}: {stimuli[args.item]['text']}")}]
+        raw_path = out_dir / f"{args.arm}__{pid}__{args.item}__{args.wording}_raw.jsonl"
         types = Counter()
         stops = []
         with raw_path.open("w", encoding="utf-8") as fh:
@@ -88,9 +94,9 @@ def main(argv=None):
         summary.append({"pid": pid, "arm": args.arm, "item": args.item,
                         "item_types": dict(types), "stop_reasons": stops,
                         "cost_usd": round(cost, 4),
-                        "raw": f"outputs/atypica_single/{raw_path.name}"})
+                        "wording": args.wording, "raw": f"outputs/atypica_single/{raw_path.name}"})
 
-    md = ["# Atypica 单题言语化探针（think+say 打开，只问 1 题）", "",
+    md = [f"# Atypica 单题言语化探针（wording={args.wording}）", "",
           f"arm=`{args.arm}`，item=`{args.item}`，persons={len(summary)}。",
           "目的：60 题批量运行时 atypica-persona-1 只回 `rate` action、零 think/say；",
           "本探针改为单题 + 明确邀请自由思考/发言，检查它是否**能**产出言语内容。",
@@ -100,7 +106,7 @@ def main(argv=None):
         md.append(f"| {r['pid']} | {t.get('think', 0)} | {t.get('say', 0)} | {t.get('action', 0)} | "
                   f"{','.join(r['stop_reasons'])} | {r['cost_usd']} |")
     md += ["", "逐字回答（含可能复述人物卡细节的 think/say 文本）**不入库**，见各 `raw` 路径（gitignore）。"]
-    (ROOT / "output/atypica_single_item.md").write_text("\n".join(md) + "\n", encoding="utf-8")
+    (ROOT / f"output/atypica_single_item_{args.wording}.md").write_text("\n".join(md) + "\n", encoding="utf-8")
     print("wrote output/atypica_single_item.md")
     return 0
 
