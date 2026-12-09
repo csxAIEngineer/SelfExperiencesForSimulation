@@ -118,8 +118,8 @@ def main(argv=None):
            "- **tier**：T2=个体级（S_D2/S_D4 达标且排序 CI>0；O 类的 D1 因无重测锚不进门控）、T1=分布级、T3=未达标。",
            "- 逐题格里 `m vs g` 后标 ✓ 精确 / ±1 差一档 / ✗ 差两档以上。",
            "", "原始 transcript：`outputs/atypica/`（gitignore，含可识别文本，不入库）。"]
-    out_md = ROOT / "output" / ("atypica_test.md" if args.dir == "atypica"
-                              else f"atypica_{args.dir.replace(chr(95)+chr(95), chr(95))}_test.md")
+    slug = (args.label or Path(args.dir).name).replace(" ", "_").replace("/", "_")
+    out_md = ROOT / "output" / f"atypica_{slug}_scores.md"
     out_md.write_text("\n".join(md) + "\n", encoding="utf-8")
     print("wrote", out_md)
     for r in rows:
