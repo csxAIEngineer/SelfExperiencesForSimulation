@@ -76,10 +76,19 @@ def run_person(pid, card, cols, stimuli, key, args, base):
     with raw_path.open("w", encoding="utf-8") as fh:
         if args.protocol == "batch":
             listing = "\n".join(f"{c}: {stimuli[c]['text']}" for c in cols)
-            hist[0]["content"] += (" Below are ALL the statements. For EACH statement take the `rate` "
-                                   "action once, with its exact item_id and an integer score 1-5 "
-                                   "(1 = disagree strongly, 5 = agree strongly), in order, one action "
-                                   "per reply.\n" + listing)
+            if args.wording == "invite":
+                hist[0]["content"] += (" Below are ALL the statements. Before each rating, think aloud "
+                                       "and speak freely in your own words if you want — reflect on what "
+                                       "the statement means for you, hesitate, or qualify it. There is no "
+                                       "rush and no one will judge you. When you are ready, record your "
+                                       "agreement with the `rate` action (score 1-5, 1 = disagree "
+                                       "strongly, 5 = agree strongly), one statement at a time in order.\n"
+                                       + listing)
+            else:
+                hist[0]["content"] += (" Below are ALL the statements. For EACH statement take the `rate` "
+                                       "action once, with its exact item_id and an integer score 1-5 "
+                                       "(1 = disagree strongly, 5 = agree strongly), in order, one action "
+                                       "per reply, and say nothing else that is not needed.\n" + listing)
             for _ in range(args.max_requests):
                 body = call(hist); fh.write(json.dumps(body, ensure_ascii=False) + "\n")
                 out = body.get("output") or []
@@ -95,10 +104,19 @@ def run_person(pid, card, cols, stimuli, key, args, base):
                                             + ", ".join(missing[:30]) + ". Rate each of them now."})
         else:  # onebyone
             for c in cols:
-                hist.append({"type": "stimulus",
-                             "content": f"Next statement, and the only one to answer now.\n{c}: "
-                                        f"{stimuli[c]['text']}\nTake the `rate` action for {c} "
-                                        f"(score 1-5, 1 = disagree strongly, 5 = agree strongly)."})
+                if args.wording == "invite":
+                    hist.append({"type": "stimulus",
+                                 "content": f"Next statement. Think aloud and speak freely in your own "
+                                            f"words first if you want — there is no rush and no one will "
+                                            f"judge you. When ready, record your agreement with the "
+                                            f"`rate` action (score 1-5, 1 = disagree strongly, "
+                                            f"5 = agree strongly).\n{c}: {stimuli[c]['text']}"})
+                else:
+                    hist.append({"type": "stimulus",
+                                 "content": f"Next statement, and the only one to answer now.\n{c}: "
+                                            f"{stimuli[c]['text']}\nTake the `rate` action for {c} "
+                                            f"(score 1-5, 1 = disagree strongly, 5 = agree strongly), "
+                                            f"and say nothing else that is not needed."})
                 for _ in range(4):
                     if usage["requests"] >= args.max_requests:
                         break
@@ -110,15 +128,17 @@ def run_person(pid, card, cols, stimuli, key, args, base):
                         break
                     if stop == "end_turn" and c not in seen:
                         hist.append({"type": "stimulus",
-                                     "content": f"You have not recorded a rating for {c} yet. "
-                                                f"Take the `rate` action for {c} now."})
+                                     "content": f"You have not recorded a rating for {c} yet. Please "
+                                                f"take the `rate` action for {c} now (you may still "
+                                                f"think or speak first)."})
                         continue
                     if stop == "max_items":
                         break
                 if usage["requests"] >= args.max_requests:
                     break
     (base / f"{args.arm}__{pid}.json").write_text(
-        json.dumps({"pid": pid, "arm": args.arm, "interface": f"atypica-{args.protocol}",
+        json.dumps({"pid": pid, "arm": args.arm, "wording": args.wording,
+                    "interface": f"atypica-{args.protocol}-{args.wording}",
                     "ratings": ratings, "item_types": dict(types), "usage": usage},
                    ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"  {pid}: {len(seen)}/{len(cols)} rated, types={dict(types)}, "
@@ -130,6 +150,8 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--protocol", choices=["batch", "onebyone"], required=True)
     ap.add_argument("--arm", choices=["narrative", "demo"], default="narrative")
+    ap.add_argument("--wording", choices=["terse", "invite"], default="terse",
+                    help="terse = directive (previous runs); invite = ask it to think/speak freely. Results go to separate dirs; nothing is overwritten")
     ap.add_argument("--persons", type=int, default=10)
     ap.add_argument("--items", type=int, default=0, help="0 = all 60")
     ap.add_argument("--workers", type=int, default=1)
@@ -146,7 +168,8 @@ def main(argv=None):
     pids = plan["pilot30"][: args.persons]
     cols = bfi_ids(items_meta) if args.items == 0 else bfi_ids(items_meta)[: args.items]
     key = api_key(ROOT / ".env")
-    base = ROOT / "outputs/atypica_proto" / args.protocol
+    suffix = "" if args.wording == "terse" else f"_{args.wording}"
+    base = ROOT / "outputs/atypica_proto" / f"{args.protocol}{suffix}"
 
     if args.workers > 1:
         from concurrent.futures import ThreadPoolExecutor
@@ -158,7 +181,7 @@ def main(argv=None):
     tt = Counter()
     for r in res:
         tt.update(r["types"])
-    print(f"\nprotocol={args.protocol} arm={args.arm} persons={len(res)} items={len(cols)} "
+    print(f"\nprotocol={args.protocol} wording={args.wording} arm={args.arm} persons={len(res)} items={len(cols)} "
           f"total=${tot:.4f} item-types={dict(tt)}")
     return 0
 
