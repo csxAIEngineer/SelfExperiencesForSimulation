@@ -32,19 +32,20 @@ def bfi_ids(items):
     return sorted((c for c in items if c.startswith("Item")), key=lambda c: int(c[4:]))
 
 
-def tools_for(cols):
-    return [{"type": "think"}, {"type": "say"},
-            {"type": "action", "name": "rate",
-             "description": "Record this person's self-rating for one inventory statement",
-             "parameters": {"type": "object", "required": ["item_id", "score"],
-                            "properties": {"item_id": {"type": "string", "enum": cols},
-                                           "score": {"type": "integer", "minimum": 1,
-                                                      "maximum": 5}}}}]
+def tools_for(cols, no_think=False):
+    tools = [{"type": "say"}] if no_think else [{"type": "think"}, {"type": "say"}]
+    return tools + [
+        {"type": "action", "name": "rate",
+         "description": "Record this person's self-rating for one inventory statement",
+         "parameters": {"type": "object", "required": ["item_id", "score"],
+                        "properties": {"item_id": {"type": "string", "enum": cols},
+                                       "score": {"type": "integer", "minimum": 1,
+                                                  "maximum": 5}}}}]
 
 
 def run_person(pid, card, cols, stimuli, key, args, base):
     from atypica_api import persona_turn
-    tools = tools_for(cols)
+    tools = tools_for(cols, args.no_think)
     raw_dir = base / "raw"
     raw_dir.mkdir(parents=True, exist_ok=True)
     raw_path = raw_dir / f"{args.arm}__{pid}_raw.jsonl"
@@ -152,7 +153,11 @@ def main(argv=None):
     ap.add_argument("--arm", choices=["narrative", "demo"], default="narrative")
     ap.add_argument("--wording", choices=["terse", "invite"], default="terse",
                     help="terse = directive (previous runs); invite = ask it to think/speak freely. Results go to separate dirs; nothing is overwritten")
-    ap.add_argument("--persons", type=int, default=10)
+    ap.add_argument("--persons", type=int, default=30)
+    ap.add_argument("--no-think", action="store_true",
+                    help="drop the think tool (say+rate only); dir gets a _nothink suffix")
+    ap.add_argument("--skip-done", action="store_true",
+                    help="skip persons whose summary json already holds full ratings")
     ap.add_argument("--items", type=int, default=0, help="0 = all 60")
     ap.add_argument("--workers", type=int, default=1)
     ap.add_argument("--max-requests", type=int, default=400)
@@ -169,14 +174,27 @@ def main(argv=None):
     cols = bfi_ids(items_meta) if args.items == 0 else bfi_ids(items_meta)[: args.items]
     key = api_key(ROOT / ".env")
     suffix = "" if args.wording == "terse" else f"_{args.wording}"
+    if args.no_think:
+        suffix += "_nothink"
     base = ROOT / "outputs/atypica_proto" / f"{args.protocol}{suffix}"
 
+    todo = []
+    for p in pids:
+        f = base / f"{args.arm}__{p}.json"
+        if args.skip_done and f.is_file():
+            try:
+                if len(json.loads(f.read_text(encoding="utf-8")).get("ratings") or []) >= len(cols):
+                    print(f"  skip {p} (already complete)", flush=True)
+                    continue
+            except ValueError:
+                pass
+        todo.append(p)
     if args.workers > 1:
         from concurrent.futures import ThreadPoolExecutor
         with ThreadPoolExecutor(max_workers=args.workers) as ex:
-            res = list(ex.map(lambda p: run_person(p, cards[p], cols, stimuli, key, args, base), pids))
+            res = list(ex.map(lambda p: run_person(p, cards[p], cols, stimuli, key, args, base), todo))
     else:
-        res = [run_person(p, cards[p], cols, stimuli, key, args, base) for p in pids]
+        res = [run_person(p, cards[p], cols, stimuli, key, args, base) for p in todo]
     tot = sum(r["usage"]["cost"] for r in res)
     tt = Counter()
     for r in res:
