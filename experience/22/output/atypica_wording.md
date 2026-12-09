@@ -28,3 +28,52 @@
 ## 口径提醒
 
 n=10（CI 宽）；与 22 主实验的 30 人不可直接比大小；`say` 在全部条件下为 0。
+
+
+---
+
+# 追加：扩到 30 人后的更正（2026-12-09，因 402 中断）
+
+## 运行状态
+
+矩阵跑到 **81/300 人次**时被 Atypica **HTTP 402 `insufficient_token_credits`** 中断
+（文档明确：这些 API 只用**购买的 token credits** 支付，套餐月度额度不计）。
+累计花费 **$4.51**。`--skip-done` 已保护所有已完成会话，充值后同命令续跑即可只补缺口。
+
+| 条件 | narrative | demo | 状态 |
+|---|---|---|---|
+| batch（命令式） | **30/30** | 0/30 | 完成（narrative） |
+| onebyone（命令式） | **30/30** | 0/30 | 完成（narrative） |
+| batch + 邀请 | 11/30 | 0/30 | 中断（部分） |
+| onebyone + 邀请 | 10/30 | 0/30 | 未扩（沿用先前 10 人） |
+| onebyone + 邀请 + 无 think | 0/30 | 0/30 | 未开始 |
+
+## 更正：n=10 的两条结论在 n=30 下不成立
+
+| 条件 | n | r（旧 n=10） | **r（n=30）** | 95% CI | SD比 | S_D2 | S_D4 | tier |
+|---|---|---|---|---|---|---|---|---|
+| batch 命令式 | 10→**30** | −0.478 | **+0.159** | [−0.21, +0.49] | 0.239 | 19.4 | 23.9 | T3 |
+| onebyone 命令式 | 10→**30** | +0.057 | **−0.012** | [−0.37, +0.35] | 0.190 | 0.0 | 19.0 | T3 |
+| batch + 邀请 | **11**（中断） | −0.521 | −0.532 | [−0.86, +0.10] | 0.226 | 0.0 | 22.6 | T3 |
+| onebyone + 邀请 | 10（未扩） | +0.433 | +0.433 | [−0.27, +0.84] | 0.198 | 53.1 | 19.8 | T3 |
+
+1. **"batch 会系统性反转排序"被推翻**：n=30 下 batch 的 r = **+0.159**（CI 含 0），不再是 −0.478。n=10 的负值是**小样本噪声**。
+2. **"逐题问把排序救回正"同样不成立**：onebyone 在 n=30 下 r = **−0.012**（CI 含 0）。两个命令式条件在 n=30 下**都是"无排序信号"**，彼此没有差别。
+3. **唯一仍有正点估计的是 onebyone+邀请（+0.433，但仍是 n=10）**——这恰好是 402 打断前最需要扩样的条件。**必须把它补到 30 人**才能判断邀请式（think 50%）是否真有增益；现在不能下结论。
+4. **稳定的结论只剩两条**：SD比 0.19–0.24（人群差异压到真人 1/4，四条件一致、不随 n 变）；exact ≈0.30、±1 ≈0.68（方向对、差一格）。tier 全部 T3。
+5. 方法学教训（已写入 22 README 待办）：**n=10 的 r 不足以支撑任何方向性结论**——CI 宽达 ±0.6，符号可在扩样后翻转。
+
+## 恢复清单（充值后执行）
+
+```bash
+cd experience/22
+V=../01/.venv/bin/python3   # 或任意装有 numpy 的 venv
+for arm in narrative demo; do
+  $V -u scripts/atypica_protocol_test.py --protocol batch    --wording invite --arm $arm --skip-done --workers 5
+  $V -u scripts/atypica_protocol_test.py --protocol onebyone --wording invite --arm $arm --skip-done --workers 5
+  $V -u scripts/atypica_protocol_test.py --protocol onebyone --wording invite --no-think --arm $arm --skip-done --workers 5
+  $V -u scripts/atypica_protocol_test.py --protocol batch    --wording terse --arm $arm --skip-done --workers 5
+  $V -u scripts/atypica_protocol_test.py --protocol onebyone --wording terse --arm $arm --skip-done --workers 5
+done
+```
+剩余 219 场 ≈ **$13**（优先做 onebyone_invite 的 20 场 ≈ $1.9，即可判定邀请式增益真伪）。
