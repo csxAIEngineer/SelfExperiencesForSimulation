@@ -78,15 +78,28 @@ def run_person(pid, cols, items, stems, prices, cards, key, args, base):
     usage = {"input_tokens": 0, "output_tokens": 0, "cost": 0.0, "requests": 0}
     # tools stay CONSTANT for the whole person: changing them per request invalidates
     # the server-side prompt cache (measured: cached_tokens=0, 12x cost).
-    tools = [{"type": "think"}, {"type": "say"},
-             {"type": "action", "name": "answer",
-              "description": "Record this person's answer to one survey question",
-              "parameters": {"type": "object", "required": ["item_id", "choice"],
-                             "properties": {"item_id": {"type": "string", "enum": cols},
-                                            "choice": {"type": "string",
-                                                       "description": "answer text, copied exactly "
-                                                                      "from the options listed in the "
-                                                                      "question"}}}}]
+    if args.mode == "oneshot":
+        tools = [{"type": "say"},
+                 {"type": "action", "name": "answer_all",
+                  "description": "Record this person's answers to ALL listed survey questions",
+                  "parameters": {"type": "object", "required": ["answers"],
+                                 "properties": {"answers": {
+                                     "type": "array",
+                                     "items": {"type": "object", "required": ["item_id", "choice"],
+                                               "additionalProperties": False,
+                                               "properties": {
+                                                   "item_id": {"type": "string", "enum": cols},
+                                                   "choice": {"type": "string"}}}}}}}]
+    else:
+        tools = [{"type": "think"}, {"type": "say"},
+                 {"type": "action", "name": "answer",
+                  "description": "Record this person's answer to one survey question",
+                  "parameters": {"type": "object", "required": ["item_id", "choice"],
+                                 "properties": {"item_id": {"type": "string", "enum": cols},
+                                                "choice": {"type": "string",
+                                                           "description": "answer text, copied exactly "
+                                                                          "from the options listed in the "
+                                                                          "question"}}}}]
     blocks = [cols[i:i + args.block] for i in range(0, len(cols), args.block)]
     with raw_path.open("w", encoding="utf-8") as fh:
         for bi, block in enumerate(blocks):
@@ -99,6 +112,40 @@ def run_person(pid, cols, items, stems, prices, cards, key, args, base):
             hist = [{"type": "stimulus",
                      "content": ("You are completing a consumer survey as yourself. You will be asked "
                                  "questions one at a time; answer each as the person you are.")}]
+            if args.mode == "oneshot":
+                # ONE request per block: the array-valued action carries every answer, which is
+                # the only way to batch given "at most one action per response".
+                hist = [{"type": "stimulus",
+                         "content": ("You are completing a consumer survey as yourself. Answer EVERY "
+                                     "question below as the person you are, in a single `answer_all` "
+                                     "action: the answers array must contain exactly one entry per "
+                                     "question, each with the exact item_id and a choice copied "
+                                     "exactly from that question's options.\n" + "\n".join(listing))}]
+                for attempt in range(args.retries_per_item):
+                    body = persona_turn({"model": "atypica-persona-1", "profile": card,
+                                         "tools": tools, "items": hist}, key=key)
+                    fh.write(json.dumps(body, ensure_ascii=False) + "\n")
+                    usage["requests"] += 1
+                    u = body.get("usage") or {}
+                    usage["input_tokens"] += int(u.get("input_tokens") or 0)
+                    usage["output_tokens"] += int(u.get("output_tokens") or 0)
+                    usage["cost"] += float(u.get("cost") or 0.0)
+                    for it in body.get("output") or []:
+                        types[it["type"]] = types.get(it["type"], 0) + 1
+                        if it.get("type") == "action":
+                            for a in ((it.get("arguments") or {}).get("answers") or []):
+                                cid, ch = a.get("item_id"), a.get("choice")
+                                if cid in block and ch and cid not in answers:
+                                    answers[cid] = match_option(ch, stems[cid][1]) or ch
+                            hist.append({"type": "action_result", "action_id": it["id"],
+                                         "content": "Recorded."})
+                    missing = [c for c in block if c not in answers]
+                    if not missing or attempt + 1 == args.retries_per_item:
+                        break
+                    hist.append({"type": "stimulus",
+                                 "content": "You left these unanswered; add them to the answers array: "
+                                            + ", ".join(missing)})
+                continue
             for c in block:
                 _, opts = stems[c]
                 if c in PRICING:
@@ -152,6 +199,9 @@ def main(argv=None):
     ap.add_argument("--block", type=int, default=30)
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--retries-per-item", type=int, default=2)
+    ap.add_argument("--mode", choices=["peritem", "oneshot"], default="peritem",
+                    help="peritem = one request per question; oneshot = one request per block "
+                         "using an array-valued action (API allows one action per response)")
     ap.add_argument("--skip-done", action="store_true")
     ap.add_argument("--outdir", default="atypica_twin2k",
                     help="separate dir per variant so paid results are never overwritten")
