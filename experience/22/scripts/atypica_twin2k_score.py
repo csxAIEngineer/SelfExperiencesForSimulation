@@ -28,8 +28,9 @@ def main(argv=None):
     items = load_catalog()
     gold = load_gold(items)
     pids_all = json.loads(SAMPLE.read_text(encoding="utf-8"))["subject_ids"]
-    anchors = json.loads((BROOT / "21/output/anchors.json").read_text(encoding="utf-8"))
-    sdr_ceil = json.loads((BROOT / "13/output/anchors/insample93_wave3_anchors.json")
+    EXP = BROOT.parent  # experience/
+    anchors = json.loads((EXP / "21/output/anchors.json").read_text(encoding="utf-8"))
+    sdr_ceil = json.loads((EXP / "13/output/anchors/insample93_wave3_anchors.json")
                           .read_text(encoding="utf-8"))["secondary_wave_anchors"]["g1"]["sdr_ceiling"]
 
     model = {}
@@ -85,7 +86,7 @@ def main(argv=None):
     for name, d in (("14:gemini-3.5-flash", "profile__14__gemini-3.5-flash.json"),
                     ("14:gemini-3.5-flash-lite", "profile__14__gemini-3.5-flash-lite.json"),
                     ("14:gpt-6.1-terra", "profile__14__gpt-6.1-terra.json")):
-        fp = BROOT / f"21/outputs/benchmark4/{d}"
+        fp = EXP / f"21/outputs/benchmark4/{d}"
         if not fp.is_file():
             continue
         pr = json.loads(fp.read_text(encoding="utf-8"))
