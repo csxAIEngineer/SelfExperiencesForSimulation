@@ -109,7 +109,13 @@ def run_person(pid, cols, items, stems, prices, cards, key, args, base):
                                         f"{c}: {text[:700]}\n    options: {' | '.join(opts)}"})
                 text, _ = stems[c]
                 got = None
-                for _ in range(args.retries_per_item):
+                for attempt in range(args.retries_per_item):
+                    # Persona API requires the last item to be a stimulus or an action_result;
+                    # a previous reply that only said/thought leaves an invalid tail.
+                    if hist[-1]["type"] not in ("stimulus", "action_result"):
+                        hist.append({"type": "stimulus",
+                                     "content": f"Please answer {c} now: take the `answer` action with "
+                                                f"item_id={c} and choice copied exactly from the options."})
                     body = persona_turn({"model": "atypica-persona-1", "profile": card,
                                          "tools": tools, "items": hist}, key=key)
                     fh.write(json.dumps(body, ensure_ascii=False) + "\n")
@@ -189,13 +195,19 @@ def main(argv=None):
           f"block={args.block} workers={args.workers}")
     if args.workers > 1:
         from concurrent.futures import ThreadPoolExecutor
+        def guard(p):
+            try:
+                return run_person(p, cols_by[p], items, stems, prices, cards, key, args, base)
+            except Exception as exc:
+                print(f"  FAILED {p}: {type(exc).__name__}: {str(exc)[:160]}", flush=True)
+                return {"requests": 0, "cost": 0.0, "failed": True}
         with ThreadPoolExecutor(max_workers=args.workers) as ex:
-            res = list(ex.map(lambda p: run_person(p, cols_by[p], items, stems, prices, cards,
-                                                   key, args, base), todo))
+            res = list(ex.map(guard, todo))
     else:
         res = [run_person(p, cols_by[p], items, stems, prices, cards, key, args, base) for p in todo]
     tot = sum(r["cost"] for r in res)
-    print(f"\ntotal requests={sum(r['requests'] for r in res)} cost=${tot:.4f}")
+    failed = [k for k, r in zip(todo, res) if r.get("failed")]
+    print(f"\ntotal requests={sum(r['requests'] for r in res)} cost=${tot:.4f} failed={failed or 'none'}")
     return 0
 
 
