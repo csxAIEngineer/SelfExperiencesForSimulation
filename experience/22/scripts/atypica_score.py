@@ -62,6 +62,7 @@ def main(argv=None):
             continue
         sc = four_scores(res["D1"]["micro"], res["D1"]["chance"], res["D2"]["pearson"],
                          res["D3"]["mean_tvd"], res["D4"]["sd_ratio"], "O", None, anchors, 1.0)
+        res["scores"] = sc
         ti = tiers(res, anchors, "O")
         cost = round(sum(u.get("cost", 0) for u in usage.values()), 4)
         rows.append({"interface": label, "arm": arm, "n_persons": len(pids), "n_items": len(cols),

@@ -59,6 +59,7 @@ def main(argv=None):
                          res["D3"]["mean_tvd"], res["D4"]["sd_ratio"], cls,
                          anchors.get("B") if cls == "B" else None, anchors.get(cls),
                          sdr_ceil if cls == "B" else 1.0)
+        res["scores"] = sc
         ti = tiers(res, anchors.get(cls if cls != "B" else "B"), cls)
         rows.append({"cls": cls, "n_persons": res["D2"]["n"], "n_pairs": res["D1"]["n_pairs"],
                      "S_D1": sc["S_D1"], "S_D2": sc["S_D2"], "S_D3": sc["S_D3"], "S_D4": sc["S_D4"],
@@ -100,7 +101,8 @@ def main(argv=None):
                       f"{sc.get('S_D4'):.1f}" if sc.get('S_D4') is not None else "—",
                       (r.get("tiers") or {}).get("tier", "—")]
         md.append(f"| {name} | " + " | ".join(cells) + " |")
-    out = ROOT / "output/atypica_twin2k_scores.md"
+    tag = args.dir.replace("atypica_twin2k", "twin2k").replace("_", "")
+    out = ROOT / "output" / f"atypica_{tag}_scores.md"
     out.write_text("\n".join(md) + "\n", encoding="utf-8")
     for r in rows:
         print(json.dumps(r, ensure_ascii=False, default=str))

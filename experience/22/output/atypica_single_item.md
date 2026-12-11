@@ -6,8 +6,8 @@ arm=`narrative`，item=`Item1`，persons=3。
 
 | pid | think | say | action | stop_reasons | cost$ |
 |---|---|---|---|---|---|
-| p000 | 1 | 0 | 1 | action,end_turn | 0.0036 |
-| p001 | 0 | 0 | 1 | action,end_turn | 0.0041 |
-| p002 | 1 | 0 | 1 | action,end_turn | 0.0043 |
+| p000 | 0 | 0 | 1 | action,end_turn | 0.0011 |
+| p001 | 1 | 0 | 1 | action,end_turn | 0.0018 |
+| p002 | 1 | 0 | 1 | action,end_turn | 0.0018 |
 
 逐字回答（含可能复述人物卡细节的 think/say 文本）**不入库**，见各 `raw` 路径（gitignore）。
