@@ -5,7 +5,6 @@
 | 设置 | 措辞 | think | say | item 数 |
 |---|---|---|---|---|
 | Persona API · 60 题一次列出 | 命令式 + "say nothing else that is not needed" | **0** | 0 | 600 |
-| 协议 batch | 命令式（"one action per reply"） | **0** | 0 | 600 |
 | 协议 onebyone | 命令式（"the only one to answer now"） | **0** | 0 | 600 |
 | 单题探针（第一次） | **邀请式**："Think aloud and speak freely… no rush and no one will judge" | **2/3 人** | 0 | 3 |
 | 单题探针（复跑，同措辞） | 邀请式 | **1/3 人** | 0 | 3 |

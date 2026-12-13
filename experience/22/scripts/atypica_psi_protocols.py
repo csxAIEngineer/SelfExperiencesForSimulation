@@ -154,6 +154,8 @@ def main(argv=None):
     ap.add_argument("--workers", type=int, default=5)
     ap.add_argument("--retries", type=int, default=3)
     ap.add_argument("--skip-done", action="store_true", default=True)
+    ap.add_argument("--dir-name", default=None,
+                    help="override subdir under outputs/atypica_psi_proto (use e.g. oneshot_b60 so different block sizes do not overwrite each other)")
     args = ap.parse_args(argv)
     from atypica_api import api_key
 
@@ -166,7 +168,7 @@ def main(argv=None):
     pids = plan["pilot30"][: args.persons]
     cols = bfi_ids(items_meta)
     key = api_key(ROOT / ".env")
-    base = ROOT / "outputs/atypica_psi_proto" / args.protocol
+    base = ROOT / "outputs/atypica_psi_proto" / (args.dir_name or args.protocol)
 
     todo = []
     for p in pids:
