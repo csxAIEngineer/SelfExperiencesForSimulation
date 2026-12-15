@@ -18,6 +18,7 @@ import json
 import os
 import sys
 import time
+import zlib
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
@@ -28,7 +29,10 @@ sys.path.insert(0, str(ROOT / "src"))
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--config", default=str(ROOT / "config/simulate.json"))
-    ap.add_argument("--arm", choices=["narrative", "demo"], default="narrative")
+    ap.add_argument("--arm", choices=["narrative", "demo", "shuffled_global",
+                                      "shuffled_stratum"], default="narrative")
+    ap.add_argument("--pairmap", choices=["pilot30", "all"], default="pilot30",
+                    help="which pair map / subject set the shuffled arm draws cards from")
     ap.add_argument("--provider", default=None, choices=["qwen", "cr"],
                     help="defaults to config provider")
     ap.add_argument("--limit-subjects", type=int, default=None)
@@ -39,6 +43,9 @@ def main(argv=None):
                     help="delete batches containing parse errors, then re-run only those")
     ap.add_argument("--temperature", type=float, default=None,
                     help="override config temperature (gpt-5.6-sol uses 1.0 per 01 caliber)")
+    ap.add_argument("--reasoning-effort", default=None, choices=["low", "medium", "high"],
+                    help="CR only: set reasoning_effort (Atypica hardcodes low; our baseline "
+                         "omits it). When set, storage gets an -effort-<level> suffix.")
     ap.add_argument("--blocks", default="BFI2,OCB,CWB",
                     help="comma list; use BFI2 alone to avoid OCB/CWB copyright gate")
     args = ap.parse_args(argv)
@@ -88,7 +95,8 @@ def main(argv=None):
         known |= {str(m) for m in (cfg.get("cr_extra_models") or [])}
 
         def call(messages, model, temperature, timeout):
-            return client.chat(messages, model=model, temperature=temperature, timeout=timeout)
+            return client.chat(messages, model=model, temperature=temperature, timeout=timeout,
+                               reasoning_effort=args.reasoning_effort)
 
         Err = CRError
     if model not in known:
@@ -97,10 +105,31 @@ def main(argv=None):
     pre = ROOT / "outputs/psi"
     items = json.loads((pre / "items.json").read_text(encoding="utf-8"))
     plan = json.loads((pre / "plan.json").read_text(encoding="utf-8"))
-    cards = {json.loads(l)["subject_id"]: json.loads(l)["card_text"]
-             for l in (pre / f"cards_{args.arm}.jsonl").read_text(encoding="utf-8").splitlines()}
+    pair_src = {}
+    if args.arm.startswith("shuffled_"):
+        card_file = pre / f"cards_{args.arm}.{args.pairmap}.jsonl"
+        if not card_file.is_file():
+            print(f"REFUSED: {card_file.name} missing - run scripts/make_pairmap.py "
+                  f"--subjects {args.pairmap} and then scripts/make_shuffled_cards.py "
+                  f"--subjects {args.pairmap}", file=sys.stderr)
+            return 2
+        card_rows = [json.loads(x) for x in card_file.read_text(encoding="utf-8").splitlines()
+                     if x.strip()]
+        cards = {r["subject_id"]: r["card_text"] for r in card_rows}
+        pair_src = {r["subject_id"]: r["card_source_pid"] for r in card_rows}
+        storage = f"{model}__{args.arm}-{args.pairmap}"
+    else:
+        cards = {json.loads(l)["subject_id"]: json.loads(l)["card_text"]
+                 for l in (pre / f"cards_{args.arm}.jsonl").read_text(encoding="utf-8").splitlines()}
+        storage = f"{model}__{args.arm}"
+    if args.reasoning_effort:
+        storage = f"{storage}-effort-{args.reasoning_effort}"
     pids = plan["subject_ids"][: args.limit_subjects] if args.limit_subjects else plan["subject_ids"]
-    storage = f"{model}__{args.arm}"
+    absent = [p for p in pids if p not in cards]
+    if absent:
+        print(f"REFUSED: {len(absent)} subjects have no card in arm={args.arm} "
+              f"(first: {absent[:3]}); check --pairmap / --limit-subjects", file=sys.stderr)
+        return 2
     mdir = ROOT / "output/responses" / storage
     (mdir / "batches").mkdir(parents=True, exist_ok=True)
     system = ("You answer as the person described in the card. Reply with one JSON object and no "
@@ -215,6 +244,11 @@ def main(argv=None):
                 ef.write(json.dumps(res, ensure_ascii=False) + "\n")
     n_failed = sum(1 for res in results if res.get("status") == "failed")
     manifest = {"model": model, "arm": args.arm, "provider": provider,
+                "pairmap": (args.pairmap if pair_src else None),
+                "pairmap_crc": ("%08x" % (zlib.crc32(json.dumps(
+                    {k: pair_src[k] for k in sorted(pair_src)}, sort_keys=True).encode())
+                    & 0xFFFFFFFF)) if pair_src else None,
+                "n_distinct_card_texts": len({cards[p] for p in pids}),
                 "temperature": args.temperature if args.temperature is not None
                 else float(cfg.get("temperature", 0.0)),
                 "n_subjects": len(pids),
