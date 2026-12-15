@@ -1,3 +1,7 @@
+> **⚠️ 重大更正（2026-12-15）：本文件中关于 Atypica PSI 序数题「方差压缩 / 跨人排序丢失 / 模型级失败 / T3」的结论已全部作废。**
+> 真因是我方计分漏了 BFI-2 的 30 道反向题（gold 已反向、Atypica 脚本存原始分未反向）。补反向后 Atypica narrative 臂 r 0.585~0.640、SD≈1.0、全部 T2，与直连 gpt-6.1-terra 一致甚至更好。
+> 详见 [atypica_reverse_key_correction.md](atypica_reverse_key_correction.md)。Twin-2K（分类题）不受影响。
+
 # Atypica 关键结论（PSI 序数 + Twin-2K 二值/名义，全量实验汇总）
 
 数据来源：`output/atypica_wording.md`（PSI 措辞×问法矩阵，n=10→30）、`output/atypica_test.md`

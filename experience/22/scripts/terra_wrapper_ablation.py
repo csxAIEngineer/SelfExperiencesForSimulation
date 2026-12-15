@@ -70,11 +70,19 @@ def answer_tool(cols, items_meta):
         "parameters": {"type": "object", "required": list(cols), "properties": props}}}]
 
 
-def cr_call(body, key, timeout=300, retries=4):
+def answer_tool_responses(cols, items_meta):
+    props = {c: {"type": "string", "enum": items_meta[c]["options"]} for c in cols}
+    return [{"type": "function", "name": "answer_all",
+             "description": "Submit this person's answers to the listed inventory statements",
+             "parameters": {"type": "object", "required": list(cols), "properties": props},
+             "strict": False}]
+
+
+def cr_call(body, key, timeout=300, retries=4, path="/v1/chat/completions"):
     data = json.dumps(body).encode("utf-8")
     last = None
     for k in range(retries):
-        req = urllib.request.Request(BASE_URL + "/v1/chat/completions", data=data,
+        req = urllib.request.Request(BASE_URL + path, data=data,
                                      headers={"Authorization": f"Bearer {key}",
                                               "Content-Type": "application/json"})
         try:
@@ -95,6 +103,9 @@ def main(argv=None):
     ap.add_argument("--persons", type=int, default=30)
     ap.add_argument("--effort", default="low")
     ap.add_argument("--temperature", type=float, default=None, help="default None = omit (match Atypica)")
+    ap.add_argument("--model", default="gpt-6.1-terra")
+    ap.add_argument("--endpoint", choices=["chat", "responses"], default="chat",
+                    help="responses = the endpoint Atypica actually uses (provider.ts crGpt)")
     args = ap.parse_args(argv)
     load_dotenv(str(ROOT / ".env"))
     key = os.environ.get("CR_API_KEY", "")
@@ -111,32 +122,55 @@ def main(argv=None):
                 f"`answer_all` action carrying one field per statement (1-5; {SCALE}).\n" + listing)
     tools = answer_tool(cols, items_meta)
 
-    out = ROOT / "output/responses/gpt-6.1-terra__narrative-wrapper"
+    suffix = "-resp" if args.endpoint == "responses" else ""
+    mtag = args.model.replace("gpt-", "").replace(".", "")
+    out = ROOT / f"output/responses/{args.model}__narrative-wrapper{suffix}"
     (out / "batches").mkdir(parents=True, exist_ok=True)
     rows = []
     for pid in pids:
         bp = out / "batches" / f"{pid}.json"
         if bp.is_file():
             rows.extend(json.loads(bp.read_text(encoding="utf-8"))["rows"]); continue
-        body = {"model": "gpt-6.1-terra",
-                "messages": [{"role": "system", "content": persona_system(cards[pid])},
-                             {"role": "user", "content": stimulus}],
-                "tools": tools, "tool_choice": "required",
-                "reasoning_effort": args.effort}
-        if args.temperature is not None:
-            body["temperature"] = args.temperature
-        try:
-            data = cr_call(body, key)
-        except RuntimeError as e:
-            print(f"  {pid} FAILED: {e}", flush=True); continue
-        msg = (data.get("choices") or [{}])[0].get("message") or {}
-        ans = {}
-        for tc in msg.get("tool_calls") or []:
+        if args.endpoint == "responses":
+            body = {"model": args.model,
+                    "instructions": persona_system(cards[pid]),
+                    "input": [{"role": "user", "content": stimulus}],
+                    "tools": answer_tool_responses(cols, items_meta),
+                    "tool_choice": "required", "parallel_tool_calls": True,
+                    "reasoning": {"effort": args.effort}, "store": False}
+            if args.temperature is not None:
+                body["temperature"] = args.temperature
             try:
-                a = json.loads(tc["function"]["arguments"])
-                ans.update({k: str(v) for k, v in a.items()})
-            except (ValueError, KeyError):
-                pass
+                data = cr_call(body, key, path="/v1/responses")
+            except RuntimeError as e:
+                print(f"  {pid} FAILED: {e}", flush=True); continue
+            ans = {}
+            for o in data.get("output") or []:
+                if o.get("type") == "function_call":
+                    try:
+                        ans.update({k: str(v) for k, v in json.loads(o.get("arguments") or "{}").items()})
+                    except ValueError:
+                        pass
+        else:
+            body = {"model": args.model,
+                    "messages": [{"role": "system", "content": persona_system(cards[pid])},
+                                 {"role": "user", "content": stimulus}],
+                    "tools": tools, "tool_choice": "required",
+                    "reasoning_effort": args.effort}
+            if args.temperature is not None:
+                body["temperature"] = args.temperature
+            try:
+                data = cr_call(body, key)
+            except RuntimeError as e:
+                print(f"  {pid} FAILED: {e}", flush=True); continue
+            msg = (data.get("choices") or [{}])[0].get("message") or {}
+            ans = {}
+            for tc in msg.get("tool_calls") or []:
+                try:
+                    a = json.loads(tc["function"]["arguments"])
+                    ans.update({k: str(v) for k, v in a.items()})
+                except (ValueError, KeyError):
+                    pass
         prows = []
         for c in cols:
             v = ans.get(c)

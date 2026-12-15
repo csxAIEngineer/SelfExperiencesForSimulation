@@ -21,6 +21,9 @@ sys.path.insert(0, str(ROOT / "src"))
 from bench4.core import compute  # noqa: E402
 from bench4.scores import four_scores, tiers  # noqa: E402
 
+_STIM_PATH = ROOT / "config/stimuli.json"
+_STIM = json.loads(_STIM_PATH.read_text(encoding="utf-8")) if _STIM_PATH.is_file() else {}
+
 
 def load_ratings(arm: str, subdir: str) -> tuple[dict, dict]:
     """Return (model answers {(pid,col): '1'..'5'}, usage per pid)."""
@@ -30,7 +33,12 @@ def load_ratings(arm: str, subdir: str) -> tuple[dict, dict]:
         pid = d["pid"]
         for r in (d.get("ratings") or []):
             if r.get("persona") == pid and r.get("score") is not None:
-                model.setdefault((pid, r["item_id"]), str(r["score"]))
+                c, v = r["item_id"], int(r["score"])
+                # gold.json is reverse-coded; the Atypica runners stored the RAW agreement
+                # answer, so reverse-key here to match gold (simulate.py does this for CR/Qwen).
+                if _STIM.get(c, {}).get("reverse") and v in (1, 2, 3, 4, 5):
+                    v = 6 - v
+                model.setdefault((pid, c), str(v))
         usage[pid] = d.get("usage") or {}
     return model, usage
 
