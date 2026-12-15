@@ -98,3 +98,4 @@ experience/**/.venv/
 
 # Local vendored pdf tooling (not project code)
 .pdftools/
+external/
