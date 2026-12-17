@@ -1,0 +1,142 @@
+[
+ {
+  "model": "deepseek-flash",
+  "question": "liking",
+  "cls": "O",
+  "n_pairs": 48,
+  "D1_exact": 0.292,
+  "D1_1mae": 0.859,
+  "D2_r": 0.611,
+  "D2_ci": [
+   0.057,
+   0.877
+  ],
+  "D3_tvd": 0.396,
+  "D4_sdr": 0.742,
+  "S_D1": 29.2,
+  "S_D2": null,
+  "S_D3": 60.4,
+  "S_D4": 74.2,
+  "S_D2_ceiling1": 61.1
+ },
+ {
+  "model": "deepseek-v4-flash",
+  "question": "liking",
+  "cls": "O",
+  "n_pairs": 48,
+  "D1_exact": 0.167,
+  "D1_1mae": 0.815,
+  "D2_r": 0.488,
+  "D2_ci": [
+   -0.12,
+   0.829
+  ],
+  "D3_tvd": 0.375,
+  "D4_sdr": 1.197,
+  "S_D1": 16.7,
+  "S_D2": null,
+  "S_D3": 62.5,
+  "S_D4": 100.0,
+  "S_D2_ceiling1": 48.8
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "question": "liking",
+  "cls": "O",
+  "n_pairs": 48,
+  "D1_exact": 0.208,
+  "D1_1mae": 0.823,
+  "D2_r": 0.48,
+  "D2_ci": [
+   -0.13,
+   0.826
+  ],
+  "D3_tvd": 0.458,
+  "D4_sdr": 1.201,
+  "S_D1": 20.8,
+  "S_D2": null,
+  "S_D3": 54.2,
+  "S_D4": 100.0,
+  "S_D2_ceiling1": 48.0
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "question": "liking",
+  "cls": "O",
+  "n_pairs": 48,
+  "D1_exact": 0.229,
+  "D1_1mae": 0.82,
+  "D2_r": 0.402,
+  "D2_ci": [
+   -0.223,
+   0.793
+  ],
+  "D3_tvd": 0.417,
+  "D4_sdr": 0.851,
+  "S_D1": 22.9,
+  "S_D2": null,
+  "S_D3": 58.3,
+  "S_D4": 85.1,
+  "S_D2_ceiling1": 40.2
+ },
+ {
+  "model": "gemini-3.5-flash",
+  "question": "liking",
+  "cls": "O",
+  "n_pairs": 48,
+  "D1_exact": 0.104,
+  "D1_1mae": 0.771,
+  "D2_r": 0.252,
+  "D2_ci": [
+   -0.376,
+   0.721
+  ],
+  "D3_tvd": 0.542,
+  "D4_sdr": 1.174,
+  "S_D1": 10.4,
+  "S_D2": null,
+  "S_D3": 45.8,
+  "S_D4": 100.0,
+  "S_D2_ceiling1": 25.2
+ },
+ {
+  "model": "claude-opus-5-5",
+  "question": "liking",
+  "cls": "O",
+  "n_pairs": 48,
+  "D1_exact": 0.25,
+  "D1_1mae": 0.841,
+  "D2_r": 0.232,
+  "D2_ci": [
+   -0.395,
+   0.711
+  ],
+  "D3_tvd": 0.458,
+  "D4_sdr": 0.712,
+  "S_D1": 25.0,
+  "S_D2": null,
+  "S_D3": 54.2,
+  "S_D4": 71.2,
+  "S_D2_ceiling1": 23.2
+ },
+ {
+  "model": "MiniMax-M3.1-Flash",
+  "question": "liking",
+  "cls": "O",
+  "n_pairs": 48,
+  "D1_exact": 0.146,
+  "D1_1mae": 0.76,
+  "D2_r": 0.02,
+  "D2_ci": [
+   -0.56,
+   0.587
+  ],
+  "D3_tvd": 0.667,
+  "D4_sdr": 0.481,
+  "S_D1": 14.6,
+  "S_D2": null,
+  "S_D3": 33.3,
+  "S_D4": 48.1,
+  "S_D2_ceiling1": 2.0
+ }
+]
