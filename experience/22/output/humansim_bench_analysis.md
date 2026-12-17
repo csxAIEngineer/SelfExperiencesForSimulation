@@ -94,3 +94,70 @@
 - 若要把 Twin2K 转成 ConceptTest jsonl 格式：需把 40 定价题写成 questions(choice yes/no)+stimuli(产品×价格)+responses，profile 用三波调查卡。
 - 跑 ConceptTest-ZH dev：用 harness（需 Python3.12+Docker+Harbor），或我方直连先做 others-mean 与简单模型基线。
 - 核对 our 93 人样本与 twin2k holdout300 的关系。
+---
+
+## 8. ConceptTest-ZH 评分指标精读（源码级，2026-12-17）
+
+来源：`harness/concept_test/template/tests/score.py`（逐人评分）、`harness/summarize.py`（聚合）、`harness/agents/concept_test.py`（施测）。
+
+### 8.1 主分 reward（Harbor 奖励，逐人）
+
+```
+reward = Σ_已答概念 (1 − dist(预测, 真值) / span) / 应评概念数
+span = primary 题的 max − min
+dist：真值是区间 {min,max} 时，预测落在区间内距离=0，否则到最近端点的距离；否则 |p−g|
+```
+- **缺失/不可读答案记 0 分**（分母仍是全部应评概念）→ 不答=重罚。
+- 例：biscuit liking span=8，预测差 2 分 → 该概念得 0.75。
+
+### 8.2 逐题指标（按题型分派）
+
+| 指标 | 适用题型 | 定义 |
+|---|---|---|
+| `mae_<q>` | scale | 已答概念上平均绝对距离（题目自身单位；区间真值用区间距离） |
+| `hit_<q>` | choice | 已答概念上选对的比例 |
+| `logerr_<q>` | amount | mean \|ln(预测/真值)\|（对数误差，价格类） |
+
+### 8.3 概念排序指标（primary 题，within-person across-concepts）
+
+- `top_hit`：预测最高的概念是否命中真人最高之一（**并列都算对**）。
+- `rank_corr`：预测 vs 真值的 **Spearman**（并列取平均秩）。
+- **门控**：只有当**所有应评概念都有可读预测**时才计算这两个；任一侧全同分（flat）则 rank_corr 剔除。真值区间取中点参与排序。
+- ⚠️ 这是「**这个人把概念排得对不对**」，不是我们 D2 的「固定题上人与人排得对不对」。
+
+### 8.4 合法性与容错（read()）
+
+- choice 必须 ∈ options；scale 必须 min≤x≤max（NaN 拒）；amount 必须 >0；bool 不算数值。
+- 任一题非法 → **整张评分表作废**（read_sheet 返回 None），该概念最多重试 MAX_ATTEMPTS=3 次，仍失败则该概念未答（reward 记 0、排序指标被门控掉）。
+
+### 8.5 聚合（summarize.py）
+
+- **逐人算指标 → 对人取均值 ± 标准误**（stdev/√n），附 n。
+- **各研究分开报，绝不跨研究平均**（题目不同）。
+- 崩溃/超时的 trial 计入 errors，**不进任何均值与 n**。
+- 成本：Persona API 行用 API 实收 `usage.cost`；bare-model 行按牌价折算（terra $1/$5、sol $2/$10、claude-opus-5 $5/$25 每 1M in/out）。
+
+### 8.6 官方排行榜行（run.sh）与参照线
+
+4 行并发：`atypica-persona-1`（PersonaApi agent）、`gpt-6.1-terra`、`gpt-6.1-sol`（BareModel）、`others-mean`（oracle）。
+- **others-mean 参照线**：同研究他人均值（scale/amount 取均值、choice 取众数），无 profile、知道概念不知道人 → 对所有人给同一套概念排序。**模拟器要证明"读到了人"，首要看 rank_corr 是否超过它。**
+- 官方 holdout 参照：biscuit mae1.22/top0.58/rank0.29；toothpaste 0.83/0.60/0.31；phone 1.55/0.11/−0.07。
+
+### 8.7 施测协议（深访 profile 的处理）
+
+- **逐概念、单历史**：setting.first → 概念1+评分表 → 作答 → setting.next → 概念2…（顺序=task.json，按组变化）。
+- **PersonaApi**：tools=[think, fill_score_sheet]（一题一字段+enum，正是我们 qpb 用的官方 schema）；profile>20k 先用 **gpt-6.1-sol 压到 15–18k**（压缩指令保留原话/事实/习惯，删寒暄与主持人铺垫，第一人称），压缩成本计入该行、按 hash 缓存。
+- **BareModel**：中文 system「你就是资料里的这个人…不要按一般人平均水平答」+ `<profile>`，逐概念回 JSON；GPT 走 Responses 端点 reasoning.effort=low。
+- 两者都最多重试 3 次，失败概念留空。
+
+### 8.8 与我们四维 benchmark 的对照
+
+| HumanSim 指标 | 构念 | 对应我们的维度 |
+|---|---|---|
+| reward / mae | 逐概念数值接近度 | ≈ D1 配对精度（但连续距离而非 exact） |
+| rank_corr / top_hit | **同人 across 概念**排序 | **新构念**（我们 D2 是 cross-person，互补不重合） |
+| hit_<choice> | 分类命中 | ≈ D1（choice） |
+| logerr_<amount> | 价格对数误差 | 新（我们 amount 未单独建维） |
+| answered | 作答完整率 | 我们无（需补） |
+
+**结论**：ConceptTest-ZH 考的是「读深访 profile → 预测此人对多个产品概念的反应」，核心判别量是 within-person 概念排序（rank_corr）能否超过他人均值参照线；与我们 PSI/Twin-2K 的 cross-person 保真是两套互补构念。
