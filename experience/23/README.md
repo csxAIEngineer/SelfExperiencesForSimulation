@@ -101,3 +101,45 @@ python3 scripts/others_mean.py --study biscuit-2022
 ### 解读
 biscuit profile 是**第三人称转述短文**（信息量低），本就不是该 benchmark 的主考点。
 "短卡读不到人"是数据限制 + 模型能力共同作用。真正检验要看 **phone-2024 深访（~35k 字）** 与 **toothpaste 本人原话（~8k）**。
+
+## 用我们自己的四维 benchmark（bench4）评估
+
+官方 score.py 是 **within-person across-concepts**；我们的 bench4 是 **cross-person on fixed item**。
+桥接方式：把每个 `(概念, 题)` 当作一个 item、每个人当 subject，对每题跑 bench4.compute（O 类数值），
+衡量"模拟器是否复现了**跨人**对每个概念反应的分布/排序"。区间真值（times_of_10）取中点。
+**ConceptTest 无人类重测锚 → 不报 T1/T2 tier，S_D2 需噪声底锚故为 None**；只报原始四维 + ceiling=1.0 的 S_D1/D3/D4。
+
+### primary=liking 的 cross-person 结果（12 人 × 4 概念 = 48 对）
+
+| 模型 | D1 exact | 1−MAE/span | **D2_r** | D2 CI | D3 tvd | D4 SD比 | S_D1 | S_D3 | S_D4 |
+|---|---|---|---|---|---|---|---|---|---|
+| deepseek-flash | 0.292 | 0.859 | **+0.611** | [+0.06,+0.88] | 0.396 | 0.742 | 29.2 | 60.4 | 74.2 |
+| deepseek-v4-flash | 0.167 | 0.815 | +0.488 | [−0.12,+0.83] | 0.375 | 1.197 | 16.7 | 62.5 | 100⚠ |
+| gemini-3.5-flash-lite | 0.208 | 0.823 | +0.480 | [−0.13,+0.83] | 0.458 | 1.201 | 20.8 | 54.2 | 100⚠ |
+| gemini-3.8-flash | 0.229 | 0.820 | +0.402 | [−0.22,+0.79] | 0.417 | 0.851 | 22.9 | 58.3 | 85.1 |
+| gemini-3.5-flash | 0.104 | 0.771 | +0.252 | [−0.38,+0.72] | 0.542 | 1.174 | 10.4 | 45.8 | 100⚠ |
+| claude-opus-5-5 | 0.250 | 0.841 | +0.232 | [−0.40,+0.71] | 0.458 | 0.712 | 25.0 | 54.2 | 71.2 |
+| MiniMax-M3.1-Flash | 0.146 | 0.760 | +0.020 | [−0.56,+0.59] | 0.667 | 0.481 | 14.6 | 33.3 | 48.1 |
+
+### 两套口径的关键对照（重要）
+
+| 模型 | 官方 rank_corr（within-person 概念排序） | 我们 D2_r（cross-person  liking） |
+|---|---|---|
+| deepseek-flash | **−0.218**（差） | **+0.611**（最好，CI>0） |
+| claude-opus-5-5 | +0.068（官方相对最好） | +0.232（偏弱） |
+| MiniMax | −0.222 | +0.020 |
+
+**结论：两套构念给出不同甚至相反的排名。**
+- **deepseek-flash**：官方 within-person 概念排序很差（−0.218），但**跨人 liking 排序最好（+0.611，CI 不含 0）**——
+  它"知道哪类人更喜欢哪个概念"（cross-person），却"不会把同一个人的 4 个概念排对"（within-person）。
+- **claude**：官方 within-person 相对最好，但跨人 D2 仅 +0.232。
+- 这正印证 §构念区别：**within-person 概念排序 ≠ cross-person 个体排序**，必须分开报，不能互相替代。
+
+### 其他观察
+- **D4 SD比**：deepseek-v4-flash/gemini 系 >1.17（过冲，S_D4=100 是 clip 假象⚠）；claude/MiniMax <0.75（压缩）。
+- **times_of_10**：exact 全 0（区间真值取中点后是 .5，模型答整数永不精确命中），但 1−MAE≈0.80–0.86 说明数值接近；
+  这暴露我们 bench4 对**区间真值**未原生支持（官方 score.py 有"区间内距离=0"），需补。
+- **无锚不报 tier**：ConceptTest 没有人类重测/噪声底，S_D2=None、不给 T1/T2，符合 bench4 设计（避免无锚硬判）。
+
+### 落盘
+`scripts/bench4_eval.py`（复用 22 的 bench4+popbench，已拷入 23/src）；结果 `output/bench4__biscuit-2022.json`（28 行 model×question）。

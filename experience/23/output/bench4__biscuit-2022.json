@@ -1,0 +1,534 @@
+[
+ {
+  "model": "MiniMax-M3.1-Flash",
+  "question": "liking",
+  "cls": "O",
+  "n_pairs": 48,
+  "D1_exact": 0.146,
+  "D1_1mae": 0.76,
+  "D2_r": 0.02,
+  "D2_ci": [
+   -0.56,
+   0.587
+  ],
+  "D3_tvd": 0.667,
+  "D4_sdr": 0.481,
+  "S_D1": 14.6,
+  "S_D2": null,
+  "S_D3": 33.3,
+  "S_D4": 48.1
+ },
+ {
+  "model": "MiniMax-M3.1-Flash",
+  "question": "novelty",
+  "cls": "O",
+  "n_pairs": 48,
+  "D1_exact": 0.146,
+  "D1_1mae": 0.753,
+  "D2_r": -0.185,
+  "D2_ci": [
+   -0.686,
+   0.435
+  ],
+  "D3_tvd": 0.521,
+  "D4_sdr": 0.545,
+  "S_D1": 14.6,
+  "S_D2": null,
+  "S_D3": 47.9,
+  "S_D4": 54.5
+ },
+ {
+  "model": "MiniMax-M3.1-Flash",
+  "question": "purchase_intent",
+  "cls": "O",
+  "n_pairs": 48,
+  "D1_exact": 0.375,
+  "D1_1mae": 0.776,
+  "D2_r": 0.132,
+  "D2_ci": [
+   -0.478,
+   0.656
+  ],
+  "D3_tvd": 0.458,
+  "D4_sdr": 0.456,
+  "S_D1": 37.5,
+  "S_D2": null,
+  "S_D3": 54.2,
+  "S_D4": 45.6
+ },
+ {
+  "model": "MiniMax-M3.1-Flash",
+  "question": "times_of_10",
+  "cls": "O",
+  "n_pairs": 48,
+  "D1_exact": 0.0,
+  "D1_1mae": 0.804,
+  "D2_r": 0.575,
+  "D2_ci": [
+   0.001,
+   0.864
+  ],
+  "D3_tvd": 0.667,
+  "D4_sdr": 1.082,
+  "S_D1": 0.0,
+  "S_D2": null,
+  "S_D3": 33.3,
+  "S_D4": 100.0
+ },
+ {
+  "model": "claude-opus-5-5",
+  "question": "liking",
+  "cls": "O",
+  "n_pairs": 48,
+  "D1_exact": 0.25,
+  "D1_1mae": 0.841,
+  "D2_r": 0.232,
+  "D2_ci": [
+   -0.395,
+   0.711
+  ],
+  "D3_tvd": 0.458,
+  "D4_sdr": 0.712,
+  "S_D1": 25.0,
+  "S_D2": null,
+  "S_D3": 54.2,
+  "S_D4": 71.2
+ },
+ {
+  "model": "claude-opus-5-5",
+  "question": "novelty",
+  "cls": "O",
+  "n_pairs": 48,
+  "D1_exact": 0.167,
+  "D1_1mae": 0.812,
+  "D2_r": 0.08,
+  "D2_ci": [
+   -0.518,
+   0.625
+  ],
+  "D3_tvd": 0.667,
+  "D4_sdr": 0.345,
+  "S_D1": 16.7,
+  "S_D2": null,
+  "S_D3": 33.3,
+  "S_D4": 34.5
+ },
+ {
+  "model": "claude-opus-5-5",
+  "question": "purchase_intent",
+  "cls": "O",
+  "n_pairs": 48,
+  "D1_exact": 0.354,
+  "D1_1mae": 0.812,
+  "D2_r": 0.471,
+  "D2_ci": [
+   -0.141,
+   0.823
+  ],
+  "D3_tvd": 0.292,
+  "D4_sdr": 0.839,
+  "S_D1": 35.4,
+  "S_D2": null,
+  "S_D3": 70.8,
+  "S_D4": 83.9
+ },
+ {
+  "model": "claude-opus-5-5",
+  "question": "times_of_10",
+  "cls": "O",
+  "n_pairs": 48,
+  "D1_exact": 0.0,
+  "D1_1mae": 0.842,
+  "D2_r": 0.029,
+  "D2_ci": [
+   -0.554,
+   0.593
+  ],
+  "D3_tvd": 0.625,
+  "D4_sdr": 0.428,
+  "S_D1": 0.0,
+  "S_D2": null,
+  "S_D3": 37.5,
+  "S_D4": 42.8
+ },
+ {
+  "model": "deepseek-flash",
+  "question": "liking",
+  "cls": "O",
+  "n_pairs": 48,
+  "D1_exact": 0.292,
+  "D1_1mae": 0.859,
+  "D2_r": 0.611,
+  "D2_ci": [
+   0.057,
+   0.877
+  ],
+  "D3_tvd": 0.396,
+  "D4_sdr": 0.742,
+  "S_D1": 29.2,
+  "S_D2": null,
+  "S_D3": 60.4,
+  "S_D4": 74.2
+ },
+ {
+  "model": "deepseek-flash",
+  "question": "novelty",
+  "cls": "O",
+  "n_pairs": 48,
+  "D1_exact": 0.146,
+  "D1_1mae": 0.807,
+  "D2_r": 0.125,
+  "D2_ci": [
+   -0.483,
+   0.652
+  ],
+  "D3_tvd": 0.604,
+  "D4_sdr": 0.351,
+  "S_D1": 14.6,
+  "S_D2": null,
+  "S_D3": 39.6,
+  "S_D4": 35.1
+ },
+ {
+  "model": "deepseek-flash",
+  "question": "purchase_intent",
+  "cls": "O",
+  "n_pairs": 48,
+  "D1_exact": 0.375,
+  "D1_1mae": 0.807,
+  "D2_r": 0.44,
+  "D2_ci": [
+   -0.18,
+   0.809
+  ],
+  "D3_tvd": 0.271,
+  "D4_sdr": 0.84,
+  "S_D1": 37.5,
+  "S_D2": null,
+  "S_D3": 72.9,
+  "S_D4": 84.0
+ },
+ {
+  "model": "deepseek-flash",
+  "question": "times_of_10",
+  "cls": "O",
+  "n_pairs": 48,
+  "D1_exact": 0.0,
+  "D1_1mae": 0.856,
+  "D2_r": 0.501,
+  "D2_ci": [
+   -0.102,
+   0.835
+  ],
+  "D3_tvd": 0.604,
+  "D4_sdr": 0.715,
+  "S_D1": 0.0,
+  "S_D2": null,
+  "S_D3": 39.6,
+  "S_D4": 71.5
+ },
+ {
+  "model": "deepseek-v4-flash",
+  "question": "liking",
+  "cls": "O",
+  "n_pairs": 48,
+  "D1_exact": 0.167,
+  "D1_1mae": 0.815,
+  "D2_r": 0.488,
+  "D2_ci": [
+   -0.12,
+   0.829
+  ],
+  "D3_tvd": 0.375,
+  "D4_sdr": 1.197,
+  "S_D1": 16.7,
+  "S_D2": null,
+  "S_D3": 62.5,
+  "S_D4": 100.0
+ },
+ {
+  "model": "deepseek-v4-flash",
+  "question": "novelty",
+  "cls": "O",
+  "n_pairs": 48,
+  "D1_exact": 0.167,
+  "D1_1mae": 0.823,
+  "D2_r": 0.424,
+  "D2_ci": [
+   -0.198,
+   0.803
+  ],
+  "D3_tvd": 0.438,
+  "D4_sdr": 0.781,
+  "S_D1": 16.7,
+  "S_D2": null,
+  "S_D3": 56.2,
+  "S_D4": 78.1
+ },
+ {
+  "model": "deepseek-v4-flash",
+  "question": "purchase_intent",
+  "cls": "O",
+  "n_pairs": 48,
+  "D1_exact": 0.396,
+  "D1_1mae": 0.786,
+  "D2_r": 0.206,
+  "D2_ci": [
+   -0.417,
+   0.697
+  ],
+  "D3_tvd": 0.312,
+  "D4_sdr": 1.129,
+  "S_D1": 39.6,
+  "S_D2": null,
+  "S_D3": 68.8,
+  "S_D4": 100.0
+ },
+ {
+  "model": "deepseek-v4-flash",
+  "question": "times_of_10",
+  "cls": "O",
+  "n_pairs": 48,
+  "D1_exact": 0.0,
+  "D1_1mae": 0.819,
+  "D2_r": 0.182,
+  "D2_ci": [
+   -0.437,
+   0.684
+  ],
+  "D3_tvd": 0.562,
+  "D4_sdr": 1.312,
+  "S_D1": 0.0,
+  "S_D2": null,
+  "S_D3": 43.8,
+  "S_D4": 100.0
+ },
+ {
+  "model": "gemini-3.5-flash",
+  "question": "liking",
+  "cls": "O",
+  "n_pairs": 48,
+  "D1_exact": 0.104,
+  "D1_1mae": 0.771,
+  "D2_r": 0.252,
+  "D2_ci": [
+   -0.376,
+   0.721
+  ],
+  "D3_tvd": 0.542,
+  "D4_sdr": 1.174,
+  "S_D1": 10.4,
+  "S_D2": null,
+  "S_D3": 45.8,
+  "S_D4": 100.0
+ },
+ {
+  "model": "gemini-3.5-flash",
+  "question": "novelty",
+  "cls": "O",
+  "n_pairs": 48,
+  "D1_exact": 0.229,
+  "D1_1mae": 0.802,
+  "D2_r": 0.465,
+  "D2_ci": [
+   -0.148,
+   0.82
+  ],
+  "D3_tvd": 0.417,
+  "D4_sdr": 0.809,
+  "S_D1": 22.9,
+  "S_D2": null,
+  "S_D3": 58.3,
+  "S_D4": 80.9
+ },
+ {
+  "model": "gemini-3.5-flash",
+  "question": "purchase_intent",
+  "cls": "O",
+  "n_pairs": 48,
+  "D1_exact": 0.292,
+  "D1_1mae": 0.771,
+  "D2_r": 0.176,
+  "D2_ci": [
+   -0.442,
+   0.681
+  ],
+  "D3_tvd": 0.333,
+  "D4_sdr": 1.248,
+  "S_D1": 29.2,
+  "S_D2": null,
+  "S_D3": 66.7,
+  "S_D4": 100.0
+ },
+ {
+  "model": "gemini-3.5-flash",
+  "question": "times_of_10",
+  "cls": "O",
+  "n_pairs": 48,
+  "D1_exact": 0.0,
+  "D1_1mae": 0.829,
+  "D2_r": 0.371,
+  "D2_ci": [
+   -0.257,
+   0.779
+  ],
+  "D3_tvd": 0.562,
+  "D4_sdr": 0.789,
+  "S_D1": 0.0,
+  "S_D2": null,
+  "S_D3": 43.8,
+  "S_D4": 78.9
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "question": "liking",
+  "cls": "O",
+  "n_pairs": 48,
+  "D1_exact": 0.208,
+  "D1_1mae": 0.823,
+  "D2_r": 0.48,
+  "D2_ci": [
+   -0.13,
+   0.826
+  ],
+  "D3_tvd": 0.458,
+  "D4_sdr": 1.201,
+  "S_D1": 20.8,
+  "S_D2": null,
+  "S_D3": 54.2,
+  "S_D4": 100.0
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "question": "novelty",
+  "cls": "O",
+  "n_pairs": 48,
+  "D1_exact": 0.167,
+  "D1_1mae": 0.799,
+  "D2_r": 0.089,
+  "D2_ci": [
+   -0.511,
+   0.631
+  ],
+  "D3_tvd": 0.417,
+  "D4_sdr": 0.669,
+  "S_D1": 16.7,
+  "S_D2": null,
+  "S_D3": 58.3,
+  "S_D4": 66.9
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "question": "purchase_intent",
+  "cls": "O",
+  "n_pairs": 48,
+  "D1_exact": 0.271,
+  "D1_1mae": 0.76,
+  "D2_r": 0.079,
+  "D2_ci": [
+   -0.519,
+   0.624
+  ],
+  "D3_tvd": 0.292,
+  "D4_sdr": 1.235,
+  "S_D1": 27.1,
+  "S_D2": null,
+  "S_D3": 70.8,
+  "S_D4": 100.0
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "question": "times_of_10",
+  "cls": "O",
+  "n_pairs": 48,
+  "D1_exact": 0.0,
+  "D1_1mae": 0.84,
+  "D2_r": 0.086,
+  "D2_ci": [
+   -0.513,
+   0.629
+  ],
+  "D3_tvd": 0.604,
+  "D4_sdr": 0.628,
+  "S_D1": 0.0,
+  "S_D2": null,
+  "S_D3": 39.6,
+  "S_D4": 62.8
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "question": "liking",
+  "cls": "O",
+  "n_pairs": 48,
+  "D1_exact": 0.229,
+  "D1_1mae": 0.82,
+  "D2_r": 0.402,
+  "D2_ci": [
+   -0.223,
+   0.793
+  ],
+  "D3_tvd": 0.417,
+  "D4_sdr": 0.851,
+  "S_D1": 22.9,
+  "S_D2": null,
+  "S_D3": 58.3,
+  "S_D4": 85.1
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "question": "novelty",
+  "cls": "O",
+  "n_pairs": 48,
+  "D1_exact": 0.167,
+  "D1_1mae": 0.802,
+  "D2_r": 0.022,
+  "D2_ci": [
+   -0.559,
+   0.588
+  ],
+  "D3_tvd": 0.583,
+  "D4_sdr": 0.458,
+  "S_D1": 16.7,
+  "S_D2": null,
+  "S_D3": 41.7,
+  "S_D4": 45.8
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "question": "purchase_intent",
+  "cls": "O",
+  "n_pairs": 48,
+  "D1_exact": 0.333,
+  "D1_1mae": 0.792,
+  "D2_r": 0.278,
+  "D2_ci": [
+   -0.352,
+   0.735
+  ],
+  "D3_tvd": 0.292,
+  "D4_sdr": 0.813,
+  "S_D1": 33.3,
+  "S_D2": null,
+  "S_D3": 70.8,
+  "S_D4": 81.3
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "question": "times_of_10",
+  "cls": "O",
+  "n_pairs": 48,
+  "D1_exact": 0.0,
+  "D1_1mae": 0.84,
+  "D2_r": 0.295,
+  "D2_ci": [
+   -0.335,
+   0.743
+  ],
+  "D3_tvd": 0.625,
+  "D4_sdr": 0.505,
+  "S_D1": 0.0,
+  "S_D2": null,
+  "S_D3": 37.5,
+  "S_D4": 50.5
+ }
+]
