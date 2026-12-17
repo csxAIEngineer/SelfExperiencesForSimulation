@@ -1,0 +1,164 @@
+{
+ "model": "deepseek-flash",
+ "study": "biscuit-2022",
+ "aggregate": {
+  "answered": {
+   "mean": 1.0,
+   "se": 0.0,
+   "n": 12
+  },
+  "mae_liking": {
+   "mean": 1.125,
+   "se": 0.13933010725567818,
+   "n": 12
+  },
+  "mae_novelty": {
+   "mean": 1.5416666666666667,
+   "se": 0.10128592391758286,
+   "n": 12
+  },
+  "mae_purchase_intent": {
+   "mean": 0.7708333333333334,
+   "se": 0.11289213364262295,
+   "n": 12
+  },
+  "mae_times_of_10": {
+   "mean": 0.9375,
+   "se": 0.2719963374307779,
+   "n": 12
+  },
+  "rank_corr": {
+   "mean": -0.2178305594750252,
+   "se": 0.2304299242186636,
+   "n": 8
+  },
+  "reward": {
+   "mean": 0.859375,
+   "se": 0.017416263406959773,
+   "n": 12
+  },
+  "top_hit": {
+   "mean": 0.25,
+   "se": 0.1305582419667734,
+   "n": 12
+  }
+ },
+ "per_person": {
+  "biscuit-2022-g4-p1": {
+   "reward": 0.875,
+   "answered": 1.0,
+   "mae_liking": 1.0,
+   "mae_novelty": 1.25,
+   "mae_purchase_intent": 0.75,
+   "mae_times_of_10": 0.0,
+   "top_hit": 0.0
+  },
+  "biscuit-2022-g4-p2": {
+   "reward": 0.84375,
+   "answered": 1.0,
+   "mae_liking": 1.25,
+   "mae_novelty": 1.25,
+   "mae_purchase_intent": 0.25,
+   "mae_times_of_10": 0.0,
+   "top_hit": 0.0,
+   "rank_corr": -0.816496580927726
+  },
+  "biscuit-2022-g4-p3": {
+   "reward": 0.75,
+   "answered": 1.0,
+   "mae_liking": 2.0,
+   "mae_novelty": 2.25,
+   "mae_purchase_intent": 1.25,
+   "mae_times_of_10": 0.5,
+   "top_hit": 0.0,
+   "rank_corr": 0.05555555555555555
+  },
+  "biscuit-2022-g4-p4": {
+   "reward": 0.90625,
+   "answered": 1.0,
+   "mae_liking": 0.75,
+   "mae_novelty": 1.5,
+   "mae_purchase_intent": 0.5,
+   "mae_times_of_10": 0.0,
+   "top_hit": 1.0
+  },
+  "biscuit-2022-g4-p5": {
+   "reward": 0.96875,
+   "answered": 1.0,
+   "mae_liking": 0.25,
+   "mae_novelty": 1.25,
+   "mae_purchase_intent": 0.0,
+   "mae_times_of_10": 0.25,
+   "top_hit": 0.0,
+   "rank_corr": 0.816496580927726
+  },
+  "biscuit-2022-g4-p6": {
+   "reward": 0.8125,
+   "answered": 1.0,
+   "mae_liking": 1.5,
+   "mae_novelty": 1.75,
+   "mae_purchase_intent": 1.25,
+   "mae_times_of_10": 2.75,
+   "top_hit": 1.0,
+   "rank_corr": 0.5
+  },
+  "biscuit-2022-g5-p1": {
+   "reward": 0.875,
+   "answered": 1.0,
+   "mae_liking": 1.0,
+   "mae_novelty": 1.75,
+   "mae_purchase_intent": 0.75,
+   "mae_times_of_10": 1.25,
+   "top_hit": 0.0,
+   "rank_corr": -0.7071067811865476
+  },
+  "biscuit-2022-g5-p2": {
+   "reward": 0.9375,
+   "answered": 1.0,
+   "mae_liking": 0.5,
+   "mae_novelty": 1.75,
+   "mae_purchase_intent": 0.75,
+   "mae_times_of_10": 0.5,
+   "top_hit": 1.0
+  },
+  "biscuit-2022-g5-p3": {
+   "reward": 0.8125,
+   "answered": 1.0,
+   "mae_liking": 1.5,
+   "mae_novelty": 1.25,
+   "mae_purchase_intent": 1.0,
+   "mae_times_of_10": 1.0,
+   "top_hit": 0.0,
+   "rank_corr": 0.0
+  },
+  "biscuit-2022-g5-p4": {
+   "reward": 0.875,
+   "answered": 1.0,
+   "mae_liking": 1.0,
+   "mae_novelty": 1.75,
+   "mae_purchase_intent": 0.75,
+   "mae_times_of_10": 0.75,
+   "top_hit": 0.0,
+   "rank_corr": -0.816496580927726
+  },
+  "biscuit-2022-g5-p5": {
+   "reward": 0.84375,
+   "answered": 1.0,
+   "mae_liking": 1.25,
+   "mae_novelty": 1.0,
+   "mae_purchase_intent": 0.75,
+   "mae_times_of_10": 2.0,
+   "top_hit": 0.0,
+   "rank_corr": -0.7745966692414834
+  },
+  "biscuit-2022-g5-p6": {
+   "reward": 0.8125,
+   "answered": 1.0,
+   "mae_liking": 1.5,
+   "mae_novelty": 1.75,
+   "mae_purchase_intent": 1.25,
+   "mae_times_of_10": 2.25,
+   "top_hit": 0.0
+  }
+ }
+}

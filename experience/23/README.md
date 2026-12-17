@@ -72,3 +72,32 @@ python3 scripts/others_mean.py --study biscuit-2022
 - reward = Σ(1−dist/span)/应评数；缺失记 0；区间真值落在区间内距离=0。
 - mae(scale)/hit(choice)/logerr(amount) 逐题；top_hit/rank_corr 仅在 primary 全答时算。
 - 逐人算 → 对人 mean±SE；各研究分开，不跨研究平均。
+## 01 官方模型横向对比（biscuit-2022，12 人 × 4 概念，primary=liking）
+
+跑 01 的 official_eight 中除 gpt-5.6-sol（标注 do-not-call，新跑剔除）外的 7 个 + 参照线。
+全部 answered=1.0（48/48 答全）。
+
+| 模型 | reward | mae_liking | top_hit | **rank_corr** ± SE |
+|---|---|---|---|---|
+| **others-mean 参照** | **0.849** | **1.208** | **0.583** | **+0.362** ± 0.141 |
+| claude-opus-5-5 | 0.841 | 1.271 | 0.500 | +0.068 ± 0.201 |
+| gemini-3.5-flash-lite | 0.823 | 1.417 | 0.333 | +0.010 ± 0.182 |
+| deepseek-flash | 0.859 | 1.125 | 0.250 | −0.218 ± 0.230 |
+| gemini-3.8-flash | 0.820 | 1.438 | 0.250 | −0.143 ± 0.157 |
+| deepseek-v4-flash | 0.815 | 1.479 | 0.250 | −0.177 ± 0.142 |
+| gemini-3.5-flash | 0.771 | 1.833 | 0.167 | −0.186 ± 0.187 |
+| MiniMax-M3.1-Flash | 0.760 | 1.917 | 0.250 | −0.222 ± 0.139 |
+
+### 结论（横向）
+
+1. **没有任何模型在 rank_corr 上超过 others-mean 参照（+0.362）**。最好的 claude-opus-5-5 也只有 +0.068，
+   多数为负。即**用 biscuit 的短转述 profile（~1k 字），所有模型都没"读到人"**——扮演这个人反而不如按大众均值答。
+2. **top_hit 同样全员低于参照**（参照 0.583；最高 claude 0.500，其余 0.167–0.333）。
+3. **reward/mae 互有胜负但都贴近或略逊参照**：deepseek-flash reward 0.859 略高于参照 0.849、mae_liking 1.125 略好，
+   但其 rank_corr −0.218 仍差——说明"数值接近大众均值"容易，"恢复个体概念排序"难。
+4. **claude-opus-5-5 相对最好**（rank_corr +0.068、top_hit 0.500、reward 0.841 接近参照），是唯一 rank_corr 明显为正且 top_hit 较高的，但仍远未达参照。
+5. **样本极小**（n=12，rank_corr 可算 8–11 人，SE 0.14–0.23），模型间差异多在噪声内；但"全员未超参照"这一方向性结论稳健。
+
+### 解读
+biscuit profile 是**第三人称转述短文**（信息量低），本就不是该 benchmark 的主考点。
+"短卡读不到人"是数据限制 + 模型能力共同作用。真正检验要看 **phone-2024 深访（~35k 字）** 与 **toothpaste 本人原话（~8k）**。
