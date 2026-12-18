@@ -28,11 +28,22 @@ sys.path.insert(0, str(ROOT / "src"))
 from cr_api import CRClient, CRError  # noqa: E402
 from cr_api.client import is_thinking_model  # noqa: E402
 
+# biscuit-2022 times_of_10: the paper sheet offered buckets, humans picked a bucket.
+# Source: external/humansim-bench/build/concept_test_zh/biscuit_2022/rows.py TIMES
+TIMES_BUCKETS = {"1-2次": (1, 2), "3-4次": (3, 4), "5-6次": (5, 6),
+                 "7-8次": (7, 8), "9-10次": (9, 10)}
+
+
+def is_bucket(q):
+    return q["id"] == "times_of_10"
+
 
 def sheet_format(questions):
     ex = {}
     for q in questions:
-        if q["type"] == "choice":
+        if is_bucket(q):
+            ex[q["id"]] = "1-2次"
+        elif q["type"] == "choice":
             ex[q["id"]] = q["options"][0]
         elif q["type"] == "amount":
             ex[q["id"]] = 0
@@ -44,7 +55,10 @@ def sheet_format(questions):
 def sheet_text(questions):
     lines = []
     for q in questions:
-        if q["type"] == "choice":
+        if is_bucket(q):
+            opts = "、".join(TIMES_BUCKETS)
+            lines.append(f"- {q['text']}：从这些档位里选一个填（{opts}），不要填单个数字")
+        elif q["type"] == "choice":
             opts = "、".join(f"{lab}（{o}）" for o, lab in zip(q["options"], q.get("labels", q["options"])))
             lines.append(f"- {q['text']}：选一个，{opts}")
         elif q["type"] == "amount":
@@ -58,17 +72,29 @@ def read_sheet(questions, values):
     sheet = {}
     for q in questions:
         v = values.get(q["id"])
-        if q["type"] == "choice":
-            ok = v in q["options"]
+        if is_bucket(q):
+            # accept bucket label ("1-2次") or {"min","max"}; store as range dict like gold
+            if isinstance(v, str) and v in TIMES_BUCKETS:
+                lo, hi = TIMES_BUCKETS[v]
+                sheet[q["id"]] = {"min": lo, "max": hi}
+            elif isinstance(v, dict) and "min" in v and "max" in v:
+                sheet[q["id"]] = {"min": int(v["min"]), "max": int(v["max"])}
+            else:
+                return None
+        elif q["type"] == "choice":
+            if v not in q["options"]:
+                return None
+            sheet[q["id"]] = v
         elif isinstance(v, bool) or not isinstance(v, (int, float)):
-            ok = False
-        elif q["type"] == "amount":
-            ok = v > 0
-        else:
-            ok = q["min"] <= v <= q["max"]
-        if not ok:
             return None
-        sheet[q["id"]] = v
+        elif q["type"] == "amount":
+            if v <= 0:
+                return None
+            sheet[q["id"]] = v
+        else:
+            if not (q["min"] <= v <= q["max"]):
+                return None
+            sheet[q["id"]] = v
     return sheet
 
 

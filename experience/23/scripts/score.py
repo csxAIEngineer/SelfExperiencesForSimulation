@@ -30,6 +30,13 @@ ROOT = Path(__file__).resolve().parents[1]
 def read_val(q, v):
     if q["type"] == "choice":
         return v if v in q["options"] else None
+    # range prediction (model fills a bucket like the human sheet) -> use midpoint as the point value
+    if isinstance(v, dict) and "min" in v and "max" in v:
+        try:
+            x = (float(v["min"]) + float(v["max"])) / 2
+        except (TypeError, ValueError):
+            return None
+        return x if q["min"] <= x <= q["max"] else None
     try:
         x = float(v)
     except (TypeError, ValueError):
@@ -42,6 +49,11 @@ def read_val(q, v):
 
 
 def dist(p, g):
+    # both may be ranges; if prediction is a range, distance between intervals (0 if overlap)
+    if isinstance(p, dict) and isinstance(g, dict):
+        return max(g["min"] - p["max"], 0, p["min"] - g["max"])
+    if isinstance(p, dict):
+        p = (p["min"] + p["max"]) / 2
     if isinstance(g, dict):
         return max(g["min"] - p, 0, p - g["max"])
     return abs(p - g)

@@ -8,33 +8,33 @@
    "n": 12
   },
   "mae_liking": {
-   "mean": 1.2708333333333333,
-   "se": 0.19573659764225407,
+   "mean": 1.1666666666666667,
+   "se": 0.1954339899926429,
    "n": 12
   },
   "mae_novelty": {
    "mean": 1.5,
-   "se": 0.09731236802019037,
+   "se": 0.11918282365569904,
    "n": 12
   },
   "mae_purchase_intent": {
    "mean": 0.75,
-   "se": 0.09731236802019037,
+   "se": 0.13413584249716495,
    "n": 12
   },
   "mae_times_of_10": {
-   "mean": 1.0833333333333333,
-   "se": 0.26172022227461667,
+   "mean": 1.1875,
+   "se": 0.23360036127514613,
    "n": 12
   },
   "rank_corr": {
-   "mean": 0.06794666918679164,
-   "se": 0.20143605532807374,
+   "mean": 0.20102392099156535,
+   "se": 0.1913811049190594,
    "n": 11
   },
   "reward": {
-   "mean": 0.8411458333333334,
-   "se": 0.02446707470528176,
+   "mean": 0.8541666666666666,
+   "se": 0.02442924874908036,
    "n": 12
   },
   "top_hit": {
@@ -48,9 +48,9 @@
    "reward": 0.84375,
    "answered": 1.0,
    "mae_liking": 1.25,
-   "mae_novelty": 1.25,
-   "mae_purchase_intent": 0.5,
-   "mae_times_of_10": 0.25,
+   "mae_novelty": 0.75,
+   "mae_purchase_intent": 0.25,
+   "mae_times_of_10": 0.375,
    "top_hit": 1.0,
    "rank_corr": 0.816496580927726
   },
@@ -69,28 +69,28 @@
    "answered": 1.0,
    "mae_liking": 3.0,
    "mae_novelty": 2.25,
-   "mae_purchase_intent": 1.0,
-   "mae_times_of_10": 0.75,
+   "mae_purchase_intent": 1.75,
+   "mae_times_of_10": 1.125,
    "top_hit": 0.0,
    "rank_corr": -0.5443310539518174
   },
   "biscuit-2022-g4-p4": {
-   "reward": 0.8125,
+   "reward": 0.84375,
    "answered": 1.0,
-   "mae_liking": 1.5,
-   "mae_novelty": 1.5,
-   "mae_purchase_intent": 0.75,
-   "mae_times_of_10": 0.0,
-   "top_hit": 1.0,
-   "rank_corr": -0.5443310539518174
-  },
-  "biscuit-2022-g4-p5": {
-   "reward": 0.90625,
-   "answered": 1.0,
-   "mae_liking": 0.75,
+   "mae_liking": 1.25,
    "mae_novelty": 1.5,
    "mae_purchase_intent": 0.5,
-   "mae_times_of_10": 0.5,
+   "mae_times_of_10": 0.375,
+   "top_hit": 1.0,
+   "rank_corr": 0.23570226039551587
+  },
+  "biscuit-2022-g4-p5": {
+   "reward": 0.9375,
+   "answered": 1.0,
+   "mae_liking": 0.5,
+   "mae_novelty": 1.5,
+   "mae_purchase_intent": 0.5,
+   "mae_times_of_10": 0.375,
    "top_hit": 0.0,
    "rank_corr": 0.5
   },
@@ -98,9 +98,9 @@
    "reward": 0.90625,
    "answered": 1.0,
    "mae_liking": 0.75,
-   "mae_novelty": 1.75,
+   "mae_novelty": 1.5,
    "mae_purchase_intent": 1.25,
-   "mae_times_of_10": 2.5,
+   "mae_times_of_10": 1.625,
    "top_hit": 1.0,
    "rank_corr": 0.7777777777777778
   },
@@ -108,9 +108,9 @@
    "reward": 0.875,
    "answered": 1.0,
    "mae_liking": 1.0,
-   "mae_novelty": 1.5,
-   "mae_purchase_intent": 1.0,
-   "mae_times_of_10": 1.25,
+   "mae_novelty": 1.75,
+   "mae_purchase_intent": 0.75,
+   "mae_times_of_10": 2.0,
    "top_hit": 0.0,
    "rank_corr": -0.7071067811865476
   },
@@ -124,12 +124,12 @@
    "top_hit": 1.0
   },
   "biscuit-2022-g5-p3": {
-   "reward": 0.78125,
+   "reward": 0.8125,
    "answered": 1.0,
-   "mae_liking": 1.75,
+   "mae_liking": 1.5,
    "mae_novelty": 1.25,
    "mae_purchase_intent": 1.0,
-   "mae_times_of_10": 1.0,
+   "mae_times_of_10": 1.25,
    "top_hit": 0.0,
    "rank_corr": 0.0
   },
@@ -137,31 +137,31 @@
    "reward": 0.875,
    "answered": 1.0,
    "mae_liking": 1.0,
-   "mae_novelty": 1.25,
+   "mae_novelty": 1.5,
    "mae_purchase_intent": 0.5,
-   "mae_times_of_10": 0.75,
+   "mae_times_of_10": 1.125,
    "top_hit": 0.0,
    "rank_corr": -0.816496580927726
   },
   "biscuit-2022-g5-p5": {
+   "reward": 0.875,
+   "answered": 1.0,
+   "mae_liking": 1.0,
+   "mae_novelty": 1.25,
+   "mae_purchase_intent": 0.25,
+   "mae_times_of_10": 2.125,
+   "top_hit": 0.0,
+   "rank_corr": 0.31622776601683794
+  },
+  "biscuit-2022-g5-p6": {
    "reward": 0.84375,
    "answered": 1.0,
    "mae_liking": 1.25,
-   "mae_novelty": 1.25,
-   "mae_purchase_intent": 0.25,
-   "mae_times_of_10": 2.25,
-   "top_hit": 0.0,
-   "rank_corr": -0.2581988897471611
-  },
-  "biscuit-2022-g5-p6": {
-   "reward": 0.8125,
-   "answered": 1.0,
-   "mae_liking": 1.5,
-   "mae_novelty": 1.75,
+   "mae_novelty": 2.0,
    "mae_purchase_intent": 1.25,
-   "mae_times_of_10": 2.5,
+   "mae_times_of_10": 2.625,
    "top_hit": 1.0,
-   "rank_corr": 0.7071067811865476
+   "rank_corr": 0.816496580927726
   }
  }
 }
