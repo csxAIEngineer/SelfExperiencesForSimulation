@@ -200,6 +200,33 @@ def _num(v):
         return None
 
 
+def _range(v):
+    """A real answer given as a range {"min","max"} -> (lo, hi), else None.
+    Matches HumanSim score.py: distance is 0 anywhere inside the range."""
+    if isinstance(v, dict) and "min" in v and "max" in v:
+        return float(v["min"]), float(v["max"])
+    return None
+
+
+def _dist_to_gold(mn, g):
+    """Distance from a numeric prediction to gold; gold may be a point or a range.
+    Range gold: 0 inside [lo,hi], else distance to nearest endpoint (HumanSim dist())."""
+    rg = _range(g)
+    if rg is not None:
+        lo, hi = rg
+        return max(lo - mn, 0.0, mn - hi)
+    gn = _num(g)
+    return abs(gn - mn) if gn is not None else None
+
+
+def _gold_point(g):
+    """Midpoint for range gold (used for person-scalar / distribution binning)."""
+    rg = _range(g)
+    if rg is not None:
+        return (rg[0] + rg[1]) / 2
+    return _num(g)
+
+
 def compute(items, gold, model, pids, cls, ref=None):
     ref = ref or pids
     cols = [c for c, m in items.items() if m["cls"] == cls]
@@ -222,10 +249,12 @@ def compute(items, gold, model, pids, cls, ref=None):
         else:
             ok = (g == m)
         if meta.get("numeric"):
-            gn, mn = _num(g), _num(m)
-            if gn is not None and mn is not None:
-                mae.append(abs(gn - mn) / meta["span"])
-                ok = abs(gn - mn) < 1e-9
+            mn = _num(m)
+            if mn is not None:
+                dd = _dist_to_gold(mn, g)
+                if dd is not None:
+                    mae.append(dd / meta["span"])
+                    ok = dd < 1e-9
         elif meta.get("ordinal") and meta.get("options"):
             if g in meta["options"] and m in meta["options"]:
                 d = abs(meta["options"].index(g) - meta["options"].index(m))
@@ -281,7 +310,7 @@ def compute(items, gold, model, pids, cls, ref=None):
             for c in cs:
                 meta = items[c]
                 if meta.get("numeric"):
-                    a, b = _num(model[(p, c)]), _num(gold[(p, c)])
+                    a, b = _num(model[(p, c)]), _gold_point(gold[(p, c)])
                 else:
                     opts = meta.get("options") or []
                     a = opts.index(model[(p, c)]) if model[(p, c)] in opts else None
@@ -308,7 +337,7 @@ def compute(items, gold, model, pids, cls, ref=None):
         if not gv:
             continue
         if items[c].get("numeric"):
-            gn = [_num(v) for v in gv]
+            gn = [_gold_point(v) for v in gv]
             mn = [_num(v) for v in mv]
             span = items[c]["span"]
             bins = 10

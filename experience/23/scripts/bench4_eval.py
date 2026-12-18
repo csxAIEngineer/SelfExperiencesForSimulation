@@ -69,7 +69,8 @@ def main(argv=None):
             for qid, v in resp["answers"].items():
                 col = f"{resp['stimulus_id']}::{qid}"
                 if col in items:
-                    gold[(r["id"], col)] = str(mid(v)) if items[col].get("numeric") else str(v)
+                    # keep range gold as {"min","max"} so bench4 uses HumanSim dist (0 inside range)
+                    gold[(r["id"], col)] = v if isinstance(v, dict) else (str(mid(v)) if items[col].get("numeric") else str(v))
     # models
     resp_dir = ROOT / "output/responses"
     models = sorted({d.name.split("__")[0] for d in resp_dir.iterdir()
