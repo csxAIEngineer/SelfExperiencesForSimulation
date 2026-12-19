@@ -64,7 +64,7 @@ def main():
                     for qid, v in sheet.items():
                         col = f"{sid}::{qid}"
                         if col in items:
-                            model[(rec["id"], col)] = str(v)
+                            model[(rec["id"], col)] = v if isinstance(v, dict) else str(v)
             for qid, q in qmeta.items():
                 cls = {"scale": "O", "choice": "N", "amount": "A"}[q["type"]]
                 sub = {c: it for c, it in items.items() if c.endswith(f"::{qid}")}
