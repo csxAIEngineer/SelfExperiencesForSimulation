@@ -64,12 +64,15 @@ def main():
             if res is None:
                 continue
             le = res["D1"].get("mean_logerr")
+            mae_norm = (res["D1"]["amount_mae"] / res["D1"]["amount_span"]) if res["D1"].get("amount_mae") is not None else None
             sc = four_scores(res["D1"]["micro"], res["D1"].get("chance", 0.0),
                              res["D2"]["pearson"], res["D3"]["mean_tvd"],
-                             res["D4"]["sd_ratio"], cls, None, None, 1.0, logerr=le)
+                             res["D4"]["sd_ratio"], cls, None, None, 1.0, logerr=le, mae_norm=mae_norm)
             out.append({"model": m, "question": qid, "cls": cls,
                         "n_pairs": res["D1"]["n_pairs"],
                         "D1_exact": round(res["D1"]["micro"], 3),
+                        "amount_mae": round(res["D1"]["amount_mae"], 2) if res["D1"].get("amount_mae") is not None else None,
+                        "mae_norm": round(mae_norm, 3) if mae_norm is not None else None,
                         "logerr": round(le, 3) if le is not None else None,
                         "exp_neg_logerr": round(res["D1"].get("exp_neg_logerr"), 3) if res["D1"].get("exp_neg_logerr") is not None else None,
                         "D2_r": round(res["D2"]["pearson"], 3) if res["D2"]["pearson"] is not None else None,
@@ -84,14 +87,15 @@ def main():
         json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
     for qid in qmeta:
         print(f"\n=== {qid} ({ {'scale':'O','choice':'N','amount':'A'}[qmeta[qid]['type']] }) ===")
-        print(f"{'model':22s} {'S_D1':>6s} {'S_D2':>6s} {'S_D3':>6s} {'S_D4':>6s} | {'logerr':>7s} {'D2_r':>7s} {'SD比':>6s}")
+        print(f"{'model':22s} {'S_D1':>6s} {'S_D2':>6s} {'S_D3':>6s} {'S_D4':>6s} | {'MAE元':>7s} {'logerr':>7s} {'D2_r':>7s} {'SD比':>6s}")
         for r in out:
             if r["question"] != qid:
                 continue
             f = lambda v: "—" if v is None else f"{v:.1f}"
             lg = f"{r['logerr']:.3f}" if r['logerr'] is not None else "—"
+            ma = f"{r['amount_mae']:.2f}" if r.get('amount_mae') is not None else "—"
             print(f"{r['model']:22s} {f(r['S_D1']):>6s} {f(r['S_D2']):>6s} {f(r['S_D3']):>6s} {f(r['S_D4']):>6s} | "
-                  f"{lg:>7s} {r['D2_r'] if r['D2_r'] is not None else '—':>7} {r['D4_sdr'] if r['D4_sdr'] is not None else '—':>6}")
+                  f"{ma:>7s} {lg:>7s} {r['D2_r'] if r['D2_r'] is not None else '—':>7} {r['D4_sdr'] if r['D4_sdr'] is not None else '—':>6}")
     print(f"\nwrote output/bench4__toothpaste-2025.json ({len(out)} rows)")
 
 

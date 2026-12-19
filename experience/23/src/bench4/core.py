@@ -248,6 +248,8 @@ def compute(items, gold, model, pids, cls, ref=None):
     tol_correct = 0
     mae = []
     logerrs = []
+    amount_abs = []   # |pred-real| for amount items (raw units)
+    amount_gold = []  # real values, to derive a data-driven span
     per_person = defaultdict(list)
     for p, c in pairs:
         g, m = gold[(p, c)], model[(p, c)]
@@ -258,10 +260,12 @@ def compute(items, gold, model, pids, cls, ref=None):
         else:
             ok = (g == m)
         if meta.get("amount"):
-            le = _logerr(m, g)
-            if le is not None:
-                logerrs.append(le)
-                ok = le < 1e-9
+            mn, gn = _num(m), _gold_point(g)
+            if mn is not None and gn is not None and mn > 0 and gn > 0:
+                amount_abs.append(abs(mn - gn))
+                amount_gold.append(gn)
+                logerrs.append(abs(math.log(mn / gn)))
+                ok = abs(mn - gn) < 1e-9
         elif meta.get("numeric"):
             mn = _num(m)
             if mn is not None:
@@ -282,9 +286,15 @@ def compute(items, gold, model, pids, cls, ref=None):
           "n_pairs": len(pairs), "n_persons": len(per_person)}
     if mae:
         d1["one_minus_mae_over_span"] = 1 - float(np.mean(mae))
+    if amount_abs:
+        # MAE in raw units + normalized by the gold range (data-driven span)
+        a_span = (max(amount_gold) - min(amount_gold)) or 1.0
+        d1["amount_mae"] = float(np.mean(amount_abs))
+        d1["amount_span"] = float(a_span)
+        d1["one_minus_mae_over_span"] = 1 - float(np.mean(amount_abs)) / a_span
     if logerrs:
         d1["mean_logerr"] = float(np.mean(logerrs))
-        d1["exp_neg_logerr"] = float(np.exp(-np.mean(logerrs)))  # 1.0=perfect, ratio-scale accuracy
+        d1["exp_neg_logerr"] = float(np.exp(-np.mean(logerrs)))  # kept as secondary ratio metric
     if cls == "O":
         d1["tol1_micro"] = tol_correct / len(pairs)
     # person scalars

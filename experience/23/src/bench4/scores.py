@@ -42,18 +42,19 @@ def g1_scores(dmu, r, sdr, n, anchors_path: Path, wave: str = "wave4") -> dict:
                 "S_gate": s_gate, "g1_criteria_1_3_pass": bool(c1 and c2 and c3)})
     return out
 
-def four_scores(acc, chance, r, tvd, sdr, cls, retest, noise, sdr_ceiling, logerr=None):
+def four_scores(acc, chance, r, tvd, sdr, cls, retest, noise, sdr_ceiling, logerr=None, mae_norm=None):
     """0-100 scores for the four dims (gate deferred). Higher = better.
 
     S_D1: above-chance fraction toward ceiling (B: human retest acc; N/O: 1.0)
-          A (amount/free-number): exp(-mean_logerr) in [0,1], 1.0=perfect ratio match.
+          A (amount/free-number): 1 - MAE/span (span = gold range), same form as O numeric.
+          mae_norm = mean|pred-real| / span passed in; logerr kept as secondary only.
     S_D2: r / reliability ceiling (B: retest r; N/O/A: noise-floor CI high)
     S_D3: 100*(1-tvd) distribution overlap (human noise band reported separately)
     S_D4: sdr / dispersion ceiling (B: wave4 sdr_ceiling; N/O/A: 1.0)
     """
     out = {}
     if cls == "A":
-        out["S_D1"] = 100 * _clip01(math.exp(-logerr)) if logerr is not None else None
+        out["S_D1"] = 100 * _clip01(1 - mae_norm) if mae_norm is not None else None
     else:
         ceil1 = (retest or {}).get("D1_acc") if cls == "B" else 1.0
         out["S_D1"] = 100 * _clip01((acc - chance) / (ceil1 - chance)) if (
