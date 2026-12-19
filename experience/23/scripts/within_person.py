@@ -7,7 +7,8 @@ Three metrics on the primary question, per person then averaged:
   S_top    = 100*top_hit              predicted-highest concept hits a real-highest
   S_reward = 100*mean(1-dist/span)    per-concept numeric closeness (range gold: 0 inside)
 
-Reference line = others-mean (no profile). A model "reads the person" only if it beats it.
+Baseline = 真人均值 (others-mean): mean of OTHER real people's gold answers, no profile.
+A model "reads the person" only if it beats this baseline on rank_corr.
 
     python3 scripts/within_person.py
 """
@@ -98,7 +99,7 @@ def main():
         rs = [r for r in out if r["study"] == study]
         rs.sort(key=lambda x: -(x["S_rank"] if x["S_rank"] is not None else -1))
         for r in rs:
-            tag = " ←参照" if r["model"] == "others-mean" else ""
+            tag = " ←真人均值" if r["model"] == "others-mean" else ""
             f = lambda v: "—" if v is None else f"{v:.1f}"
             print(f"{SHORT.get(r['model'],r['model']):14s} {f(r['S_rank']):>7s} {f(r['S_top']):>6s} {f(r['S_reward']):>8s} | "
                   f"{f(r['rank_corr']):>9s} {f(r['top_hit']):>7s} {f(r['reward']):>7s}{tag}")
