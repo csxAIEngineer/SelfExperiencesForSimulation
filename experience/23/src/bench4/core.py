@@ -194,6 +194,11 @@ def load_model(exp, storage, items):
 
 
 def _num(v):
+    if isinstance(v, dict) and "min" in v and "max" in v:
+        try:
+            return (float(v["min"]) + float(v["max"])) / 2
+        except (TypeError, ValueError):
+            return None
     try:
         return float(str(v).replace(",", ""))
     except ValueError:

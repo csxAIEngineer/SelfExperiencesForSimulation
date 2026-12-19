@@ -49,11 +49,11 @@
   "primary": false,
   "n_pairs": 48,
   "S_D1": 43.8,
-  "S_D2": null,
-  "S_D3": 50.0,
-  "S_D4": null,
-  "D2_r": null,
-  "D4_sdr": null
+  "S_D2": 22.7,
+  "S_D3": 75.0,
+  "S_D4": 69.5,
+  "D2_r": 0.227,
+  "D4_sdr": 0.695
  },
  {
   "study": "biscuit-2022",
@@ -105,11 +105,11 @@
   "primary": false,
   "n_pairs": 48,
   "S_D1": 50.0,
-  "S_D2": null,
-  "S_D3": 50.0,
-  "S_D4": null,
-  "D2_r": null,
-  "D4_sdr": null
+  "S_D2": 0,
+  "S_D3": 77.1,
+  "S_D4": 65.4,
+  "D2_r": -0.019,
+  "D4_sdr": 0.654
  },
  {
   "study": "biscuit-2022",
@@ -161,11 +161,11 @@
   "primary": false,
   "n_pairs": 48,
   "S_D1": 43.8,
-  "S_D2": null,
-  "S_D3": 50.0,
-  "S_D4": null,
-  "D2_r": null,
-  "D4_sdr": null
+  "S_D2": 0,
+  "S_D3": 75.0,
+  "S_D4": 65.1,
+  "D2_r": -0.03,
+  "D4_sdr": 0.651
  },
  {
   "study": "biscuit-2022",
@@ -217,11 +217,11 @@
   "primary": false,
   "n_pairs": 48,
   "S_D1": 52.1,
-  "S_D2": null,
-  "S_D3": 50.0,
-  "S_D4": null,
-  "D2_r": null,
-  "D4_sdr": null
+  "S_D2": 27.5,
+  "S_D3": 62.5,
+  "S_D4": 34.9,
+  "D2_r": 0.275,
+  "D4_sdr": 0.349
  },
  {
   "study": "biscuit-2022",
@@ -273,11 +273,11 @@
   "primary": false,
   "n_pairs": 48,
   "S_D1": 47.9,
-  "S_D2": null,
-  "S_D3": 50.0,
-  "S_D4": null,
-  "D2_r": null,
-  "D4_sdr": null
+  "S_D2": 39.2,
+  "S_D3": 68.8,
+  "S_D4": 54.7,
+  "D2_r": 0.392,
+  "D4_sdr": 0.547
  },
  {
   "study": "biscuit-2022",
@@ -329,11 +329,11 @@
   "primary": false,
   "n_pairs": 48,
   "S_D1": 45.8,
-  "S_D2": null,
-  "S_D3": 50.0,
-  "S_D4": null,
-  "D2_r": null,
-  "D4_sdr": null
+  "S_D2": 10.0,
+  "S_D3": 66.7,
+  "S_D4": 51.9,
+  "D2_r": 0.1,
+  "D4_sdr": 0.519
  },
  {
   "study": "biscuit-2022",
@@ -385,11 +385,11 @@
   "primary": false,
   "n_pairs": 48,
   "S_D1": 33.3,
-  "S_D2": null,
-  "S_D3": 50.0,
-  "S_D4": null,
-  "D2_r": null,
-  "D4_sdr": null
+  "S_D2": 46.7,
+  "S_D3": 47.9,
+  "S_D4": 60.7,
+  "D2_r": 0.467,
+  "D4_sdr": 0.607
  },
  {
   "study": "toothpaste-2025",
