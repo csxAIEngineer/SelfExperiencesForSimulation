@@ -42,18 +42,22 @@ def g1_scores(dmu, r, sdr, n, anchors_path: Path, wave: str = "wave4") -> dict:
                 "S_gate": s_gate, "g1_criteria_1_3_pass": bool(c1 and c2 and c3)})
     return out
 
-def four_scores(acc, chance, r, tvd, sdr, cls, retest, noise, sdr_ceiling):
+def four_scores(acc, chance, r, tvd, sdr, cls, retest, noise, sdr_ceiling, logerr=None):
     """0-100 scores for the four dims (gate deferred). Higher = better.
 
     S_D1: above-chance fraction toward ceiling (B: human retest acc; N/O: 1.0)
-    S_D2: r / reliability ceiling (B: retest r; N/O: noise-floor CI high)
+          A (amount/free-number): exp(-mean_logerr) in [0,1], 1.0=perfect ratio match.
+    S_D2: r / reliability ceiling (B: retest r; N/O/A: noise-floor CI high)
     S_D3: 100*(1-tvd) distribution overlap (human noise band reported separately)
-    S_D4: sdr / dispersion ceiling (B: wave4 sdr_ceiling; N/O: 1.0)
+    S_D4: sdr / dispersion ceiling (B: wave4 sdr_ceiling; N/O/A: 1.0)
     """
     out = {}
-    ceil1 = (retest or {}).get("D1_acc") if cls == "B" else 1.0
-    out["S_D1"] = 100 * _clip01((acc - chance) / (ceil1 - chance)) if (
-        acc is not None and ceil1 is not None and ceil1 > chance) else None
+    if cls == "A":
+        out["S_D1"] = 100 * _clip01(math.exp(-logerr)) if logerr is not None else None
+    else:
+        ceil1 = (retest or {}).get("D1_acc") if cls == "B" else 1.0
+        out["S_D1"] = 100 * _clip01((acc - chance) / (ceil1 - chance)) if (
+            acc is not None and ceil1 is not None and ceil1 > chance) else None
     ceil2 = (retest or {}).get("D2_r") if cls == "B" else ((noise or {}).get("D2_r_ci") or [None, None])[1]
     out["S_D2"] = 100 * _clip01(r / ceil2) if (r is not None and ceil2) else None
     out["S_D2_over_ceiling"] = bool(r is not None and ceil2 and r > ceil2)
@@ -79,10 +83,12 @@ def tiers(res, noise, cls="B"):
     t1 = bool(tvd is not None and ks is not None and t_hi is not None and k_hi is not None
               and tvd <= t_hi and ks <= k_hi)
     # D1 has a human-retest anchor only for binary items; for N/O the exact-match
-    # ceiling is uncalibrated, so D1 is reported but does NOT gate (design doc v0.1 §5.2)
-    d1_ok = (sc.get("S_D1") is not None and sc["S_D1"] >= 50) if cls == "B" else True
+    # ceiling is uncalibrated, so D1 is reported but does NOT gate (design doc v0.1 §5.2).
+    # A (amount/free-number): S_D1 = exp(-logerr) IS calibrated (1.0=perfect ratio match),
+    # so it gates like B.
+    d1_ok = (sc.get("S_D1") is not None and sc["S_D1"] >= 50) if cls in ("B", "A") else True
     t2 = bool(d1_ok
               and all(sc.get(k) is not None and sc[k] >= 50 for k in ("S_D2", "S_D4"))
               and (d2.get("ci_low") or 0) > 0 and not sc.get("S_D2_over_ceiling"))
-    return {"T1": t1, "T2": t2, "d1_gates": cls == "B",
+    return {"T1": t1, "T2": t2, "d1_gates": cls in ("B", "A"),
             "tier": "T2" if t2 else ("T1" if t1 else "T3")}

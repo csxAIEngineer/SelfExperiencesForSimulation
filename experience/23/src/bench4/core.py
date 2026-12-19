@@ -227,6 +227,14 @@ def _gold_point(g):
     return _num(g)
 
 
+def _logerr(m, g):
+    """Amount-type error |ln(pred/real)| (HumanSim logerr); None if either <=0/unreadable."""
+    mn, gn = _num(m), _gold_point(g)
+    if mn is None or gn is None or mn <= 0 or gn <= 0:
+        return None
+    return abs(math.log(mn / gn))
+
+
 def compute(items, gold, model, pids, cls, ref=None):
     ref = ref or pids
     cols = [c for c, m in items.items() if m["cls"] == cls]
@@ -239,6 +247,7 @@ def compute(items, gold, model, pids, cls, ref=None):
     correct = 0
     tol_correct = 0
     mae = []
+    logerrs = []
     per_person = defaultdict(list)
     for p, c in pairs:
         g, m = gold[(p, c)], model[(p, c)]
@@ -248,7 +257,12 @@ def compute(items, gold, model, pids, cls, ref=None):
             ok = hc is not None and mc is not None and hc == mc
         else:
             ok = (g == m)
-        if meta.get("numeric"):
+        if meta.get("amount"):
+            le = _logerr(m, g)
+            if le is not None:
+                logerrs.append(le)
+                ok = le < 1e-9
+        elif meta.get("numeric"):
             mn = _num(m)
             if mn is not None:
                 dd = _dist_to_gold(mn, g)
@@ -268,6 +282,9 @@ def compute(items, gold, model, pids, cls, ref=None):
           "n_pairs": len(pairs), "n_persons": len(per_person)}
     if mae:
         d1["one_minus_mae_over_span"] = 1 - float(np.mean(mae))
+    if logerrs:
+        d1["mean_logerr"] = float(np.mean(logerrs))
+        d1["exp_neg_logerr"] = float(np.exp(-np.mean(logerrs)))  # 1.0=perfect, ratio-scale accuracy
     if cls == "O":
         d1["tol1_micro"] = tol_correct / len(pairs)
     # person scalars
@@ -309,6 +326,11 @@ def compute(items, gold, model, pids, cls, ref=None):
             mv, hv = [], []
             for c in cs:
                 meta = items[c]
+                if meta.get("amount"):
+                    a, b = _num(model[(p, c)]), _gold_point(gold[(p, c)])
+                    if a is not None and b is not None and a > 0 and b > 0:
+                        mv.append(math.log(a)); hv.append(math.log(b))
+                    continue
                 if meta.get("numeric"):
                     a, b = _num(model[(p, c)]), _gold_point(gold[(p, c)])
                 else:
@@ -336,7 +358,24 @@ def compute(items, gold, model, pids, cls, ref=None):
         mv = [model[(p, c)] for p in pids if (p, c) in gold and (p, c) in model]
         if not gv:
             continue
-        if items[c].get("numeric"):
+        if items[c].get("amount"):
+            # log-scale bins for positive amounts (price etc.)
+            gn = [math.log(_gold_point(v)) for v in gv if _gold_point(v) and _gold_point(v) > 0]
+            mn = [math.log(_num(v)) for v in mv if _num(v) and _num(v) > 0]
+            if not gn or not mn:
+                continue
+            lo = min(min(gn), min(mn)); hi = max(max(gn), max(mn))
+            span = (hi - lo) or 1.0
+            bins = 10
+            gb = defaultdict(int); mb = defaultdict(int)
+            for v in gn:
+                gb[min(int((v - lo) / span * bins), bins - 1)] += 1
+            for v in mn:
+                mb[min(int((v - lo) / span * bins), bins - 1)] += 1
+            tg = sum(gb.values()) or 1; tm = sum(mb.values()) or 1
+            tvds.append(_tvd({k: v / tg for k, v in gb.items()}, {k: v / tm for k, v in mb.items()}))
+            top1s.append(1 if (max(gb, key=gb.get) if gb else None) == (max(mb, key=mb.get) if mb else None) else 0)
+        elif items[c].get("numeric"):
             gn = [_gold_point(v) for v in gv]
             mn = [_num(v) for v in mv]
             span = items[c]["span"]
