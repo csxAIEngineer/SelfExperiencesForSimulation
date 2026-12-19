@@ -63,12 +63,16 @@ def main():
                 if v is not None:
                     pool[resp["stimulus_id"]].append((r["id"], point(v)))
         ref_mean = {c: sum(v for _, v in vs) / len(vs) for c, vs in pool.items()}
-        sources = MODELS + ["others-mean"]
+        sources = MODELS + ["others-mean", "self-gold"]
         for m in sources:
             per = []
             for r in rows:
                 if m == "others-mean":
                     ans = {resp["stimulus_id"]: {prim: ref_mean[resp["stimulus_id"]]}
+                           for resp in r["responses"]}
+                elif m == "self-gold":
+                    # 真人本人：用本人真实答案当"预测" -> 满分上限
+                    ans = {resp["stimulus_id"]: {prim: resp["answers"].get(prim)}
                            for resp in r["responses"]}
                 else:
                     pf = ROOT / f"output/responses/{m}__{study}/people/{r['id']}.json"
@@ -99,7 +103,7 @@ def main():
         rs = [r for r in out if r["study"] == study]
         rs.sort(key=lambda x: -(x["S_rank"] if x["S_rank"] is not None else -1))
         for r in rs:
-            tag = " ←真人均值" if r["model"] == "others-mean" else ""
+            tag = {"others-mean": " ←真人均值", "self-gold": " ←真人本人(上限)"}.get(r["model"], "")
             f = lambda v: "—" if v is None else f"{v:.1f}"
             print(f"{SHORT.get(r['model'],r['model']):14s} {f(r['S_rank']):>7s} {f(r['S_top']):>6s} {f(r['S_reward']):>8s} | "
                   f"{f(r['rank_corr']):>9s} {f(r['top_hit']):>7s} {f(r['reward']):>7s}{tag}")
