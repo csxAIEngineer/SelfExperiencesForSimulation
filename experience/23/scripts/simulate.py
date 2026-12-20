@@ -73,12 +73,21 @@ def read_sheet(questions, values):
     for q in questions:
         v = values.get(q["id"])
         if is_bucket(q):
-            # accept bucket label ("1-2次") or {"min","max"}; store as range dict like gold
+            # accept bucket label ("1-2次"), {"min","max"}, or a plain integer (map to its bucket)
             if isinstance(v, str) and v in TIMES_BUCKETS:
                 lo, hi = TIMES_BUCKETS[v]
                 sheet[q["id"]] = {"min": lo, "max": hi}
             elif isinstance(v, dict) and "min" in v and "max" in v:
                 sheet[q["id"]] = {"min": int(v["min"]), "max": int(v["max"])}
+            elif isinstance(v, (int, float)) and not isinstance(v, bool):
+                iv = int(v)
+                match = [(lo, hi) for lo, hi in TIMES_BUCKETS.values() if lo <= iv <= hi]
+                if match:
+                    sheet[q["id"]] = {"min": match[0][0], "max": match[0][1]}
+                elif iv == 0:
+                    sheet[q["id"]] = {"min": 0, "max": 0}
+                else:
+                    return None
             else:
                 return None
         elif q["type"] == "choice":
@@ -107,6 +116,7 @@ def main(argv=None):
     ap.add_argument("--temperature", type=float, default=0.0)
     ap.add_argument("--max-tokens", type=int, default=4000)
     ap.add_argument("--attempts", type=int, default=4)
+    ap.add_argument("--run", type=int, default=0, help="run index for repeated sampling (run>=1 -> temp 1.0, dir suffix _r<N>)")
     args = ap.parse_args(argv)
 
     rows = [json.loads(l) for l in (ROOT / "outputs" / args.study / "rows.jsonl").read_text(
@@ -114,7 +124,9 @@ def main(argv=None):
     if args.limit:
         rows = rows[: args.limit]
     client = CRClient(env_path=str(ROOT / ".env"))
-    out = ROOT / "output/responses" / f"{args.model}__{args.study}"
+    suffix = f"_r{args.run}" if args.run >= 1 else ""
+    temp = 1.0 if args.run >= 1 else args.temperature
+    out = ROOT / "output/responses" / f"{args.model}__{args.study}{suffix}"
     (out / "people").mkdir(parents=True, exist_ok=True)
 
     system_tpl = ("你就是下面资料里的这个人，正在参加一项消费者调研。按这个人会怎么回答来答，"
@@ -140,7 +152,7 @@ def main(argv=None):
             for k in range(args.attempts):
                 try:
                     mt = args.max_tokens if is_thinking_model(args.model) else None
-                    res = client.chat(messages, model=args.model, temperature=args.temperature,
+                    res = client.chat(messages, model=args.model, temperature=temp,
                                       max_tokens=mt, timeout=300)
                     raw = res.content or ""
                     u = getattr(res, "raw", {}) or {}

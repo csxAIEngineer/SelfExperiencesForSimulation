@@ -103,6 +103,7 @@ def main(argv=None):
     ap.add_argument("--study", default="biscuit-2022")
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--workers", type=int, default=2)
+    ap.add_argument("--run", type=int, default=0, help="run index for repeated sampling (run>=1 -> dir suffix _r<N>)")
     args = ap.parse_args(argv)
     rows = [json.loads(l) for l in (ROOT / "outputs" / args.study / "rows.jsonl").read_text(
         encoding="utf-8").splitlines() if l.strip()]
@@ -110,7 +111,8 @@ def main(argv=None):
         rows = rows[: args.limit]
     key = api_key(ROOT / ".env")
     cr = CRClient(env_path=str(ROOT / ".env"))
-    out = ROOT / f"output/responses/atypica-persona-1__{args.study}"
+    suffix = f"_r{args.run}" if args.run >= 1 else ""
+    out = ROOT / f"output/responses/atypica-persona-1__{args.study}{suffix}"
     (out / "people").mkdir(parents=True, exist_ok=True)
 
     def run(r):

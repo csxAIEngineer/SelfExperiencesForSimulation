@@ -1,0 +1,101 @@
+[
+ {
+  "model": "deepseek-flash",
+  "study": "phone-2024",
+  "n_runs": 10,
+  "S_rank_mean": 69.2,
+  "S_rank_sd": 4.8,
+  "S_top_mean": 33.3,
+  "S_top_sd": 22.2,
+  "S_reward_mean": 82.1,
+  "S_reward_sd": 1.4
+ },
+ {
+  "model": "deepseek-v4-flash",
+  "study": "phone-2024",
+  "n_runs": 10,
+  "S_rank_mean": 75.1,
+  "S_rank_sd": 4.7,
+  "S_top_mean": 36.7,
+  "S_top_sd": 18.9,
+  "S_reward_mean": 85.9,
+  "S_reward_sd": 2.4
+ },
+ {
+  "model": "gemini-3.8-flash",
+  "study": "phone-2024",
+  "n_runs": 10,
+  "S_rank_mean": 75.6,
+  "S_rank_sd": 2.0,
+  "S_top_mean": 40.0,
+  "S_top_sd": 14.1,
+  "S_reward_mean": 81.5,
+  "S_reward_sd": 1.3
+ },
+ {
+  "model": "gemini-3.5-flash",
+  "study": "phone-2024",
+  "n_runs": 10,
+  "S_rank_mean": 75.3,
+  "S_rank_sd": 2.7,
+  "S_top_mean": 33.3,
+  "S_top_sd": 0.0,
+  "S_reward_mean": 83.4,
+  "S_reward_sd": 1.4
+ },
+ {
+  "model": "gemini-3.5-flash-lite",
+  "study": "phone-2024",
+  "n_runs": 10,
+  "S_rank_mean": 71.4,
+  "S_rank_sd": 2.0,
+  "S_top_mean": 36.7,
+  "S_top_sd": 10.5,
+  "S_reward_mean": 78.2,
+  "S_reward_sd": 2.2
+ },
+ {
+  "model": "claude-opus-5-5",
+  "study": "phone-2024",
+  "n_runs": 10,
+  "S_rank_mean": 68.5,
+  "S_rank_sd": 2.0,
+  "S_top_mean": 36.7,
+  "S_top_sd": 10.5,
+  "S_reward_mean": 82.5,
+  "S_reward_sd": 1.2
+ },
+ {
+  "model": "MiniMax-M3.1-Flash",
+  "study": "phone-2024",
+  "n_runs": 10,
+  "S_rank_mean": 68.4,
+  "S_rank_sd": 5.1,
+  "S_top_mean": 46.7,
+  "S_top_sd": 23.3,
+  "S_reward_mean": 86.5,
+  "S_reward_sd": 1.0
+ },
+ {
+  "model": "gpt-6.1-terra",
+  "study": "phone-2024",
+  "n_runs": 10,
+  "S_rank_mean": 66.2,
+  "S_rank_sd": 4.6,
+  "S_top_mean": 40.0,
+  "S_top_sd": 14.9,
+  "S_reward_mean": 82.3,
+  "S_reward_sd": 5.2
+ },
+ {
+  "model": "atypica-persona-1",
+  "study": "phone-2024",
+  "n_runs": 10,
+  "S_rank_mean": 68.3,
+  "S_rank_sd": 0.9,
+  "S_top_mean": 56.7,
+  "S_top_sd": 16.1,
+  "S_reward_mean": 87.5,
+  "S_reward_sd": 0.6
+ }
+]
