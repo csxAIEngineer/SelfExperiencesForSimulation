@@ -328,12 +328,12 @@
   "model": "claude-opus-5-5",
   "primary": "attraction",
   "n_people": 3,
-  "S_rank": 67.5,
+  "S_rank": 65.7,
   "S_top": 33.3,
-  "S_reward": 81.4,
-  "rank_corr": 0.35,
+  "S_reward": 83.4,
+  "rank_corr": 0.314,
   "top_hit": 0.333,
-  "reward": 0.814
+  "reward": 0.834
  },
  {
   "study": "phone-2024",
