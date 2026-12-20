@@ -22,10 +22,17 @@ SHORT = {"deepseek-flash":"ds-flash","deepseek-v4-flash":"ds-v4","gemini-3.8-fla
          "MiniMax-M3.1-Flash":"minimax","gpt-6.1-terra":"terra","atypica-persona-1":"atypica"}
 
 
-def run_dirs(model, study):
+def run_dirs(model, study, mode="full"):
     base = ROOT / "output/responses"
-    dirs = [base / f"{model}__{study}"]
-    dirs += sorted(base.glob(f"{model}__{study}_r*"))
+    if mode == "full":
+        dirs = [base / f"{model}__{study}"]
+        dirs += sorted(base.glob(f"{model}__{study}_r*"))
+        # exclude profile-mode variants (_extract / _role)
+        dirs = [d for d in dirs if not d.name.endswith("_extract") and "_extract_r" not in d.name
+                and not d.name.endswith("_role") and "_role_r" not in d.name]
+    else:
+        dirs = [base / f"{model}__{study}_{mode}"]
+        dirs += sorted(base.glob(f"{model}__{study}_r*_{mode}"))
     return [d for d in dirs if (d / "people").is_dir()]
 
 
@@ -54,13 +61,14 @@ def score_run(rows, d):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--study", default="phone-2024")
+    ap.add_argument("--profile-mode", default="full", help="full | extract | role")
     args = ap.parse_args(argv)
     rows = [json.loads(l) for l in (ROOT / f"outputs/{args.study}/rows.jsonl").read_text(
         encoding="utf-8").splitlines() if l.strip()]
     out = []
     for m in MODELS:
         runs = []
-        for d in run_dirs(m, args.study):
+        for d in run_dirs(m, args.study, args.profile_mode):
             sc = score_run(rows, d)
             if sc:
                 runs.append(sc)
@@ -76,16 +84,17 @@ def main(argv=None):
                     "S_rank_mean": round(rk, 1) if rk is not None else None, "S_rank_sd": round(rk_sd, 1),
                     "S_top_mean": round(tp, 1) if tp is not None else None, "S_top_sd": round(tp_sd, 1),
                     "S_reward_mean": round(rw, 1) if rw is not None else None, "S_reward_sd": round(rw_sd, 1)})
-    (ROOT / "output" / f"averaged__{args.study}.json").write_text(
+    tag = args.study if args.profile_mode == "full" else f"{args.study}_{args.profile_mode}"
+    (ROOT / "output" / f"averaged__{tag}.json").write_text(
         json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"=== {args.study} 多次运行平均（mean±sd over runs）===")
+    print(f"=== {tag} 多次运行平均（mean±sd over runs）===")
     print(f"{'model':12s} {'runs':>4s} {'S_rank':>14s} {'S_top':>14s} {'S_reward':>14s}")
     for r in sorted(out, key=lambda x: -(x["S_rank_mean"] or 0)):
         f = lambda v, s: "—" if v is None else f"{v:.1f}±{s:.1f}"
         print(f"{SHORT.get(r['model'],r['model']):12s} {r['n_runs']:4d} "
               f"{f(r['S_rank_mean'],r['S_rank_sd']):>14s} {f(r['S_top_mean'],r['S_top_sd']):>14s} "
               f"{f(r['S_reward_mean'],r['S_reward_sd']):>14s}")
-    print(f"\nwrote output/averaged__{args.study}.json")
+    print(f"\nwrote output/averaged__{tag}.json")
 
 
 if __name__ == "__main__":

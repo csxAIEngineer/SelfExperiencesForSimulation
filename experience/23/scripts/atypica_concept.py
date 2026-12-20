@@ -104,6 +104,8 @@ def main(argv=None):
     ap.add_argument("--limit", type=int, default=None)
     ap.add_argument("--workers", type=int, default=2)
     ap.add_argument("--run", type=int, default=0, help="run index for repeated sampling (run>=1 -> dir suffix _r<N>)")
+    ap.add_argument("--profile-mode", choices=["full", "extract"], default="full",
+                    help="extract = keep only respondent turns (drop moderator noise)")
     args = ap.parse_args(argv)
     rows = [json.loads(l) for l in (ROOT / "outputs" / args.study / "rows.jsonl").read_text(
         encoding="utf-8").splitlines() if l.strip()]
@@ -112,14 +114,26 @@ def main(argv=None):
     key = api_key(ROOT / ".env")
     cr = CRClient(env_path=str(ROOT / ".env"))
     suffix = f"_r{args.run}" if args.run >= 1 else ""
+    if args.profile_mode != "full":
+        suffix += f"_{args.profile_mode}"
     out = ROOT / f"output/responses/atypica-persona-1__{args.study}{suffix}"
     (out / "people").mkdir(parents=True, exist_ok=True)
+
+    def prep_profile(text):
+        if args.profile_mode == "extract":
+            kept = []
+            for ln in text.split("\n"):
+                s = ln.strip()
+                if s.startswith("受访者") or s.startswith("基本信息") or s.startswith("以下"):
+                    kept.append(s)
+            return "\n".join(kept)
+        return text
 
     def run(r):
         pf = out / "people" / f"{r['id']}.json"
         if pf.is_file():
             return json.loads(pf.read_text(encoding="utf-8"))
-        profile, comp_cost = fit_profile(r["profile"], cr)
+        profile, comp_cost = fit_profile(prep_profile(r["profile"]), cr)
         tool = sheet_tool(r["questions"])
         items = []; answers = {}; cost = comp_cost
         for i, s in enumerate(r["stimuli"]):
