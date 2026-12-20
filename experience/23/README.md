@@ -1,5 +1,7 @@
 # 实验 23 — HumanSim ConceptTest-ZH（深访 profile → 概念测试量表）
 
+> **最终报告见 [output/FINAL_REPORT.md](output/FINAL_REPORT.md)**（三研究 × 9 模型 × 10 次平均 within-person + profile A/B + 结论）。
+
 把 atypica-ai/humansim-bench 的 **ConceptTest-ZH** 接进我们的仿真评测：用真人深访/自述的
 **profile 原文当人物卡**，让模型扮演这个人，预测其对一批产品概念在一组量表题上的作答，
 与真人真实答案对比。评分口径**移植自官方 harness**（`score.py`），并复现其 **others-mean 参照线**。
