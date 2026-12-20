@@ -97,6 +97,18 @@
  },
  {
   "study": "biscuit-2022",
+  "model": "atypica-persona-1",
+  "primary": "liking",
+  "n_people": 12,
+  "S_rank": 47.9,
+  "S_top": 25.0,
+  "S_reward": 80.2,
+  "rank_corr": -0.042,
+  "top_hit": 0.25,
+  "reward": 0.802
+ },
+ {
+  "study": "biscuit-2022",
   "model": "others-mean",
   "primary": "liking",
   "n_people": 12,
@@ -217,6 +229,18 @@
  },
  {
   "study": "toothpaste-2025",
+  "model": "atypica-persona-1",
+  "primary": "score",
+  "n_people": 10,
+  "S_rank": 57.4,
+  "S_top": 0.0,
+  "S_reward": 77.0,
+  "rank_corr": 0.147,
+  "top_hit": 0.0,
+  "reward": 0.77
+ },
+ {
+  "study": "toothpaste-2025",
   "model": "others-mean",
   "primary": "score",
   "n_people": 10,
@@ -334,6 +358,18 @@
   "rank_corr": 0.52,
   "top_hit": 1.0,
   "reward": 0.893
+ },
+ {
+  "study": "phone-2024",
+  "model": "atypica-persona-1",
+  "primary": "attraction",
+  "n_people": 3,
+  "S_rank": 67.8,
+  "S_top": 66.7,
+  "S_reward": 87.7,
+  "rank_corr": 0.357,
+  "top_hit": 0.667,
+  "reward": 0.877
  },
  {
   "study": "phone-2024",

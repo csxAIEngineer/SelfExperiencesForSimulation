@@ -21,10 +21,10 @@ from score import dist, point, spearman  # noqa: E402
 
 STUDIES = ["biscuit-2022", "toothpaste-2025", "phone-2024"]
 MODELS = ["deepseek-flash", "deepseek-v4-flash", "gemini-3.8-flash", "gemini-3.5-flash",
-          "gemini-3.5-flash-lite", "claude-opus-5-5", "MiniMax-M3.1-Flash", "gpt-6.1-terra"]
+          "gemini-3.5-flash-lite", "claude-opus-5-5", "MiniMax-M3.1-Flash", "gpt-6.1-terra", "atypica-persona-1"]
 SHORT = {"deepseek-flash":"ds-flash","deepseek-v4-flash":"ds-v4","gemini-3.8-flash":"g3.8",
          "gemini-3.5-flash":"g3.5","gemini-3.5-flash-lite":"g3.5L","claude-opus-5-5":"claude",
-         "MiniMax-M3.1-Flash":"minimax","gpt-6.1-terra":"terra"}
+         "MiniMax-M3.1-Flash":"minimax","gpt-6.1-terra":"terra","atypica-persona-1":"atypica"}
 
 
 def person_scores(row, answers):

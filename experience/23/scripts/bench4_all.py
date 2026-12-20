@@ -18,7 +18,7 @@ from bench4.scores import four_scores  # noqa: E402
 
 STUDIES = ["biscuit-2022", "toothpaste-2025", "phone-2024"]
 MODELS = ["deepseek-flash", "deepseek-v4-flash", "gemini-3.8-flash", "gemini-3.5-flash",
-          "gemini-3.5-flash-lite", "claude-opus-5-5", "MiniMax-M3.1-Flash", "gpt-6.1-terra"]
+          "gemini-3.5-flash-lite", "claude-opus-5-5", "MiniMax-M3.1-Flash", "gpt-6.1-terra", "atypica-persona-1"]
 
 
 def build(study):
