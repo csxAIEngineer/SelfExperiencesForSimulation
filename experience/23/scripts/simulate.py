@@ -117,6 +117,8 @@ def main(argv=None):
     ap.add_argument("--max-tokens", type=int, default=4000)
     ap.add_argument("--attempts", type=int, default=4)
     ap.add_argument("--run", type=int, default=0, help="run index for repeated sampling (run>=1 -> temp 1.0, dir suffix _r<N>)")
+    ap.add_argument("--profile-mode", choices=["full", "role", "extract"], default="full",
+                    help="full=A原始全文; role=B加角色分离提示; extract=B只留受访者话轮")
     args = ap.parse_args(argv)
 
     rows = [json.loads(l) for l in (ROOT / "outputs" / args.study / "rows.jsonl").read_text(
@@ -125,6 +127,8 @@ def main(argv=None):
         rows = rows[: args.limit]
     client = CRClient(env_path=str(ROOT / ".env"))
     suffix = f"_r{args.run}" if args.run >= 1 else ""
+    if args.profile_mode != "full":
+        suffix += f"_{args.profile_mode}"
     temp = 1.0 if args.run >= 1 else args.temperature
     out = ROOT / "output/responses" / f"{args.model}__{args.study}{suffix}"
     (out / "people").mkdir(parents=True, exist_ok=True)
@@ -132,6 +136,25 @@ def main(argv=None):
     system_tpl = ("你就是下面资料里的这个人，正在参加一项消费者调研。按这个人会怎么回答来答，"
                   "要符合他是谁，不要按一般人的平均水平答。每次只回复一行 JSON，不要别的文字：{fmt}\n\n"
                   "<profile>\n{profile}\n</profile>")
+    role_note = ("\n\n注意：profile 是一场访谈逐字稿。其中『受访者』的话才是你要扮演的人说的；"
+                 "『主持人』的话只是提问、活动介绍和背景，不代表这个人。请只依据受访者的回答来理解这个人，"
+                 "忽略主持人的客套与项目说明。")
+
+    def prep_profile(text):
+        if args.profile_mode == "extract":
+            # keep header (before first 主持人/受访者) + only 受访者 turns
+            lines = text.split("\n")
+            kept = []
+            for ln in lines:
+                s = ln.strip()
+                if s.startswith("受访者"):
+                    kept.append(s)
+                elif not s.startswith("主持人") and "：" not in s[:6] and s:
+                    # header lines like 基本信息：... keep
+                    if s.startswith("基本信息") or s.startswith("以下"):
+                        kept.append(s)
+            return "\n".join(kept)
+        return text
 
     def run_person(r):
         pf = out / "people" / f"{r['id']}.json"
@@ -139,7 +162,10 @@ def main(argv=None):
             return json.loads(pf.read_text(encoding="utf-8"))
         questions = r["questions"]
         fmt = sheet_format(questions)
-        system = system_tpl.format(fmt=fmt, profile=r["profile"])
+        prof = prep_profile(r["profile"])
+        system = system_tpl.format(fmt=fmt, profile=prof)
+        if args.profile_mode == "role":
+            system += role_note
         messages = [{"role": "system", "content": system}]
         answers = {}
         usage_tot = {"input": 0, "output": 0, "reasoning": 0}
